@@ -261,7 +261,7 @@ button:disabled{opacity:.45;cursor:default}
 .mphint:empty{display:none}
 .mstats{display:flex;flex-wrap:wrap;gap:8px}
 .st{flex:1 1 0;min-width:fit-content;background:#f5f6f8;border-radius:10px;padding:8px 10px 9px;display:flex;flex-direction:column;gap:1px}
-.st .sl{font-size:11px;font-weight:700;color:#6f7684;text-transform:uppercase;letter-spacing:.04em;line-height:1.25}
+.st .sl{font-size:12px;font-weight:700;color:#6f7684;line-height:1.25}
 .st .sv{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.25;white-space:nowrap}
 .st .ss{font-size:11.5px;color:#7a8291;line-height:1.3}
 .st.hl{background:var(--ink);color:#fff}
@@ -290,6 +290,19 @@ table.mtab th{background:transparent!important;border:0!important;border-bottom:
 table.mtab td{border:0!important;border-bottom:1px solid #f0f2f5!important}
 table.mtab input{border:1px solid transparent;background:#f5f6f8;border-radius:8px;padding:4px 6px}
 table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
+.mopt{display:flex;flex-direction:column;gap:8px}
+.mopt .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mopt .row>span{font-size:12px;font-weight:800;color:#6f7684;text-transform:uppercase;letter-spacing:.04em;min-width:6.5em}
+.seg2{display:inline-flex;border:1px solid #cfd4dc;border-radius:9px;overflow:hidden;background:#fff}
+.seg2 button{border:0;border-radius:0;font-size:13.5px;font-weight:600;padding:5px 11px;background:#fff}
+.seg2 button+button{border-left:1px solid #cfd4dc}
+.seg2 button.sel{background:var(--ink);color:#fff}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cg{display:flex;flex-direction:column;gap:5px}
+.cg>b{font-size:11.5px;font-weight:800;color:#6f7684;text-transform:uppercase;letter-spacing:.04em}
+.cf{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:600}
+.cf input{width:6.5em;font:inherit;font-size:13.5px;font-weight:500;text-align:right;border:1px solid transparent;background:#f5f6f8;border-radius:8px;padding:4px 7px}
+.cf input:focus{background:#fff;border-color:var(--ink);outline:none}
 
 /* ---------- preguntas V/F ---------- */
 [hidden]{display:none!important}
@@ -316,6 +329,11 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
 .vfb .res{font-size:14px;margin-left:4px}
 .vfh .num{font-size:12px;font-weight:800;color:#8a919d;min-width:1.4em}
 .vf.skip{border-color:#e6cf86;background:#fffbef}
+.chip.raz{background:#fff0e3;color:#b4470a}
+.vfta{width:100%;font:inherit;font-size:14.5px;line-height:1.45;border:1px solid #d5d9e0;border-radius:10px;padding:8px 10px;resize:vertical;min-height:76px;background:#fafbfc}
+.vfta:focus{outline:none;border-color:var(--ink);background:#fff}
+.vfmine{font-size:14.5px;line-height:1.45;background:#f5f6f8;border-radius:8px;padding:8px 10px;white-space:pre-wrap}
+.vfmine span{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#6f7684;margin-bottom:2px}
 .vfbar{position:sticky;bottom:10px;z-index:4;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px;padding:10px 12px 10px 16px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid #e4e7ec;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.1)}
 .vfbt{margin-right:auto;font-size:14.5px;color:#3b4250}
 .vfbar button{font-size:14.5px;font-weight:700;padding:9px 16px;border-radius:10px}
@@ -402,7 +420,7 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
     <button data-u="oada">OA-DA<small>Unidad 6 · precios flexibles</small></button>
     <button data-u="mf">Mundell-Fleming<small>Economía abierta</small></button>
     <button data-u="lab">Laboratorio<small>PBI · IPC · Lorenz</small></button>
-    <button data-u="vf">Preguntas V/F<small>Practicar</small></button>
+    <button data-u="vf">Preguntas<small>V/F y para razonar</small></button>
   </nav>
   <button class="topic" id="topicBtn" aria-expanded="false" aria-controls="idx" title="Ver todos los temas"><span class="tl">Índice</span><span class="tu" id="topicUnit"></span><b id="topicName"></b><span class="car">▾</span></button>
   <button class="ibtn" id="ibtn" aria-label="Cómo se usa" title="Cómo se usa" aria-expanded="false">i</button>
@@ -428,6 +446,7 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
   <div class="grp"><span>Fiscal</span><div class="seg"><button data-s="FE">G↑ Expansiva</button><button data-s="FC">G↓ Contractiva</button></div></div>
   <div class="grp"><span>Monetaria</span><div class="seg"><button data-s="ME">M↑ Expansiva</button><button data-s="MC">M↓ Contractiva</button></div></div>
   <div class="grp"><span>Combinada</span><div class="seg"><button data-s="CEE">G↑ M↑</button><button data-s="CCC">G↓ M↓</button><button data-s="CEC">G↑ M↓</button><button data-s="CCE">G↓ M↑</button></div></div>
+  <div class="grp"><span>Herramientas</span><div class="seg"><button data-s="ACO">Acomodación monetaria</button><button data-s="PMX">Combinadas en casos extremos</button><button data-s="CALC">Calculadora IS-LM</button></div></div>
   <div class="grp"><span>Casos extremos</span><div class="seg"><button data-s="XB0" title="IS vertical: la inversión no depende de i">b = 0</button><button data-s="XH0" title="LM vertical: caso clásico">h = 0</button><button data-s="XHI" title="LM horizontal: trampa de liquidez">h → ∞</button></div></div>
     </div>
     <div class="subs" id="sub-oada"><h3>OA-DA<small>Unidad 6 · precios flexibles</small></h3>
@@ -438,14 +457,14 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
     </div>
     <div class="subs" id="sub-mf"><h3>Mundell-Fleming<small>Economía abierta</small></h3>
     <div class="grp"><span>Armar el modelo</span><div class="seg"><button data-s="MFI">IS-LM-BP</button></div></div>
-    <div class="grp"><span>Tipo de cambio flexible</span><div class="seg"><button data-s="MFFM">M↑</button><button data-s="MFFMC">M↓</button><button data-s="MFFG">G↑</button><button data-s="MFFNX">NX₀↑</button></div></div>
-    <div class="grp"><span>Tipo de cambio fijo</span><div class="seg"><button data-s="MFXM">M↑</button><button data-s="MFXG">G↑</button><button data-s="MFXNX">NX₀↑</button><button data-s="MFXDEV">Devaluación</button></div></div>
+    <div class="grp"><span>Tipo de cambio flexible</span><div class="seg"><button data-s="MFFM">M↑</button><button data-s="MFFMC">M↓</button><button data-s="MFFG">G↑</button><button data-s="MFFNX">NX₀↑</button><button data-s="MFFIS">i*↑</button><button data-s="MFFTA">Aranceles↓</button></div></div>
+    <div class="grp"><span>Tipo de cambio fijo</span><div class="seg"><button data-s="MFXM">M↑</button><button data-s="MFXG">G↑</button><button data-s="MFXNX">NX₀↑</button><button data-s="MFXDEV">Devaluación</button><button data-s="MFXIS">i*↑</button><button data-s="MFXTA">Aranceles↓</button></div></div>
     </div>
     <div class="subs" id="sub-lab"><h3>Laboratorio<small>PBI · IPC · Lorenz</small></h3>
     <div class="grp"><span>Medir la economía</span><div class="seg"><button data-s="PBI">PBI nominal y real</button><button data-s="IPC">Canasta e IPC</button></div></div>
     <div class="grp"><span>Distribución del ingreso</span><div class="seg"><button data-s="LOR">Curva de Lorenz y Gini</button></div></div>
     </div>
-    <div class="subs" id="sub-vf"><h3>Preguntas V/F<small>Practicar</small></h3><div class="grp"><span>Práctica</span><div class="seg"><button data-go="vf">Verdadero / Falso</button></div></div>
+    <div class="subs" id="sub-vf"><h3>Preguntas<small>Practicar</small></h3><div class="grp"><span>Práctica</span><div class="seg"><button data-go="vf">V/F y para razonar</button></div></div>
     </div>
     </div>
    </div>
@@ -513,8 +532,8 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
 <section class="vfpage" id="vf" hidden>
   <div class="vfhead">
     <div>
-      <h1>Preguntas Verdadero / Falso</h1>
-      <p class="intro">Afirmaciones para responder Verdadero o Falso, agrupadas por tema. Antes de elegir, pensá la justificación: lo importante es poder explicar <b>por qué</b>. Respondé todas y al final apretá <b>Enviar respuestas</b>: ahí aparece la corrección con la explicación de cada una.</p>
+      <h1>Preguntas</h1>
+      <p class="intro">Afirmaciones Verdadero / Falso y preguntas para razonar, agrupadas por tema. Antes de elegir, pensá la justificación: lo importante es poder explicar <b>por qué</b>. Respondé todas y al final apretá <b>Enviar respuestas</b>: ahí aparece la corrección con la explicación de cada una.</p>
     </div>
     <div class="vfscore" id="vfScore"></div>
   </div>
@@ -1541,7 +1560,7 @@ const UNITS=['base','islm','oada','mf','lab'];
 const UNIT_OF=id=>MODS[id]?MODS[id].unit:id.startsWith('OD')?'oada':'islm';
 const lastIn={base:'MKS',islm:'FE',oada:'ODDA',mf:'MFI',lab:'PBI'};
 // botón «Índice»: muestra el tema actual y abre la lista completa
-const UNAME={base:'Bases',islm:'IS-LM',oada:'OA-DA',mf:'Mundell-Fleming',lab:'Laboratorio',vf:'V/F'};
+const UNAME={base:'Bases',islm:'IS-LM',oada:'OA-DA',mf:'Mundell-Fleming',lab:'Laboratorio',vf:'Preguntas'};
 function setTopic(u,name){$('topicUnit').textContent=UNAME[u]+' ·';$('topicName').textContent=name;}
 function openIdx(){$('idx').hidden=false;document.body.classList.add('idxopen');$('topicBtn').setAttribute('aria-expanded','true');if(typeof fitTop==='function')fitTop();}
 function closeIdx(){$('idx').hidden=true;document.body.classList.remove('idxopen');$('topicBtn').setAttribute('aria-expanded','false');}
@@ -1557,7 +1576,7 @@ function selUnit(u){
 function route(){
   const h=location.hash.replace(/^#\/?/,'').split('/');let u=h[0]||'islm',id=h[1];
   closeIdx();
-  if(u==='vf'){selUnit('vf');setTopic('vf','Preguntas V/F');showPage('vf');return;}
+  if(u==='vf'){selUnit('vf');setTopic('vf','V/F y para razonar');showPage('vf');return;}
   if(!UNITS.includes(u))u='islm';
   if(!id||!(SC[id]||MODS[id])||UNIT_OF(id)!==u)id=lastIn[u];
   lastIn[u]=id;selUnit(u);setTopic(u,(MODS[id]||SC[id]).name);
@@ -2266,34 +2285,72 @@ const VF=[
   q:'En el modelo Mundell-Fleming, el supuesto de perfecta movilidad de capitales implica que el capital no puede fluir hacia donde se obtienen mayores rendimientos.',
   j:'Es al revés: con perfecta movilidad el capital fluye sin trabas hacia donde rinde más. Por eso cualquier diferencia entre i e i* se corrige y la BP es horizontal en i*.'}
 ];
-const VFT={all:'Todas',comb:'Combinadas',ext:'Casos extremos',mec:'Mecanismo y curvas',oada:'OA-DA y Phillips',mf:'Mundell-Fleming'};
+
+/* ---------- preguntas para razonar (respuesta abierta; la respuesta modelo aparece al enviar) ---------- */
+VF.push(...[
+ {q:'¿Pueden ser ciertos los dos titulares a la vez? «El Banco Central aumentó la cantidad de dinero» y «Sube la tasa de interés».',
+  a:'<b>Sí.</b> Sola, la emisión corre la LM a la derecha y baja la tasa. Pero si al mismo tiempo hay una <b>política fiscal expansiva</b> que corre la IS más de lo que se corrió la LM, el cruce queda más arriba: i sube (e Y sube seguro, porque las dos políticas lo empujan para arriba). Otra posibilidad, con precios flexibles: un shock de oferta negativo que sube P al mismo tiempo, de modo que M/P termina bajando.'},
+ {q:'¿Pueden ser ciertos los dos titulares a la vez? «El gobierno aumentó el gasto público» y «El producto no cambió».',
+  a:'<b>Sí</b>, y por varios caminos: <b>LM vertical</b> (h = 0): la tasa sube hasta que la inversión cae lo mismo que subió G. <b>OA vertical</b> (clásica o largo plazo): sube P, baja M/P, sube i y cae I. <b>Mundell-Fleming con tipo de cambio flexible</b>: entran capitales, se aprecia el peso y las exportaciones netas caen lo mismo que subió G. O una <b>política monetaria contractiva</b> simultánea que lo compense justo.'},
+ {q:'¿Pueden ser ciertos los dos titulares a la vez? «Bajó la tasa de interés y subió la inversión» y «El producto no cambió».',
+  a:'<b>Sí</b>, con una combinación de políticas: <b>G ↓ y M ↑</b> calibradas para que Y quede igual. La tasa baja y la inversión sube exactamente lo que cayó G (crowding in). Como Y y T no cambian, el consumo tampoco: solo cambia la <b>composición</b> de la demanda (más inversión privada, menos gasto público).'},
+ {q:'¿Pueden ser ciertos los dos titulares a la vez? «Sube la inflación» y «Sube el desempleo».',
+  a:'<b>Sí</b>: es la <b>estanflación</b>. Pasa con un <b>shock de oferta negativo</b> (la OA de corto plazo sube; en Phillips, la PCCP se corre hacia arriba) o cuando suben las expectativas de inflación. Con un shock de demanda solo, <b>no</b>: la demanda mueve inflación y desempleo en sentidos opuestos, sobre la misma PCCP.'},
+ {q:'En Mundell-Fleming, ¿pueden ser ciertos a la vez «El peso se apreció» y «Las reservas del Banco Central aumentaron»?',
+  a:'<b>No</b>, en el modelo con un régimen puro. Con <b>tipo de cambio flexible</b> el BC no compra ni vende dólares: las reservas no cambian. Con <b>tipo de cambio fijo</b> el BC compra los dólares que sobran justamente para que el peso <b>no</b> se aprecie: suben las reservas pero e no cambia. Las dos cosas juntas requieren un régimen intermedio (flotación administrada), que el modelo no contempla.'},
+ {q:'¿Puede cambiar la tasa de interés sin que cambie Y? Si se puede, ¿en qué casos?',
+  a:'<b>Sí.</b> <b>LM vertical</b> (h = 0) con política fiscal: i sube, Y igual. <b>IS vertical</b> (b = 0) con política monetaria: i cambia, Y igual. <b>OA clásica</b> con política fiscal: i sube, Y = Ȳ. Una <b>combinación</b> G ↑ con M ↓ calibrada para dejar Y igual.'},
+ {q:'¿Puede aumentar la cantidad de dinero sin que cambie Y? Si se puede, ¿por qué mecanismos?',
+  a:'<b>Sí.</b> <b>Trampa de liquidez</b>: la tasa no baja porque la gente se guarda el dinero nuevo. <b>b = 0</b>: la tasa baja, pero la inversión no reacciona. <b>OA clásica</b>: P sube en la misma proporción que M (neutralidad del dinero). En <b>Mundell-Fleming con tipo de cambio fijo</b>, M sube un momento, pero el BC la vuelve a bajar al vender dólares para defender el tipo de cambio: al final ni M ni Y cambian.'},
+ {q:'¿Puede cambiar la composición de la demanda agregada sin que cambie Y?',
+  a:'<b>Sí.</b> G ↓ con M ↑ (más inversión, menos gasto público). G ↑ con LM vertical u OA clásica (menos inversión). Mundell-Fleming con TC flexible y G ↑ (menos exportaciones netas). En todos Y queda igual, pero cambia <b>quién gasta</b>.'},
+ {q:'¿Puede subir el nivel de precios sin que cambie Y?',
+  a:'<b>Sí.</b> Con la <b>OA vertical</b> (clásica o en el largo plazo) una política de demanda solo sube P. En el corto plazo también puede pasar si un shock de oferta negativo y una expansión de la demanda se compensan en Y: los dos suben P.'},
+ {q:'Un alumno encuentra que una política fiscal expansiva no cambia Y. Otro llega al mismo resultado con un mecanismo totalmente distinto. ¿Qué mecanismos pueden ser?',
+  a:'<b>Por la tasa de interés</b> (economía cerrada): con LM vertical (h = 0) u OA clásica, la tasa sube hasta que la <b>inversión</b> cae lo mismo que subió G. <b>Por el tipo de cambio</b> (Mundell-Fleming con TC flexible): la tasa termina en i*, pero entran capitales, el peso se aprecia y las <b>exportaciones netas</b> caen lo mismo que subió G. En los dos hay crowding out total, pero lo que cae es distinto: I en uno, NX en el otro.'},
+ {q:'Una política monetaria contractiva no cambia Y. Un alumno lo explica en una economía abierta y otro en una cerrada. ¿Qué mecanismos usan?',
+  a:'<b>Abierta (Mundell-Fleming con TC fijo):</b> M ↓ sube i por encima de i*, entran capitales y el BC compra dólares para que el peso no se aprecie; al pagarlos emite pesos y M vuelve a su nivel. Y no cambia y el BC gana reservas. <b>Cerrada:</b> con b = 0 la tasa sube pero la inversión no reacciona; o con OA clásica P baja en la misma proporción que M, así que M/P no cambia (neutralidad).'},
+ {q:'Un compañero dice: «con tipo de cambio flexible, una política monetaria contractiva no mueve Y, porque la tasa vuelve a i*». ¿Qué le contestás?',
+  a:'Que la tasa vuelve a i*, pero <b>Y no vuelve</b>. M ↓ corre la LM a la izquierda; con i &gt; i* entran capitales, el peso se aprecia, caen las NX y la IS se corre a la izquierda hasta llegar a i*. El final está donde la LM nueva corta la BP: con <b>menos Y</b>. Con TC flexible la política monetaria es muy efectiva; la que no mueve Y es la <b>fiscal</b>.'},
+ {q:'Después de un aumento de G, la tasa de interés no cambió. Dos alumnos lo explican de forma distinta. ¿Qué mecanismos pueden ser?',
+  a:'<b>Acomodación monetaria:</b> el BC aumenta M justo lo necesario para que la LM se corra igual que la IS; Y sube con el multiplicador completo α·ΔG. <b>Trampa de liquidez:</b> la LM es horizontal y la tasa no sube aunque aumente la demanda de dinero. <b>Mundell-Fleming con perfecta movilidad:</b> en cualquier régimen la tasa termina en i* (con TC fijo además sube Y; con flexible, no).'},
+ {q:'¿Se puede aumentar Y sin que suba la tasa de interés? ¿Qué costo tiene?',
+  a:'<b>Sí.</b> Con una política fiscal expansiva <b>acomodada</b> por una monetaria expansiva: la LM se corre lo mismo que la IS, Δ(M/P) = α·k·ΔG. No hay crowding out y ΔY = α·ΔG. (También con una política monetaria expansiva sola, que baja la tasa.) El costo: la DA crece más, así que hay más presión sobre los precios; y si el gasto se financia con emisión, más riesgo de inflación.'}
+].map(o=>({t:'raz',o:'R',open:true,...o})));
+const VFT={all:'Todas',raz:'Para razonar',comb:'Combinadas',ext:'Casos extremos',mec:'Mecanismo y curvas',oada:'OA-DA y Phillips',mf:'Mundell-Fleming'};
 const VA={};let vfTema='all',vfOrig='all',vfOrder=VF.map((_,k)=>k);
 let vfSent=false;
 const vfVis=()=>vfOrder.filter(k=>vfTema==='all'||VF[k].t===vfTema);
 const vfTF=v=>v?'Verdadero':'Falso';
+const vfHas=k=>VA[k]!=null&&VA[k]!=='';
+const vfEsc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function vfCount(){const vis=vfVis(),tf=vis.filter(k=>!VF[k].open),op=vis.length-tf.length,done=vis.filter(vfHas),good=tf.filter(k=>VA[k]===VF[k].ok),falt=vis.length-done.length;
+  const txt=vfSent?`Resultado: <b>${good.length} de ${tf.length}</b> V/F bien${op?` · ${op} para razonar con respuesta modelo`:''}${falt?` · ${falt} sin responder`:''}`:`Respondiste <b>${done.length} de ${vis.length}</b>`;
+  $('vfScore').innerHTML=tf.length||vfSent?txt:`Respondiste <b>${done.length} de ${vis.length}</b>`;$('vfBarTxt').innerHTML=txt+(vfSent?'':' · la corrección aparece al enviar');
+  $('vfSend').textContent=vfSent?'↺ Volver a intentar':'Enviar respuestas';$('vfSend').disabled=!vfSent&&!done.length;}
 function vfRender(){
   const box=$('vfList');box.innerHTML='';const vis=vfVis();
   vis.forEach((k,n)=>{const v=VF[k],a=VA[k],c=document.createElement('div');
-    c.className='vf'+(vfSent?(a==null?' skip':(a===v.ok?' ok':' bad')):'');
-    const res=vfSent?(a==null?`<span class="res">Sin responder · es <b>${vfTF(v.ok)}</b></span>`:`<span class="res">${a===v.ok?'✓ Bien':'✗ No'} · es <b>${vfTF(v.ok)}</b></span>`)
-      :(a==null?'<span class="hint">Pensá la justificación antes de elegir</span>':'<span class="hint">Podés cambiarla hasta enviar</span>');
-    c.innerHTML=`<div class="vfh"><span class="num">${n+1}</span><span class="chip">${VFT[v.t]}</span></div>
-      <div class="vfq">${v.q}</div>
-      <div class="vfb"><button data-k="${k}" data-v="1"${vfSent?' disabled':''} class="${a===true?'pick':''}">Verdadero</button><button data-k="${k}" data-v="0"${vfSent?' disabled':''} class="${a===false?'pick':''}">Falso</button>${res}</div>
-      ${vfSent?`<div class="vfj">${v.j}</div>`:''}`;
+    const head=`<div class="vfh"><span class="num">${n+1}</span><span class="chip${v.open?' raz':''}">${VFT[v.t]}</span></div><div class="vfq">${v.q}</div>`;
+    if(v.open){c.className='vf open';
+      c.innerHTML=head+(vfSent?`<div class="vfmine"><span>Tu respuesta</span>${vfHas(k)?vfEsc(a):'<i>(sin responder)</i>'}</div><div class="vfj"><b>Respuesta modelo:</b> ${v.a}</div>`
+        :`<textarea class="vfta" data-t="${k}" rows="3" placeholder="Escribí tu razonamiento. La respuesta modelo aparece al enviar.">${vfEsc(a||'')}</textarea>`);}
+    else{c.className='vf'+(vfSent?(a==null?' skip':(a===v.ok?' ok':' bad')):'');
+      const res=vfSent?(a==null?`<span class="res">Sin responder · es <b>${vfTF(v.ok)}</b></span>`:`<span class="res">${a===v.ok?'✓ Bien':'✗ No'} · es <b>${vfTF(v.ok)}</b></span>`)
+        :(a==null?'<span class="hint">Pensá la justificación antes de elegir</span>':'<span class="hint">Podés cambiarla hasta enviar</span>');
+      c.innerHTML=head+`<div class="vfb"><button data-k="${k}" data-v="1"${vfSent?' disabled':''} class="${a===true?'pick':''}">Verdadero</button><button data-k="${k}" data-v="0"${vfSent?' disabled':''} class="${a===false?'pick':''}">Falso</button>${res}</div>`
+        +(vfSent?`<div class="vfj">${v.j}</div>`:'');}
     box.appendChild(c);});
-  const done=vis.filter(k=>VA[k]!=null),good=done.filter(k=>VA[k]===VF[k].ok),falt=vis.length-done.length;
-  const txt=vfSent?`Resultado: <b>${good.length} de ${vis.length}</b> bien${falt?` · ${falt} sin responder`:''}`:`Respondiste <b>${done.length} de ${vis.length}</b>`;
-  $('vfScore').innerHTML=txt;$('vfBarTxt').innerHTML=txt+(vfSent?'':' · la corrección aparece al enviar');
-  $('vfSend').textContent=vfSent?'↺ Volver a intentar':'Enviar respuestas';$('vfSend').disabled=!vfSent&&!done.length;
+  vfCount();
 }
 const vfPlain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim();};
-function vfText(){const vis=vfVis(),done=vis.filter(k=>VA[k]!=null),good=done.filter(k=>VA[k]===VF[k].ok);
-  const L=['MacroLAB · Preguntas Verdadero / Falso',`Tema: ${VFT[vfTema]} · Respondidas: ${done.length} de ${vis.length}`+(vfSent?` · Bien: ${good.length}`:''),
-    vfSent?'Ya envié mis respuestas. Abajo está cada afirmación con mi respuesta, la correcta y la justificación.':'Todavía no envié mis respuestas. Corregime cada una y explicame por qué es verdadera o falsa.',''];
+function vfText(){const vis=vfVis(),tf=vis.filter(k=>!VF[k].open),done=vis.filter(vfHas),good=tf.filter(k=>VA[k]===VF[k].ok);
+  const L=['MacroLAB · Preguntas',`Tema: ${VFT[vfTema]} · Respondidas: ${done.length} de ${vis.length}`+(vfSent&&tf.length?` · V/F bien: ${good.length} de ${tf.length}`:''),
+    vfSent?'Ya envié mis respuestas. Abajo está cada pregunta con mi respuesta y la respuesta correcta o modelo.':'Todavía no envié mis respuestas. Corregime cada una y explicame el razonamiento.',''];
   vis.forEach((k,n)=>{const v=VF[k],a=VA[k];L.push(`${n+1}. [${VFT[v.t]}] ${vfPlain(v.q)}`);
-    L.push('   Mi respuesta: '+(a==null?'(sin responder)':vfTF(a))+(vfSent?` · Correcta: ${vfTF(v.ok)}${a==null?'':a===v.ok?' ✓':' ✗'}`:''));
-    if(vfSent)L.push('   Justificación: '+vfPlain(v.j));L.push('');});
+    if(v.open){L.push('   Mi respuesta: '+(vfHas(k)?String(a).replace(/\s*\n\s*/g,' / '):'(sin responder)'));if(vfSent)L.push('   Respuesta modelo: '+vfPlain(v.a));}
+    else{L.push('   Mi respuesta: '+(a==null?'(sin responder)':vfTF(a))+(vfSent?` · Correcta: ${vfTF(v.ok)}${a==null?'':a===v.ok?' ✓':' ✗'}`:''));if(vfSent)L.push('   Justificación: '+vfPlain(v.j));}
+    L.push('');});
   return L.join('\n');}
 async function vfCopy(){const t=vfText(),b=$('vfCopy');let ok=false;
   try{await navigator.clipboard.writeText(t);ok=true;}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy');}catch(_){}ta.remove();}
@@ -2304,12 +2361,13 @@ function vfInit(){
   mk('vfTemas',VFT,'all',v=>vfTema=v);
   $('vfList').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b||b.disabled||vfSent)return;const k=+b.dataset.k,v=b.dataset.v==='1';
     if(VA[k]===v)delete VA[k];else VA[k]=v;vfRender();};   // tocar la misma otra vez la desmarca
+  $('vfList').oninput=e=>{const k=e.target.dataset.t;if(k==null)return;const t=e.target.value;if(t.trim())VA[+k]=t;else delete VA[+k];vfCount();};
   $('vfShuffle').onclick=()=>{for(let i=vfOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[vfOrder[i],vfOrder[j]]=[vfOrder[j],vfOrder[i]];}vfRender();};
   $('vfReset').onclick=()=>{for(const k in VA)delete VA[k];vfSent=false;vfOrder=VF.map((_,k)=>k);vfRender();};
   $('vfSend').onclick=()=>{
     if(vfSent){for(const k in VA)delete VA[k];vfSent=false;vfRender();scrollTo({top:0,behavior:'smooth'});return;}
-    const falt=vfVis().filter(k=>VA[k]==null).length;
-    if(falt&&!confirm(`Te ${falt===1?'falta 1 afirmación':'faltan '+falt+' afirmaciones'} sin responder. ¿Enviar igual?`))return;
+    const falt=vfVis().filter(k=>!vfHas(k)).length;
+    if(falt&&!confirm(`Te ${falt===1?'falta 1 pregunta':'faltan '+falt+' preguntas'} sin responder. ¿Enviar igual?`))return;
     vfSent=true;vfRender();scrollTo({top:0,behavior:'smooth'});};
   $('vfCopy').onclick=vfCopy;
   vfRender();
@@ -2360,7 +2418,7 @@ function modDraw(){if(!MOD)return;MS.innerHTML=MDEFS+MOD.draw(MSt);
 function applyVB(){if(!MOD)return;MNlast=MN();const vb=typeof MOD.vb==='function'?MOD.vb(MNlast):MOD.vb,[,,w,h]=vb.split(' ').map(Number);
   MS.setAttribute('viewBox',vb);$('mstage').style.setProperty('--ar',w/h);}
 addEventListener('resize',()=>{if(MOD&&MN()!==MNlast){applyVB();modDraw();}});
-function cumSet(k){const o={...MOD.init};for(let j=0;j<=k;j++)Object.assign(o,MOD.steps[j].set||{});return o;}
+function cumSet(k){const o={...MOD.init};if(MOD.keep)MOD.keep.forEach(q=>{if(q in MSt)o[q]=MSt[q];});for(let j=0;j<=k;j++)Object.assign(o,MOD.steps[j].set||{});return o;}
 function mGo(k,instant){if(typeof hideInfo==='function')hideInfo();
   Mstep=Math.max(0,Math.min(MOD.steps.length-1,k));const s=MOD.steps[Mstep],last=Mstep===MOD.steps.length-1;
   Mdur=s.dur||1.2;modSet(cumSet(Mstep),instant);
@@ -2383,6 +2441,7 @@ function buildCtrls(){const c=$('mctl');c.innerHTML='';
       if(/^↺/.test(o.l)){RB.hidden=false;RB.onclick=run;return;}   // «volver al ejemplo» va arriba, como enlace
       const x=document.createElement('button');x.innerHTML=o.l.replace(/^(?:📍|⏭)\s*/u,'');if(/^[▶⏭]/u.test(o.l))x.className='pri';if(o.title)x.title=o.title;
       x.onclick=run;b.appendChild(x);});if(b.children.length)c.appendChild(b);}
+  c.onclick=e=>{const b=e.target.closest('[data-set]');if(!b)return;hideInfo();Mdur=1;modSet(JSON.parse(b.dataset.set));};
   c.oninput=e=>{const k=e.target.dataset.k;if(!k||e.target.value==='')return;const v=+e.target.value;if(!isFinite(v))return;
     MSt[k]=v;Mu=1;if(MOD.onInput)MOD.onInput(k,MSt);modDraw();};}
 function syncCtrls(){if(!MOD)return;
@@ -2390,6 +2449,7 @@ function syncCtrls(){if(!MOD)return;
     const p=x=>(Math.max(o.min,Math.min(o.max,x))-o.min)/(o.max-o.min)*100,z=o.min<0&&o.max>0?p(0):0,a=Math.min(z,p(v)),b=Math.max(z,p(v));
     i.style.background=`linear-gradient(to right,#dde1e7 ${a}%,#1b1b1b ${a}%,#1b1b1b ${b}%,#dde1e7 ${b}%)`;   // relleno desde el mínimo (o desde 0 si el rango es ±)
     const out=$('mo_'+o.k);out.textContent=o.f?o.f(MSt):fmt(v,o.d||0)+(o.u||'');out.classList.toggle('chg',Math.abs(v-(MOD.init[o.k]??v))>1e-9);});
+  $('mctl').querySelectorAll('[data-set]').forEach(b=>{const o=JSON.parse(b.dataset.set);b.classList.toggle('sel',Object.entries(o).every(([k,v])=>typeof v==='number'?Math.abs(MSt[k]-v)<1e-6:MSt[k]===v));});
   $('mctl').querySelectorAll('input[type=number]').forEach(i=>{if(document.activeElement!==i)i.value=+(+MSt[i.dataset.k]).toFixed(+(i.dataset.d||2));});}
 function loadMod(id){MOD=MODS[id];MOD.id=id;MPICK=null;hideInfo();mUnzoom();
   $('mscn').textContent=MOD.name;document.title='MacroLAB';
@@ -2421,28 +2481,28 @@ function modKey(e){
 /* =========================================================
    1) MODELO KEYNESIANO SIMPLE (cruz keynesiana y multiplicador)
    ========================================================= */
-const kA=S=>S.C0-S.c*S.T+S.I+S.G, kY=S=>kA(S)/(1-S.c);
+const kA=S=>S.C0-S.c*S.T+S.I+S.G, kS=S=>S.c*(1-(S.t||0)),kY=S=>kA(S)/(1-kS(S));
 const MKS={unit:'base',name:'Modelo keynesiano simple',vb:'0 0 780 720',ar:780/720,
-  init:{C0:20,c:.5,I:40,G:30,T:20,rA:80,rc:.5,ref:0,stair:0,s45:1,sDA:0,sE:0,gap:0},
+  init:{C0:20,c:.5,t:0,I:40,G:30,T:20,rA:80,rc:.5,ref:0,stair:0,s45:1,sDA:0,sE:0,gap:0},
   draw(S){const A=kA(S),Y=kY(S),Yr=S.rA/(1-S.rc),M=niceMax(Math.max(Y,S.ref>.01?Yr:0,200)*1.25);
     const P={x0:110,x1:700,y0:640,y1:60,X:[0,M],Y:[0,M]};let s=mAxes(P,'Y','DA');
     const l45=mLine(P,[0,0],[M,M],'#555');s+=mG('x45',l45.s+mT(sx(P,M*.86),sy(P,M*.93),'45° (DA = Y)','lab','end','#555'),S.s45);
-    const showRef=S.ref>.01&&(Math.abs(A-S.rA)>.3||Math.abs(S.c-S.rc)>.004);
+    const showRef=S.ref>.01&&(Math.abs(A-S.rA)>.3||Math.abs(kS(S)-S.rc)>.004);
     if(showRef){const l=mLine(P,[0,S.rA],[M,S.rA+S.rc*M],C.blue,{dash:1});
       s+=mG('da0',l.s+(l.e?mT(sx(P,l.e[0])+8,sy(P,l.e[1])+22,'DA₀','lab','start',C.blue):''),S.ref);}
-    const dcol=showRef?C.orange:C.blue,ld=mLine(P,[0,A],[M,A+S.c*M],dcol);
+    const dcol=showRef?C.orange:C.blue,ld=mLine(P,[0,A],[M,A+kS(S)*M],dcol);
     s+=mG('da',ld.s+(ld.e?mT(sx(P,ld.e[0])+8,sy(P,ld.e[1])-6,showRef?'DA₁':'DA','lab','start',dcol):''),S.sDA);
     if(A>=0&&A<=M)s+=mG('A',mPt(sx(P,0),sy(P,A),dcol,0,6)+mT(sx(P,0)+14,sy(P,A)+24,'A','small','start',dcol),S.sDA);
     if(S.gap>.01&&Y>0&&Y<M){const yl=Y*.45,yh=Math.min(M*.97,Y+(M-Y)*.62);
-      const gl=`<line x1="${sx(P,yl)}" y1="${sy(P,yl)}" x2="${sx(P,yl)}" y2="${sy(P,A+S.c*yl)}" stroke="${C.green}" stroke-width="5"/>`
+      const gl=`<line x1="${sx(P,yl)}" y1="${sy(P,yl)}" x2="${sx(P,yl)}" y2="${sy(P,A+kS(S)*yl)}" stroke="${C.green}" stroke-width="5"/>`
         +`<line x1="${sx(P,yl)+10}" y1="${sy(P,yl)+26}" x2="${sx(P,yl)+70}" y2="${sy(P,yl)+26}" stroke="${C.green}" stroke-width="3" marker-end="url(#mag)"/>`
-        +mT(sx(P,yl)+8,(sy(P,yl)+sy(P,A+S.c*yl))/2+6,'DA > Y','small','start',C.green)+mT(sx(P,yl)+78,sy(P,yl)+32,'Y ↑','small','start',C.green);
-      const gh=`<line x1="${sx(P,yh)}" y1="${sy(P,A+S.c*yh)}" x2="${sx(P,yh)}" y2="${sy(P,yh)}" stroke="${C.red}" stroke-width="5"/>`
-        +`<line x1="${sx(P,yh)-10}" y1="${sy(P,A+S.c*yh)+26}" x2="${sx(P,yh)-70}" y2="${sy(P,A+S.c*yh)+26}" stroke="${C.red}" stroke-width="3" marker-end="url(#mar)"/>`
-        +mT(sx(P,yh)+8,(sy(P,yh)+sy(P,A+S.c*yh))/2+6,'DA < Y','small','start',C.red)+mT(sx(P,yh)-78,sy(P,A+S.c*yh)+32,'Y ↓','small','end',C.red);
+        +mT(sx(P,yl)+8,(sy(P,yl)+sy(P,A+kS(S)*yl))/2+6,'DA > Y','small','start',C.green)+mT(sx(P,yl)+78,sy(P,yl)+32,'Y ↑','small','start',C.green);
+      const gh=`<line x1="${sx(P,yh)}" y1="${sy(P,A+kS(S)*yh)}" x2="${sx(P,yh)}" y2="${sy(P,yh)}" stroke="${C.red}" stroke-width="5"/>`
+        +`<line x1="${sx(P,yh)-10}" y1="${sy(P,A+kS(S)*yh)+26}" x2="${sx(P,yh)-70}" y2="${sy(P,A+kS(S)*yh)+26}" stroke="${C.red}" stroke-width="3" marker-end="url(#mar)"/>`
+        +mT(sx(P,yh)+8,(sy(P,yh)+sy(P,A+kS(S)*yh))/2+6,'DA < Y','small','start',C.red)+mT(sx(P,yh)-78,sy(P,A+kS(S)*yh)+32,'Y ↓','small','end',C.red);
       s+=mG('gapL',gl,S.gap)+mG('gapH',gh,S.gap);}
     if(showRef&&S.stair>.001){const n=9;let p=S.stair*n,y=Yr,d=`M${sx(P,y)} ${sy(P,y)}`;
-      for(let k=0;k<n&&p>0;k++){const up=A+S.c*y,f1=Math.min(1,p*2);d+=` L${sx(P,y)} ${sy(P,lerp(y,up,f1))}`;
+      for(let k=0;k<n&&p>0;k++){const up=A+kS(S)*y,f1=Math.min(1,p*2);d+=` L${sx(P,y)} ${sy(P,lerp(y,up,f1))}`;
         if(p>.5){const f2=Math.min(1,(p-.5)*2);d+=` L${sx(P,lerp(y,up,f2))} ${sy(P,up)}`;}y=up;p-=1;}
       s+=mG('stair',`<path d="${d}" fill="none" stroke="${C.green}" stroke-width="2.6"/><path d="${d}" class="mhit"/>`,1);}
     if(showRef&&Yr>=0&&Yr<=M)s+=mG('E0',mDash(sx(P,Yr),sy(P,Yr),sx(P,Yr),P.y0,C.blue)+mPt(sx(P,Yr),sy(P,Yr),C.blue)+mT(sx(P,Yr),P.y0+28,'Y₀','lab','middle',C.blue),S.ref);
@@ -2450,15 +2510,15 @@ const MKS={unit:'base',name:'Modelo keynesiano simple',vb:'0 0 780 720',ar:780/7
       s+=mG('E',mDash(sx(P,Y),sy(P,Y),sx(P,Y),P.y0,col)+mPt(sx(P,Y),sy(P,Y),col)+mT(sx(P,Y),P.y0+28,showRef?'Y₁':'Y*','lab','middle',col)
         +mT(sx(P,Y)-14,sy(P,Y)-12,showRef?'E₁':'E','lab','end',col),S.sE);}
     return s;},
-  read(S){const A=kA(S),al=1/(1-S.c),Y=kY(S);
-    let h=mStats([{l:'Gasto autónomo',v:fmt(A,1),s:'A = C₀ − c·T + I + G'},{l:'Multiplicador',v:fmt(al,2),s:'α = 1 / (1 − c)'},{l:'Producto',v:fmt(Y,1),s:'Y = α · A',hl:1}]);
+  read(S){const A=kA(S),al=1/(1-kS(S)),Y=kY(S);
+    let h=mStats([{l:'Gasto autónomo',v:fmt(A,1),s:'A = C₀ − c·T + I + G'},{l:'Multiplicador',v:fmt(al,2),s:'α = 1 / (1 − c(1 − t))'},{l:'Producto',v:fmt(Y,1),s:'Y = α · A',hl:1}]);
     if(S.ref>.5){const Yr=S.rA/(1-S.rc),dA=A-S.rA,dY=Y-Yr;
-      h+=mNote(`Desde el punto de partida: ΔA = <b>${sgn(dA)}</b> ⇒ ΔY = <b>${sgn(dY)}</b>`+(Math.abs(S.c-S.rc)<.004&&Math.abs(dA)>.05?` = ${fmt(al,2)} × ${sgn(dA)}`:''));}
+      h+=mNote(`Desde el punto de partida: ΔA = <b>${sgn(dA)}</b> ⇒ ΔY = <b>${sgn(dY)}</b>`+(Math.abs(kS(S)-S.rc)<.004&&Math.abs(dA)>.05?` = ${fmt(al,2)} × ${sgn(dA)}`:''));}
     return h;},
   ctrls:[{k:'c',l:'c (propensión a consumir)',min:.3,max:.8,st:.05,d:2},{k:'G',l:'G (gasto público)',min:0,max:80,st:1},
-    {k:'I',l:'I (inversión)',min:0,max:80,st:1},{k:'T',l:'T (impuestos)',min:0,max:80,st:1},{k:'C0',l:'C₀ (consumo autónomo)',min:0,max:60,st:1}],
-  btns:[{l:'📍 Marcar como punto de partida',title:'Guarda la DA actual como DA₀ para comparar',set:S=>({ref:1,rA:kA(S),rc:S.c,stair:0})},
-    {l:'▶ Ver las rondas del multiplicador',dur:3.5,set:S=>{S.stair=0;return S.ref>.5?{stair:1}:{ref:1,rA:kA(S),rc:S.c,stair:0};}},
+    {k:'I',l:'I (inversión)',min:0,max:80,st:1},{k:'T',l:'T₀ (impuestos fijos)',min:0,max:80,st:1},{k:'t',l:'t (alícuota)',min:0,max:.4,st:.05,d:2},{k:'C0',l:'C₀ (consumo autónomo)',min:0,max:60,st:1}],
+  btns:[{l:'📍 Marcar como punto de partida',title:'Guarda la DA actual como DA₀ para comparar',set:S=>({ref:1,rA:kA(S),rc:kS(S),stair:0})},
+    {l:'▶ Ver las rondas del multiplicador',dur:3.5,set:S=>{S.stair=0;return S.ref>.5?{stair:1}:{ref:1,rA:kA(S),rc:kS(S),stair:0};}},
     {l:'↺ Volver al ejemplo',set:{C0:20,c:.5,I:40,G:30,T:20,ref:0,stair:0,s45:1,sDA:1,sE:1,gap:0}}],
   steps:[
    {t:'La recta de 45°',set:{},txt:['En el eje horizontal está lo que se <b>produce</b> (Y). En el vertical, la <b>demanda agregada</b> (DA): lo que familias, empresas y Estado quieren comprar.',
@@ -2478,16 +2538,17 @@ const MKS={unit:'base',name:'Modelo keynesiano simple',vb:'0 0 780 720',ar:780/7
      'Sumando todo: <b>ΔY = ΔG · (1 + c + c² + …) = ΔG / (1 − c) = α · ΔG</b>.',
      '<span class="box">Ejemplo: c = 0,5 ⇒ α = 2 ⇒ ΔY = 2 × 20 = 40</span>']},
    {t:'¿De qué depende el multiplicador?',set:{},txt:['Cuanto más grande es <b>c</b>, más se gasta en cada ronda y <b>más grande es α</b>. Probá mover c en los controles.',
-     'Si suben los impuestos (<b>T ↑</b>), cae el ingreso disponible y la DA baja <b>c · ΔT</b>. El multiplicador de T es <b>−c · α</b>, más chico que el de G.',
+     'Si suben los impuestos (<b>T ↑</b>), cae el ingreso disponible y la DA baja <b>c · ΔT</b>. El multiplicador de T es <b>−c · α</b>, más chico que el de G. Las transferencias (TR) funcionan al revés: multiplicador <b>c · α</b>.',
+     'Con un impuesto proporcional <b>t</b>, en cada ronda una parte se va en impuestos: la DA queda más plana y <b>α = 1 / (1 − c(1 − t))</b> es menor. Probá mover t.',
      '<span class="tip">Si G y T suben lo mismo (<b>presupuesto equilibrado</b>), Y sube exactamente eso: el multiplicador es 1.</span>']},
    {t:'Del MKS a IS-LM',set:{},txt:['El MKS supone la <b>tasa de interés fija</b>.',
      'En IS-LM, cuando Y sube también sube la demanda de dinero y la tasa. La inversión cae y se pierde parte del multiplicador (<b>crowding out</b>). Por eso ahí <b>ΔY &lt; α · ΔG</b>.',
      'Seguí con <a href="#/base/DIS">Derivar la IS</a>: es este mismo gráfico, pero cambiando la tasa.']}],
   x:{x45:XH('Recta de 45°',['Junta todos los puntos donde DA = Y: lo que se quiere comprar es justo lo que se produce.','No es una conducta de nadie: es la condición de equilibrio. El equilibrio está sobre ella.']),
-    da:S=>XH('Demanda agregada'+(S.ref>.5?' nueva (DA₁)':' (DA)'),[`DA = A + c·Y = ${fmt(kA(S),1)} + ${fmt(S.c,2)}·Y.`,'Pendiente c: de cada peso extra de ingreso se gasta c. Como c &lt; 1, es más plana que la de 45°.','Si cambia G, I, T o C₀ se desplaza paralela. Si cambia c, gira.'],S.ref>.5?C.orange:C.blue),
+    da:S=>XH('Demanda agregada'+(S.ref>.5?' nueva (DA₁)':' (DA)'),[`DA = A + c·Y = ${fmt(kA(S),1)} + ${fmt(kS(S),2)}·Y.`,'Pendiente c: de cada peso extra de ingreso se gasta c. Como c &lt; 1, es más plana que la de 45°.','Si cambia G, I, T o C₀ se desplaza paralela. Si cambia c, gira.'],S.ref>.5?C.orange:C.blue),
     da0:S=>XH('Demanda agregada inicial (DA₀)',[`Es la DA del punto de partida: DA = ${fmt(S.rA,1)} + ${fmt(S.rc,2)}·Y.`,'Queda punteada para comparar con la nueva.'],C.blue),
     A:S=>XH('Gasto autónomo (A)',[`A = C₀ − c·T + I + G = ${fmt(kA(S),1)}.`,'Es lo que se gasta aunque el ingreso sea 0. Es la ordenada al origen de la DA.']),
-    E:S=>XH(S.ref>.5?'Nuevo equilibrio (E₁)':'Equilibrio (E)',[`Y = α · A = ${fmt(1/(1-S.c),2)} × ${fmt(kA(S),1)} = ${fmt(kY(S),1)}.`,'Acá DA = Y: no sobran ni faltan bienes y los stocks no cambian.'],S.ref>.5?C.orange:C.blue),
+    E:S=>XH(S.ref>.5?'Nuevo equilibrio (E₁)':'Equilibrio (E)',[`Y = α · A = ${fmt(1/(1-kS(S)),2)} × ${fmt(kA(S),1)} = ${fmt(kY(S),1)}.`,'Acá DA = Y: no sobran ni faltan bienes y los stocks no cambian.'],S.ref>.5?C.orange:C.blue),
     E0:S=>XH('Equilibrio inicial (E₀)',[`Y₀ = ${fmt(S.rA/(1-S.rc),1)}: el equilibrio antes del cambio.`],C.blue),
     stair:S=>XH('Rondas del multiplicador',['Cada escalón es una ronda: sube la DA (tramo vertical), las empresas producen eso (tramo horizontal hasta la de 45°) y con ese ingreso extra se gasta otra parte c.',`Los escalones se achican porque en cada ronda se gasta solo c = ${fmt(S.c,2)} de lo que se cobra.`],C.green),
     gapL:XH('DA > Y: faltan bienes',['Se vende más de lo que se produce ⇒ bajan los stocks ⇒ las empresas producen más.','Y sube hasta llegar al equilibrio.'],C.green),
@@ -2634,53 +2695,53 @@ const PHI={unit:'oada',name:'Curva de Phillips',vb:N=>N?'0 0 640 660':'0 0 1000 
     for(let v=2;v<=12;v+=2)s+=`<line x1="${sx(P,v)}" y1="${P.y0}" x2="${sx(P,v)}" y2="${P.y0+6}" stroke="#1b1b1b"/>`;
     s+=`<line x1="${P.x0}" y1="${sy(P,0)}" x2="${P.x1}" y2="${sy(P,0)}" stroke="#c9ced6" stroke-dasharray="3 5"/>`;
     s+=mG('un',mT(sx(P,UN),P.y0+28,'uₙ = 6','small','middle',C.blue)+`<circle cx="${sx(P,UN)}" cy="${P.y0}" r="16" class="mhitc"/>`);
-    {const l=mLine(P,[UN,-2],[UN,14],C.purple,{w:3.4});s+=mG('lr',l.s+mT(sx(P,UN)+10,P.y1+16,'CPLP (vertical en uₙ)','small','start',C.purple),S.sLR);}
+    {const l=mLine(P,[UN,-2],[UN,14],C.purple,{w:3.4});s+=mG('lr',l.s+mT(sx(P,UN)+10,P.y1+16,'PCLP (vertical en uₙ)','small','start',C.purple),S.sLR);}
     // curva de corto plazo: se muestrea entre la u donde π = 14 y u = 12
     const curve=(pe,sh)=>{const u0=Math.max(.4,phU(14,pe,sh)),pts=[];for(let k=0;k<=80;k++){const u=u0+(12-u0)*k/80,p=pe+phGap(u)+sh;if(p>=-2)pts.push([u,p]);}return pts;};
     const path=(pts,col,dash)=>{const d=mPath(P,pts);return `<path d="${d}" class="mcv" stroke="${col}" ${dash?'stroke-dasharray="9 7"':''} stroke-width="${dash?2.6:3.4}"/><path d="${d}" class="mhit"/>`;};
     const moved=S.sG0>.01&&Math.abs(S.pe+S.sh-S.pe0)>.05;
-    if(moved){const pts=curve(S.pe0,0),e=pts[pts.length-1];s+=mG('sr0',path(pts,C.blue,1)+mT(sx(P,e[0])-4,sy(P,e[1])+26,N?'CPCP anterior':`CPCP anterior (πᵉ = ${fmt(S.pe0,1)} %)`,'small','end',C.blue),S.sG0);
+    if(moved){const pts=curve(S.pe0,0),e=pts[pts.length-1];s+=mG('sr0',path(pts,C.blue,1)+mT(sx(P,e[0])-4,sy(P,e[1])+26,N?'PCCP anterior':`PCCP anterior (πᵉ = ${fmt(S.pe0,1)} %)`,'small','end',C.blue),S.sG0);
       // flechas horizontales punteadas: cuánto se corre la curva a la derecha (o izquierda)
       let a='';[S.pe0+1.6,S.pe0+3.2].forEach(L=>{const u1=phU(L,S.pe0,0),u2=phU(L,S.pe,S.sh);
         if(isFinite(u1)&&isFinite(u2)&&Math.abs(u2-u1)>.35&&L<=13.5&&u1>=.5&&u2<=11.8){const g=(u2>u1?1:-1)*.18;
           a+=`<line x1="${sx(P,u1+g)}" y1="${sy(P,L)}" x2="${sx(P,u2-g)}" y2="${sy(P,L)}" stroke="#2b3a67" stroke-width="2.4" stroke-dasharray="3 6" stroke-linecap="round" marker-end="url(#mah)"/>`;}});
       s+=mG('shift',a+`<rect x="${P.x0}" y="${sy(P,S.pe0+5.6)}" width="${P.x1-P.x0}" height="${sy(P,S.pe0+1)-sy(P,S.pe0+5.6)}" fill="transparent"/>`,S.sG0);}
-    {const pts=curve(S.pe,S.sh),e=pts[pts.length-1];s+=mG('sr',path(pts,C.red)+mT(sx(P,e[0])-4,sy(P,e[1])-12,N?'CPCP':`CPCP (πᵉ = ${fmt(S.pe,1)} %${Math.abs(S.sh)>.05?', con shock':''})`,'small','end',C.red));}
+    {const pts=curve(S.pe,S.sh),e=pts[pts.length-1];s+=mG('sr',path(pts,C.red)+mT(sx(P,e[0])-4,sy(P,e[1])-12,N?'PCCP':`PCCP (πᵉ = ${fmt(S.pe,1)} %${Math.abs(S.sh)>.05?', con shock':''})`,'small','end',C.red));}
     (S.marks||[]).forEach((m,k)=>{s+=mG('mk'+k,mPt(sx(P,m.u),sy(P,m.p),'#555',1,5.5)+mT(sx(P,m.u)+(m.r?12:-12),sy(P,m.p)+(m.d||-10),m.l,'lab',m.r?'start':'end','#555'));});
     const pi=phPi(S);if(inP(P,S.u,pi))s+=mG('E',mDash(P.x0,sy(P,pi),sx(P,S.u),sy(P,pi),C.orange)+mDash(sx(P,S.u),sy(P,pi),sx(P,S.u),P.y0,C.orange)+mPt(sx(P,S.u),sy(P,pi),C.orange,0,8)
       +mT(sx(P,S.u)+14,sy(P,pi)-14,`π = ${fmt(pi,1)} %`,'lab','start',C.orange));
     return s;},
   read(S){const pi=phPi(S),gap=pi-S.pe;
     return mStats([{l:'Esperada',v:fmt(S.pe,1)+' %',s:'πᵉ'},{l:'Desempleo',v:fmt(S.u,1)+' %',s:'u (uₙ = 6 %)'},{l:'Inflación',v:fmt(pi,1)+' %',s:'πᵉ + efecto de u + shock',hl:1}])
-      +mNote(Math.abs(gap)<.05?'π = πᵉ: nadie se equivoca y no hay motivo para cambiar las expectativas.':gap>0?'π &gt; πᵉ: la inflación sorprendió para arriba ⇒ el próximo período <b>πᵉ sube</b> y la CPCP se corre a la derecha.':'π &lt; πᵉ: la inflación sorprendió para abajo ⇒ el próximo período <b>πᵉ baja</b> y la CPCP se corre a la izquierda.',Math.abs(gap)<.05?'g':'r');},
+      +mNote(Math.abs(gap)<.05?'π = πᵉ: nadie se equivoca y no hay motivo para cambiar las expectativas.':gap>0?'π &gt; πᵉ: la inflación sorprendió para arriba ⇒ el próximo período <b>πᵉ sube</b> y la PCCP se corre a la derecha.':'π &lt; πᵉ: la inflación sorprendió para abajo ⇒ el próximo período <b>πᵉ baja</b> y la PCCP se corre a la izquierda.',Math.abs(gap)<.05?'g':'r');},
   ctrls:[{k:'pe',l:'πᵉ (inflación esperada)',min:0,max:10,st:.1,d:1,u:' %'},{k:'u',l:'u (desempleo)',min:2,max:11,st:.1,d:1,u:' %'},{k:'sh',l:'Shock de oferta',min:-3,max:5,st:.1,d:1}],
-  btns:[{l:'⏭ Pasa un período (πᵉ ← π de hoy)',title:'Expectativas adaptativas: se espera la inflación que hubo',set:S=>({pe:+phPi(S).toFixed(2),pe0:S.pe,sG0:1})},
+  btns:[{l:'⏭ Pasa un período (πᵉ ← π de hoy)',title:'Expectativas lentas: se espera la inflación que hubo',set:S=>({pe:+phPi(S).toFixed(2),pe0:S.pe,sG0:1})},
     {l:'↺ Volver al inicio',set:{pe:2,u:6,sh:0,pe0:2,sG0:0,sLR:1,marks:[]}}],
   playT:'Jugá vos · probá dejar u en 4 % y apretar «Pasa un período» varias veces',
   steps:[
    {t:'Un menú: inflación o desempleo',set:{},txt:['Históricamente se observó una relación: cuando el <b>desempleo era bajo, la inflación era alta</b>, y al revés.',
-     'Parecía un menú para el gobierno: <b>menos desempleo a cambio de más inflación</b>. Esa es la curva de Phillips de <b>corto plazo</b> (<b class="red">CPCP</b>).',
-     'La <b class="purple">CPLP</b> (largo plazo) es vertical en la tasa natural de desempleo <b>uₙ</b>. En el ejemplo arrancamos en <b>A</b>: u = uₙ = 6 % y π = πᵉ = 2 %.']},
+     'Parecía un menú para el gobierno: <b>menos desempleo a cambio de más inflación</b>. Esa es la curva de Phillips de <b>corto plazo</b> (<b class="red">PCCP</b>).',
+     'La <b class="purple">PCLP</b> (largo plazo) es vertical en la tasa natural de desempleo <b>uₙ</b>. En el ejemplo arrancamos en <b>A</b>: u = uₙ = 6 % y π = πᵉ = 2 %.']},
    {t:'Política expansiva: de A a B',set:{u:4,marks:[{u:6,p:2,l:'A',r:1,d:28}]},txt:['El gobierno expande la demanda (<b>G ↑ o M ↑</b>). Las empresas venden más, contratan y los precios suben más rápido.',
-     'Nos movemos <u>sobre</u> la CPCP, de A a <b>B</b>: <b>u baja</b> y <b>π sube</b> (en el ejemplo, a 4 % y 3,6 %).',
+     'Nos movemos <u>sobre</u> la PCCP, de A a <b>B</b>: <b>u baja</b> y <b>π sube</b> (en el ejemplo, a 4 % y 3,6 %).',
      '<span class="tip">Es lo mismo que en OA-DA: la DA se corre a la derecha y P sube sobre la OA de corto plazo.</span>']},
    {t:'Se ajustan las expectativas: de B a C',set:{pe:3.6,pe0:2,sG0:1,u:6,marks:[{u:6,p:2,l:'A',r:1,d:28},{u:4,p:3.6,l:'B'},{u:6,p:3.6,l:'C',d:-14}]},txt:['Los trabajadores notan que la inflación fue 3,6 % y no 2 %: ahora esperan <b>πᵉ = 3,6 %</b> y piden salarios más altos.',
-     'La CPCP <b>se desplaza a la derecha</b> (las flechas punteadas). Con la misma inflación de B, el desempleo vuelve a <b>uₙ</b>: punto <b>C</b>, sobre la CPLP.',
+     'La PCCP <b>se desplaza a la derecha</b> (las flechas punteadas). Con la misma inflación de B, el desempleo vuelve a <b>uₙ</b>: punto <b>C</b>, sobre la PCLP.',
      'Resultado: el mismo desempleo que al principio, pero con <b>más inflación</b>.']},
-   {t:'Si insisten, la inflación se acelera',set:{u:4,marks:[{u:6,p:2,l:'A',r:1,d:28},{u:4,p:3.6,l:'B'},{u:6,p:3.6,l:'C',d:-14}]},txt:['Para bajar otra vez el desempleo a 4 % hay que moverse sobre la CPCP nueva: hace falta <b>π = 5,2 %</b>.',
+   {t:'Si insisten, la inflación se acelera',set:{u:4,marks:[{u:6,p:2,l:'A',r:1,d:28},{u:4,p:3.6,l:'B'},{u:6,p:3.6,l:'C',d:-14}]},txt:['Para bajar otra vez el desempleo a 4 % hay que moverse sobre la PCCP nueva: hace falta <b>π = 5,2 %</b>.',
      'Y cuando las expectativas se pongan al día, la curva se va a correr de nuevo. Mantener u <b>por debajo de uₙ</b> solo se puede con <b>inflación cada vez más alta</b> (aceleracionismo).']},
-   {t:'Largo plazo: la CPLP es vertical',set:{pe:5.2,pe0:3.6,u:6,marks:[{u:6,p:2,l:'A',r:1,d:28},{u:4,p:3.6,l:'B'},{u:6,p:3.6,l:'C',d:-14},{u:4,p:5.2,l:'D'}]},txt:['Las expectativas se ajustan otra vez: la CPCP se corre a la derecha y el desempleo vuelve a <b>uₙ</b>, ahora con π = 5,2 %.',
-     'Los puntos A, C y este último están todos sobre la <b class="purple">CPLP</b>: en el largo plazo no hay menú, el desempleo vuelve a uₙ con cualquier inflación (Friedman y Phelps).',
+   {t:'Largo plazo: la PCLP es vertical',set:{pe:5.2,pe0:3.6,u:6,marks:[{u:6,p:2,l:'A',r:1,d:28},{u:4,p:3.6,l:'B'},{u:6,p:3.6,l:'C',d:-14},{u:4,p:5.2,l:'D'}]},txt:['Las expectativas se ajustan otra vez: la PCCP se corre a la derecha y el desempleo vuelve a <b>uₙ</b>, ahora con π = 5,2 %.',
+     'Los puntos A, C y este último están todos sobre la <b class="purple">PCLP</b>: en el largo plazo no hay menú, el desempleo vuelve a uₙ con cualquier inflación (Friedman y Phelps).',
      '<span class="tip">Es el espejo de la OA de largo plazo, vertical en Ȳ: a la larga la demanda solo mueve precios.</span>']},
-   {t:'Shock de oferta: estanflación',set:{pe:2,pe0:2,u:7,sh:3,sG0:1,marks:[{u:6,p:2,l:'A',r:1,d:28}]},txt:['Un <b>shock de oferta</b> (por ejemplo, sube el petróleo) encarece producir: la CPCP se <b>desplaza a la derecha / hacia arriba</b> sin que cambie la demanda.',
+   {t:'Shock de oferta: estanflación',set:{pe:2,pe0:2,u:7,sh:3,sG0:1,marks:[{u:6,p:2,l:'A',r:1,d:28}]},txt:['Un <b>shock de oferta</b> (por ejemplo, sube el petróleo) encarece producir: la PCCP se <b>desplaza a la derecha / hacia arriba</b> sin que cambie la demanda.',
      'Resultado: <b>más inflación y más desempleo a la vez</b>. Eso es la <b>estanflación</b>, el mismo caso que el shock de oferta de OA-DA.']},
    {t:'Bajar la inflación cuesta',set:{pe:6,pe0:6,sh:0,u:9,sG0:0,marks:[{u:6,p:6,l:'A',r:1,d:28}]},txt:['Si la gente espera <b>πᵉ = 6 %</b>, para bajar la inflación hace falta un tiempo con <b>desempleo por encima de uₙ</b>.',
      'En el ejemplo, con u = 9 % la inflación baja solo a 4,9 %: con desempleo alto la curva es más plana, así que bajar la inflación cuesta mucho desempleo (<b>tasa de sacrificio</b>).',
      'Si el Banco Central es <b>creíble</b>, πᵉ baja más rápido, la curva se corre a la izquierda y el costo es menor.']}],
-  x:{sr:S=>XH('Curva de Phillips de corto plazo (CPCP)',[`Dibujada para πᵉ = ${fmt(S.pe,1)} %${Math.abs(S.sh)>.05?', con un shock de oferta':''}.`,'Pendiente negativa: con poco desempleo, los salarios y los precios suben más rápido.','Es convexa: con desempleo muy bajo, bajarlo un poco más cuesta mucha inflación; con desempleo alto, la inflación casi no baja.','Se corre a la derecha (hacia arriba) si suben las expectativas o hay un shock de oferta.'],C.red),
-    sr0:S=>XH('CPCP anterior',[`Con las expectativas anteriores (πᵉ = ${fmt(S.pe0,1)} %) y sin shock.`],C.blue),
-    shift:XH('Desplazamiento de la CPCP',['Las flechas punteadas muestran cuánto se corrió la curva de corto plazo.','Cada vez que suben las expectativas de inflación, la CPCP se corre a la derecha.'],'#2b3a67'),
-    lr:XH('Curva de Phillips de largo plazo (CPLP)',['Vertical en la tasa natural de desempleo uₙ.','Cuando las expectativas se ajustan (π = πᵉ), el desempleo vuelve a uₙ con cualquier inflación.'],C.purple),
+  x:{sr:S=>XH('Curva de Phillips de corto plazo (PCCP)',[`Dibujada para πᵉ = ${fmt(S.pe,1)} %${Math.abs(S.sh)>.05?', con un shock de oferta':''}.`,'Pendiente negativa: con poco desempleo, los salarios y los precios suben más rápido.','Es convexa: con desempleo muy bajo, bajarlo un poco más cuesta mucha inflación; con desempleo alto, la inflación casi no baja.','Se corre a la derecha (hacia arriba) si suben las expectativas o hay un shock de oferta.'],C.red),
+    sr0:S=>XH('PCCP anterior',[`Con las expectativas anteriores (πᵉ = ${fmt(S.pe0,1)} %) y sin shock.`],C.blue),
+    shift:XH('Desplazamiento de la PCCP',['Las flechas punteadas muestran cuánto se corrió la curva de corto plazo.','Cada vez que suben las expectativas de inflación, la PCCP se corre a la derecha.'],'#2b3a67'),
+    lr:XH('Curva de Phillips de largo plazo (PCLP)',['Vertical en la tasa natural de desempleo uₙ.','Cuando las expectativas se ajustan (π = πᵉ), el desempleo vuelve a uₙ con cualquier inflación.'],C.purple),
     un:XH('Tasa natural de desempleo (uₙ)',['Es el desempleo que queda cuando la economía produce en Ȳ: friccional y estructural.','No depende de la inflación.'],C.blue),
     E:S=>XH('Situación actual',[`u = ${fmt(S.u,1)} % y π = ${fmt(phPi(S),1)} %.`,S.u<UN-.05?'u por debajo de uₙ ⇒ π mayor que lo esperado.':S.u>UN+.05?'u por encima de uₙ ⇒ π menor que lo esperado.':'u = uₙ ⇒ π = πᵉ (más el shock, si hay).'],C.orange),
     ...Object.fromEntries([0,1,2,3].map(k=>['mk'+k,XH('Punto marcado',['Un punto por el que ya pasó la economía en este recorrido.'])]))}};
@@ -2849,24 +2910,25 @@ const MODS={MKS,DIS,DLM,PHI,PBI,IPC,LOR};
 const IST=10;
 const mfA=S=>S.dG+S.dNX+.5*S.de;
 const mfEq=S=>{const A=mfA(S),d=(.2*A-.2*S.dm)/1.8;return {Y:120+2*A-8*d,i:IST+d};};
-const MF0={dG:0,dNX:0,dm:0,de:0,res:0,flow:0,sIS0:0,sLM0:0,sE1:0,sE2:0,sBP:1,sReg:0,sG:1,isL:'IS₀',lmL:'LM₀',e1:null,fix:0};
+const MF0={dG:0,dNX:0,dm:0,de:0,res:0,flow:0,sIS0:0,sLM0:0,sE1:0,sE2:0,sBP:1,sReg:0,sG:1,isL:'IS₀',lmL:'LM₀',e1:null,fix:0,ist:10};
 function mfDraw(S){const N=MN(),P={x0:100,x1:N?560:600,y0:560,y1:90,X:[60,180],Y:[0,18]};
   let s=mAxes(P,'Y','i');
-  if(S.sReg>.01){s+=mG('regUp',`<rect x="${P.x0}" y="${P.y1}" width="${P.x1-P.x0}" height="${sy(P,IST)-P.y1}" fill="#e9f6ee"/>`+mT(P.x0+14,P.y1+28,'i > i*: entran capitales','small','start',C.green),S.sReg)
-     +mG('regDn',`<rect x="${P.x0}" y="${sy(P,IST)}" width="${P.x1-P.x0}" height="${P.y0-sy(P,IST)}" fill="#fbecec"/>`+mT(P.x0+14,P.y0-14,'i < i*: salen capitales','small','start',C.red),S.sReg);}
-  {const l=mLine(P,[60,IST],[180,IST],C.purple,{w:3.4});s+=mG('bp',l.s+mT(P.x0+12,sy(P,IST)-12,'BP (i = i*)','lab','start',C.purple),S.sBP);}
+  if(S.sReg>.01){s+=mG('regUp',`<rect x="${P.x0}" y="${P.y1}" width="${P.x1-P.x0}" height="${sy(P,S.ist)-P.y1}" fill="#e9f6ee"/>`+mT(P.x0+14,P.y1+28,'i > i*: entran capitales','small','start',C.green),S.sReg)
+     +mG('regDn',`<rect x="${P.x0}" y="${sy(P,S.ist)}" width="${P.x1-P.x0}" height="${P.y0-sy(P,S.ist)}" fill="#fbecec"/>`+mT(P.x0+14,P.y0-14,'i < i*: salen capitales','small','start',C.red),S.sReg);}
+  {const mv=Math.abs(S.ist-IST)>.05;if(mv){const g=mLine(P,[60,IST],[180,IST],C.purple,{dash:1});s+=mG('bp0',g.s+mT(P.x0+12,sy(P,IST)+24,'BP₀','small','start',C.purple),S.sBP);}
+  const l=mLine(P,[60,S.ist],[180,S.ist],C.purple,{w:3.4});s+=mG('bp',l.s+mT(P.x0+12,sy(P,S.ist)-12,mv?'BP₁ (i = i*₁)':'BP (i = i*)','lab','start',C.purple),S.sBP);}
   const A=mfA(S),isP=a=>[[120+2*a-8*(18-IST),18],[120+2*a+8*IST,0]],lmP=m=>[[60,IST+(.5*(-60)-m)/5],[180,IST+(.5*60-m)/5]];
   if(S.sIS0>.01&&Math.abs(A)>.3){const l=mLine(P,...isP(0),C.blue,{dash:1});s+=mG('is0',l.s+(l.e?mT(sx(P,l.e[0])-10,sy(P,l.e[1])-8,'IS₀','lab','end',C.blue):''),S.sIS0*clamp01(Math.abs(A)/3));}
   if(S.sLM0>.01&&Math.abs(S.dm)>.3){const l=mLine(P,...lmP(0),C.blue,{dash:1});s+=mG('lm0',l.s+(l.e?mT(sx(P,l.e[0])-6,sy(P,l.e[1])-10,'LM₀','lab','end',C.blue):''),S.sLM0*clamp01(Math.abs(S.dm)/3));}
   {const l=mLine(P,...isP(A),MKT.goods,{w:3.4});s+=mG('is',l.s+(l.e?(N?mT(sx(P,l.e[0])-8,sy(P,l.e[1])-18,S.isL,'lab','end',MKT.goods):mT(sx(P,l.e[0])+8,sy(P,l.e[1])-8,S.isL,'lab','start',MKT.goods)):''),S.sG);}
   {const l=mLine(P,...lmP(S.dm),MKT.money,{w:3.4});s+=mG('lm',l.s+(l.e?mT(sx(P,l.e[0])+8,sy(P,l.e[1])+4,S.lmL,'lab','start',MKT.money):''),S.sG);}
   s+=mG('E0',mPt(sx(P,120),sy(P,IST),C.blue)+mT(sx(P,120)-12,sy(P,IST)-12,'E₀','lab','end',C.blue),S.sG);
-  if(S.e1&&S.sE1>.01)s+=mG('E1',mPt(sx(P,S.e1.Y),sy(P,S.e1.i),'#666',1,6)+mT(sx(P,S.e1.Y)+12,sy(P,S.e1.i)+(S.e1.i>IST?-10:24),'E₁','lab','start','#666'),S.sE1);
+  if(S.e1&&S.sE1>.01)s+=mG('E1',mPt(sx(P,S.e1.Y),sy(P,S.e1.i),'#666',1,6)+mT(sx(P,S.e1.Y)+12,sy(P,S.e1.i)+(S.e1.i>S.ist?-10:24),'E₁','lab','start','#666'),S.sE1);
   const E=mfEq(S);
   if(inP(P,E.Y,E.i)&&(Math.abs(E.Y-120)>.4||Math.abs(E.i-IST)>.05)){
     s+=mG('E',mDash(sx(P,E.Y),sy(P,E.i),sx(P,E.Y),P.y0,C.orange)+mPt(sx(P,E.Y),sy(P,E.i),C.orange)+mT(sx(P,E.Y),P.y0+28,(S.sE2>.5?'Y₂':'Y')+' = '+fmt(E.Y,0),'small','middle',C.orange)
       +(S.sE2>.5?mT(sx(P,E.Y)+12,sy(P,E.i)+26,'E₂','lab','start',C.orange):''));}
-  s+=mT(sx(P,120),P.y0+(Math.abs(E.Y-120)<14?52:28),'Y₀ = 120','small','middle',C.blue);
+  s+=mT(sx(P,120),P.y0+(Math.abs(E.Y-120)<30?52:28),'Y₀ = 120','small','middle',C.blue);
   if(Math.abs(S.flow)>.01){const up=S.flow>0,col=up?C.green:C.red,y=up?sy(P,15.6):sy(P,3.2),x=sx(P,170);
     s+=mG('flow',`<rect x="${x-190}" y="${y-24}" width="200" height="38" rx="19" fill="${col}"/>`+`<text x="${x-90}" y="${y+2}" text-anchor="middle" class="small" fill="#fff">${up?'⇣ entran capitales':'⇡ salen capitales'}</text>`,Math.abs(S.flow));}
   // indicadores
@@ -2883,17 +2945,17 @@ function mfDraw(S){const N=MN(),P={x0:100,x1:N?560:600,y0:560,y1:90,X:[60,180],Y
   s+=gauge('gM',2,'Oferta de dinero M',S.dm,30,Math.abs(S.dm)<.3?'sin cambio':sgn(S.dm,0),MKT.money);
   if(S.fix)s+=gauge('gR',3,'Reservas del BC',S.res,30,Math.abs(S.res)<.3?'sin cambio':sgn(S.res,0),S.res>=0?C.green:C.red);
   return s;}
-function mfRead(S){const E=mfEq(S),d=E.i-IST;
-  return mStats([{l:'Producto',v:fmt(E.Y,1),s:'Y',hl:1},{l:'Tasa',v:fmt(E.i,2),s:'i (i* = 10)'},{l:'NX',v:sgn(S.dNX+.5*S.de,1),s:'cambio'},{l:'Dinero',v:sgn(S.dm,1),s:'ΔM'}].concat(S.fix?[{l:'Reservas',v:sgn(S.res,1),s:'del BC'}]:[]))
+function mfRead(S){const E=mfEq(S),d=E.i-S.ist;
+  return mStats([{l:'Producto',v:fmt(E.Y,1),s:'Y',hl:1},{l:'Tasa',v:fmt(E.i,2),s:'i (i* = '+fmt(S.ist,1)+')'},{l:'NX',v:sgn(S.dNX+.5*S.de,1),s:'cambio'},{l:'Dinero',v:sgn(S.dm,1),s:'ΔM'}].concat(S.fix?[{l:'Reservas',v:sgn(S.res,1),s:'del BC'}]:[]))
    +mNote(Math.abs(d)<.05?'i = i*: no hay flujos de capital. <b>Es un equilibrio.</b>':d>0?`i &gt; i*: <b>entran capitales</b>. ${S.fix?'El BC tiene que comprar dólares (M ↑).':'El peso se va a apreciar (e ↓).'} Apretá el botón de ajuste.`:`i &lt; i*: <b>salen capitales</b>. ${S.fix?'El BC tiene que vender dólares (M ↓).':'El peso se va a depreciar (e ↑).'} Apretá el botón de ajuste.`,Math.abs(d)<.05?'g':'r');}
-const MFX={bp:XH('BP con perfecta movilidad de capitales',['Horizontal en la tasa internacional i*.','Si i fuera mayor que i*, entrarían capitales sin límite; si fuera menor, saldrían. Por eso el equilibrio final siempre queda sobre la BP.'],C.purple),
+const MFX={bp0:XH('BP inicial (BP₀)',['La BP con la tasa internacional anterior.'],C.purple),bp:XH('BP con perfecta movilidad de capitales',['Horizontal en la tasa internacional i*.','Si i fuera mayor que i*, entrarían capitales sin límite; si fuera menor, saldrían. Por eso el equilibrio final siempre queda sobre la BP.'],C.purple),
   is:S=>XH(`Curva IS (${S.isL})`,['Equilibrio del mercado de bienes, ahora con exportaciones netas: DA = C + I + G + NX.','Se desplaza si cambian G, T, la demanda externa (NX₀) o el tipo de cambio e: e ↑ ⇒ NX ↑ ⇒ IS a la derecha.'],MKT.goods),
   is0:XH('IS inicial (IS₀)',['La IS antes del cambio, para comparar.'],C.blue),
   lm:S=>XH(`Curva LM (${S.lmL})`,['Equilibrio del mercado de dinero.','Se desplaza si cambia M. Con tipo de cambio fijo, M cambia cada vez que el BC compra o vende dólares.'],MKT.money),
   lm0:XH('LM inicial (LM₀)',['La LM antes del cambio, para comparar.'],C.blue),
   E0:XH('Equilibrio inicial (E₀)',['IS, LM y BP se cortan en el mismo punto: bienes, dinero y balanza de pagos en equilibrio.','Y₀ = 120 e i₀ = i* = 10.'],C.blue),
-  E1:S=>XH('E₁: punto intermedio',['Es donde se cortan IS y LM antes del ajuste externo.',S.e1&&S.e1.i>IST?'Como i > i*, entran capitales: no es el equilibrio final.':'Como i < i*, salen capitales: no es el equilibrio final.']),
-  E:S=>{const E=mfEq(S);return XH(S.sE2>.5?'Equilibrio final (E₂)':'Cruce actual de IS y LM',[`Y = ${fmt(E.Y,1)} e i = ${fmt(E.i,2)}.`,Math.abs(E.i-IST)<.05?'Está sobre la BP: es un equilibrio.':'Está fuera de la BP: los capitales se siguen moviendo.'],C.orange);},
+  E1:S=>XH('E₁: punto intermedio',['Es donde se cortan IS y LM antes del ajuste externo.',S.e1&&S.e1.i>S.ist?'Como i > i*, entran capitales: no es el equilibrio final.':'Como i < i*, salen capitales: no es el equilibrio final.']),
+  E:S=>{const E=mfEq(S);return XH(S.sE2>.5?'Equilibrio final (E₂)':'Cruce actual de IS y LM',[`Y = ${fmt(E.Y,1)} e i = ${fmt(E.i,2)}.`,Math.abs(E.i-S.ist)<.05?'Está sobre la BP: es un equilibrio.':'Está fuera de la BP: los capitales se siguen moviendo.'],C.orange);},
   flow:S=>XH(S.flow>0?'Entran capitales':'Salen capitales',[S.flow>0?'La tasa local rinde más que la internacional: los inversores traen dólares y compran pesos para comprar bonos locales.':'La tasa local rinde menos que la internacional: los inversores venden pesos para comprar dólares y llevarse el dinero afuera.'],S.flow>0?C.green:C.red),
   regUp:XH('Arriba de la BP',['i > i*: entran capitales y la balanza de pagos tiene superávit.'],C.green),
   regDn:XH('Debajo de la BP',['i < i*: salen capitales y la balanza de pagos tiene déficit.'],C.red),
@@ -2902,18 +2964,21 @@ const MFX={bp:XH('BP con perfecta movilidad de capitales',['Horizontal en la tas
   gM:XH('Oferta de dinero (M)',['Con tipo de cambio fijo, cuando el BC compra dólares emite pesos (M ↑); cuando vende dólares, retira pesos (M ↓).'],MKT.money),
   gR:XH('Reservas del Banco Central',['Los dólares que tiene el BC. Suben cuando compra dólares para que el peso no se aprecie; bajan cuando vende para que no se deprecie.'])};
 
-function mkMF(reg,sh){const FX=reg==='fix',IS_T=sh!=='M+'&&sh!=='M-',sg=sh==='M-'?-1:1;
-  const shockSet={'M+':{dm:20,lmL:'LM₁',sLM0:1},'M-':{dm:-20,lmL:'LM₁',sLM0:1},'G':{dG:20,isL:'IS₁',sIS0:1},'NX':{dNX:20,isL:'IS₁',sIS0:1},'DEV':{de:40,isL:'IS₁',sIS0:1}}[sh];
-  const s1={...MF0,...shockSet},E1=mfEq(s1),dir=E1.i>IST?1:-1;
-  const adj=FX?{dm:mfA(s1),res:mfA(s1)-s1.dm,lmL:IS_T?'LM₁':'LM₂ = LM₀',sLM0:1,flow:0}:{de:2*(s1.dm-s1.dG-s1.dNX),isL:IS_T?'IS₂ = IS₀':'IS₁',sIS0:1,flow:0};
+function mkMF(reg,sh){const FX=reg==='fix',IS_T=!['M+','M-','ISTAR'].includes(sh),sg=sh==='M-'?-1:1;
+  const shockSet={'M+':{dm:20,lmL:'LM₁',sLM0:1},'M-':{dm:-20,lmL:'LM₁',sLM0:1},'G':{dG:20,isL:'IS₁',sIS0:1},'NX':{dNX:20,isL:'IS₁',sIS0:1},'DEV':{de:40,isL:'IS₁',sIS0:1},'ISTAR':{ist:12},'TAR':{dNX:-20,isL:'IS₁',sIS0:1}}[sh];
+  const s1={...MF0,...shockSet},E1=mfEq(s1),dir=E1.i>s1.ist?1:-1;
+  const q9=9*(s1.ist-10),dmF=mfA(s1)-q9,deF=2*(s1.dm+q9-s1.dG-s1.dNX),A2=s1.dG+s1.dNX+.5*deF;   // ajuste hasta que el cruce quede sobre la BP (i = i*)
+  const adj=FX?{dm:dmF,res:dmF-s1.dm,lmL:Math.abs(dmF)<.3?'LM₂ = LM₀':IS_T||sh==='ISTAR'?'LM₁':'LM₂',sLM0:1,flow:0}:{de:deF,isL:Math.abs(A2)<.3?'IS₂ = IS₀':IS_T?'IS₂':'IS₁',sIS0:1,flow:0};
   const s3={...s1,...adj},E2=mfEq(s3),dY=E2.Y-120,nx=s3.dNX+.5*s3.de;
   const regT=FX?'tipo de cambio fijo':'tipo de cambio flexible';
-  const SHK={'M+':['El BC aumenta M','Monetaria expansiva'],'M-':['El BC reduce M','Monetaria contractiva'],'G':['El gobierno aumenta G','Fiscal expansiva'],'NX':['Sube la demanda externa','Demanda externa ↑'],'DEV':['El BC devalúa','Devaluación']}[sh];
+  const SHK={'M+':['El BC aumenta M','Monetaria expansiva'],'M-':['El BC reduce M','Monetaria contractiva'],'G':['El gobierno aumenta G','Fiscal expansiva'],'NX':['Sube la demanda externa','Demanda externa ↑'],'DEV':['El BC devalúa','Devaluación'],'ISTAR':['Sube la tasa internacional','i* ↑'],'TAR':['Bajan los aranceles','Aranceles ↓']}[sh];
   const shockTxt={'M+':['<b class="g">M ↑</b> ⇒ <b>LM a la derecha</b>. Como en IS-LM: i baja, sube la inversión y sube Y.','La economía iría hacia <b>E₁</b>, con i₁ <b>por debajo</b> de i*.'],
     'M-':['<b class="g">M ↓</b> ⇒ <b>LM a la izquierda</b>. Como en IS-LM: i sube, cae la inversión y cae Y.','La economía iría hacia <b>E₁</b>, con i₁ <b>por encima</b> de i*.'],
     'G':['<b class="o">G ↑ 20</b> ⇒ <b>IS a la derecha</b>. Como en IS-LM: sube Y, sube la demanda de dinero y sube i.','La economía iría hacia <b>E₁</b>, con i₁ <b>por encima</b> de i*.'],
     'NX':['El resto del mundo nos compra más (<b class="o">X ↑, NX₀ ↑</b>) ⇒ sube la DA ⇒ <b>IS a la derecha</b>.','La economía iría hacia <b>E₁</b>, con i₁ <b>por encima</b> de i*.'],
-    'DEV':['El BC sube el tipo de cambio fijo (<b class="o">e ↑</b>): los bienes locales quedan más baratos para el mundo ⇒ X ↑, Im ↓ ⇒ <b>NX ↑</b> ⇒ <b>IS a la derecha</b>.','La economía iría hacia <b>E₁</b>, con i₁ <b>por encima</b> de i*.']}[sh];
+    'DEV':['El BC sube el tipo de cambio fijo (<b class="o">e ↑</b>): los bienes locales quedan más baratos para el mundo ⇒ X ↑, Im ↓ ⇒ <b>NX ↑</b> ⇒ <b>IS a la derecha</b>.','La economía iría hacia <b>E₁</b>, con i₁ <b>por encima</b> de i*.'],
+    'ISTAR':['Sube la <b>tasa de interés internacional i*</b> (por ejemplo, suben las tasas en el resto del mundo) ⇒ la <b class="purple">BP se desplaza hacia arriba</b>.','La IS y la LM no se movieron: la economía sigue en E₀, que ahora queda <b>por debajo</b> de la BP (i &lt; i*).'],
+    'TAR':['Bajan los aranceles a las importaciones: importar es más barato ⇒ <b>Im ↑</b> ⇒ <b>NX ↓</b> ⇒ <b>IS a la izquierda</b>.','La economía iría hacia <b>E₁</b>, con i₁ <b>por debajo</b> de i*.']}[sh];
   const flowTxt=dir>0?['i₁ &gt; i*: los bonos locales rinden más que los del resto del mundo ⇒ <b class="g">entran capitales</b>.','Los inversores traen dólares y los cambian por pesos: <b>sobran dólares, se demandan pesos</b>.',FX?'Eso empuja al peso a <b>apreciarse</b>. Pero el tipo de cambio es fijo…':'Con tipo de cambio flexible, eso hace que el peso se <b>aprecie</b>.']
     :['i₁ &lt; i*: los bonos locales rinden menos que los del resto del mundo ⇒ <b class="red">salen capitales</b>.','Los inversores venden pesos para comprar dólares: <b>se demandan dólares</b>.',FX?'Eso empuja al peso a <b>depreciarse</b>. Pero el tipo de cambio es fijo…':'Con tipo de cambio flexible, eso hace que el peso se <b>deprecie</b>.'];
   const adjT=FX?'El BC defiende el tipo de cambio':dir>0?'El peso se aprecia':'El peso se deprecia';
@@ -2928,18 +2993,22 @@ function mkMF(reg,sh){const FX=reg==='fix',IS_T=sh!=='M+'&&sh!=='M-',sg=sh==='M-
     'fixM+':'Con tipo de cambio fijo la política monetaria es <b>inefectiva</b>: el BC pierde el control de M. Lo único que cambia es que <b>pierde reservas</b>.',
     'fixG':'Con tipo de cambio fijo la política fiscal es <b>muy efectiva</b>: la tasa no sube, no hay crowding out y <b>ΔY = α · ΔG</b> (40 en el ejemplo).',
     'fixNX':'Más demanda externa <b>sube Y</b> con el multiplicador completo, y el BC gana reservas.',
-    'fixDEV':'La devaluación es <b>expansiva</b>: suben NX e Y, el BC gana reservas y M sube.'}[reg+sh];
+    'fixDEV':'La devaluación es <b>expansiva</b>: suben NX e Y, el BC gana reservas y M sube.',
+    'flexISTAR':'Con tipo de cambio flexible, una suba de i* es <b>expansiva</b>: salen capitales, el peso se deprecia y suben las NX e Y. La tasa local termina en el nuevo i*, más alta.',
+    'fixISTAR':'Con tipo de cambio fijo, una suba de i* es <b>contractiva</b>: para defender el tipo de cambio el BC vende dólares, M baja e Y cae. La tasa local sube hasta el nuevo i*.',
+    'flexTAR':'Con tipo de cambio flexible, Y <b>no cambia</b>: el peso se deprecia y las NX vuelven a su nivel. Cambia la composición: más importaciones y más exportaciones.',
+    'fixTAR':'Con tipo de cambio fijo, la baja de aranceles es <b>contractiva</b>: Y cae con el multiplicador completo y el BC pierde reservas.'}[reg+sh];
   const arrow=v=>Math.abs(v)<.3?'=':v>0?'↑':'↓';
-  const finTbl=tbl(['','Y','i','e','NX','M'].concat(FX?['Reservas']:[]),[[SHK[1],arrow(dY),'= i*',arrow(s3.de),arrow(nx),arrow(s3.dm)].concat(FX?[arrow(s3.res)]:[])]);
+  const finTbl=tbl(['','Y','i','e','NX','M'].concat(FX?['Reservas']:[]),[[SHK[1],arrow(dY),sh==='ISTAR'?'↑ (nuevo i*)':'= i*',arrow(s3.de),arrow(nx),arrow(s3.dm)].concat(FX?[arrow(s3.res)]:[])]);
   const curveMoved=FX?'la LM':'la IS';
   return {unit:'mf',name:`${SHK[1]} · ${FX?'TC fijo':'TC flexible'}`,vb:N=>N?'0 0 640 1030':'0 0 1000 620',
-    init:{...MF0,fix:FX?1:0,e1:E1},draw:mfDraw,read:mfRead,x:MFX,
+    init:{...MF0,fix:FX?1:0,e1:sh==='ISTAR'?null:E1},draw:mfDraw,read:mfRead,x:MFX,
     ctrls:[{k:'dG',l:'ΔG (gasto público)',min:-30,max:30,st:1},{k:'dNX',l:'ΔNX₀ (demanda externa)',min:-30,max:30,st:1},
-      {k:'dm',l:'ΔM (oferta de dinero)',min:-30,max:30,st:1},{k:'de',l:'Δe (tipo de cambio)',min:-80,max:80,st:1}],
+      {k:'dm',l:'ΔM (oferta de dinero)',min:-30,max:30,st:1},{k:'de',l:'Δe (tipo de cambio)',min:-80,max:80,st:1},{k:'ist',l:'i* (tasa internacional)',min:6,max:14,st:.5,d:1}],
     onInput:(k,S)=>{S.sE2=0;S.e1=null;},
     btns:[{l:FX?'▶ Que intervenga el BC':'▶ Que actúe el mercado cambiario',dur:2,set:S=>{const A=mfA(S);
-        return FX?{dm:A,res:S.res+(A-S.dm),lmL:'LM',sLM0:1,flow:0,sE2:1}:{de:2*(S.dm-S.dG-S.dNX),isL:'IS',sIS0:1,flow:0,sE2:1};}},
-      {l:'↺ Volver al inicio',set:{dG:0,dNX:0,dm:0,de:0,res:0,flow:0,sE1:0,sE2:0,isL:'IS₀',lmL:'LM₀'}}],
+        const q=9*(S.ist-10);return FX?{dm:A-q,res:S.res+(A-q-S.dm),lmL:'LM',sLM0:1,flow:0,sE2:1}:{de:2*(S.dm+q-S.dG-S.dNX),isL:'IS',sIS0:1,flow:0,sE2:1};}},
+      {l:'↺ Volver al inicio',set:{dG:0,dNX:0,dm:0,de:0,res:0,flow:0,sE1:0,sE2:0,isL:'IS₀',lmL:'LM₀',ist:10}}],
     playT:'Jugá vos · mové algo y después apretá el botón de ajuste',
     steps:[
      {t:'Equilibrio inicial',set:{},txt:[`Economía abierta, con <b>${regT}</b> y <b>perfecta movilidad de capitales</b>.`,
@@ -2966,12 +3035,174 @@ const MFI={unit:'mf',name:'IS-LM-BP: cómo funciona',vb:N=>N?'0 0 640 640':'0 0 
      'Esa presión es la que mueve las curvas hasta volver a la BP.']},
    {t:'Dos regímenes cambiarios',set:{sReg:0},txt:['<b>Tipo de cambio flexible</b>: la presión mueve <b>e</b>. Si e cambia, cambian las NX ⇒ <b>se mueve la IS</b>.',
      '<b>Tipo de cambio fijo</b>: el BC no deja mover e. Compra o vende dólares, y con eso emite o retira pesos ⇒ cambia M ⇒ <b>se mueve la LM</b>.']},
-   {t:'Resumen (con perfecta movilidad de capitales)',set:{},txt:[tbl(['','TC flexible','TC fijo'],[['Política monetaria','<b>muy efectiva</b>','inefectiva'],['Política fiscal','inefectiva','<b>muy efectiva</b>'],['Demanda externa ↑','Y no cambia','Y ↑'],['Devaluación','—','Y ↑ (expansiva)']]),
+   {t:'La trinidad imposible',set:{},txt:['Un país no puede tener las tres cosas a la vez: <b>tipo de cambio fijo</b>, <b>libre movilidad de capitales</b> y <b>política monetaria propia</b>. Tiene que resignar una.',
+     'Con tipo de cambio fijo y movilidad perfecta, la política monetaria no sirve: M termina donde haga falta para sostener el tipo de cambio.',
+     'Para recuperar la política monetaria hay que dejar flotar el tipo de cambio o <b>restringir los movimientos de capital</b> (controles de cambios).',
+     '<span class="tip">Ejemplos de Argentina: la Convertibilidad (1991–2001) tenía tipo de cambio fijo y libre movilidad de capitales, así que no había política monetaria propia. Los controles de cambios («cepo») resignan la libre movilidad.</span>']},
+   {t:'Resumen (con perfecta movilidad de capitales)',set:{},txt:[tbl(['','TC flexible','TC fijo'],[['Política monetaria','<b>muy efectiva</b>','inefectiva'],['Política fiscal','inefectiva','<b>muy efectiva</b>'],['Demanda externa ↑','Y no cambia','Y ↑'],['Devaluación','—','Y ↑ (expansiva)'],['Suba de i*','Y ↑ (se deprecia)','Y ↓ (pierde reservas)'],['Baja de aranceles','Y no cambia','Y ↓']]),
      '<span class="tip"><b>Truco para dibujar:</b> el final siempre está sobre la BP. Con flexible se ajusta la IS, así que el final es donde la <b>LM</b> corta la BP: solo importa lo que mueve la LM (M). Con fijo se ajusta la LM, así que el final es donde la <b>IS</b> corta la BP: solo importa lo que mueve la IS (G, NX, e).</span>',
      'Elegí un escenario arriba para verlo paso a paso.']}]};
 
 Object.assign(MODS,{MFI,MFFM:mkMF('flex','M+'),MFFMC:mkMF('flex','M-'),MFFG:mkMF('flex','G'),MFFNX:mkMF('flex','NX'),
-  MFXM:mkMF('fix','M+'),MFXG:mkMF('fix','G'),MFXNX:mkMF('fix','NX'),MFXDEV:mkMF('fix','DEV')});
+  MFXM:mkMF('fix','M+'),MFXG:mkMF('fix','G'),MFXNX:mkMF('fix','NX'),MFXDEV:mkMF('fix','DEV'),MFFIS:mkMF('flex','ISTAR'),MFFTA:mkMF('flex','TAR'),MFXIS:mkMF('fix','ISTAR'),MFXTA:mkMF('fix','TAR')});
+
+/* =========================================================
+   HERRAMIENTAS DE IS-LM: acomodación monetaria, policy mix en casos extremos y calculadora numérica
+   Las dos primeras usan la misma economía de los escenarios: IS: Y = 120 + 2ΔG − 8(i − 10) ; LM: Y = 120 + 2Δ(M/P) + 10(i − 10)
+   ========================================================= */
+const ar=v=>Math.abs(v)<.05?'=':v>0?'↑':'↓';
+const ilP=N=>({x0:100,x1:N?560:600,y0:540,y1:70,X:[60,180],Y:[0,18]});
+function ilBase(P){let s=mAxes(P,'Y','i');for(let v=0;v<=18;v+=6)s+=`<line x1="${P.x0-6}" y1="${sy(P,v)}" x2="${P.x0}" y2="${sy(P,v)}" stroke="#1b1b1b"/>`+mT(P.x0-12,sy(P,v)+6,v,'small','end','#7a8291');return s;}
+const ilLab=(P,l,txt,col,dy)=>l.e?mT(sx(P,l.e[0])+8,sy(P,l.e[1])+(dy||-8),txt,'lab','start',col):'';
+
+/* ---------- 1) Acomodación monetaria ---------- */
+const acEq=S=>{const d=(2*S.dG-2*S.dm)/18;return {d,Y:120+2*S.dG-8*d};};
+const ACO={unit:'islm',name:'Acomodación monetaria',vb:N=>N?'0 0 640 1040':'0 0 1000 600',
+  init:{dG:0,dm:0},
+  draw(S){const N=MN(),P=ilP(N),E=acEq(S),dY=E.Y-120,dI=-4*E.d,dC=.5*dY;let s=ilBase(P);
+    const isl=a=>mLine(P,[120+2*a-8*8,18],[120+2*a+80,0],MKT.goods,{w:3.2}),lml=m=>mLine(P,[60,10+(-60-2*m)/10],[180,10+(60-2*m)/10],MKT.money,{w:3.2});
+    if(Math.abs(S.dG)>.3){const l=mLine(P,[120-64,18],[120+80,0],C.blue,{dash:1});s+=mG('is0',l.s+ilLab(P,l,'IS₀',C.blue,24));}
+    if(Math.abs(S.dm)>.3){const l=mLine(P,[60,7],[180,19],C.blue,{dash:1});s+=mG('lm0',l.s+ilLab(P,l,'LM₀',C.blue,22));}
+    {const l=isl(S.dG);s+=mG('is',l.s+ilLab(P,l,Math.abs(S.dG)>.3?'IS₁':'IS₀',MKT.goods));}
+    {const l=lml(S.dm);s+=mG('lm',l.s+ilLab(P,l,Math.abs(S.dm)>.3?'LM₁':'LM₀',MKT.money));}
+    s+=mG('E0',mPt(sx(P,120),sy(P,10),C.blue)+mT(sx(P,120)-12,sy(P,10)-12,'E₀','lab','end',C.blue));
+    if(Math.abs(S.dG)>.3)s+=mG('rg',mPt(sx(P,120+2*S.dG),sy(P,10),'#777',1,5.5)+mDash(sx(P,120),sy(P,10),sx(P,120+2*S.dG),sy(P,10),'#999')+mT(sx(P,120+2*S.dG)+10,sy(P,10)+24,'α·ΔG','small','start','#777'));
+    if(Math.abs(dY)>.4||Math.abs(E.d)>.05)s+=mG('E',mDash(sx(P,E.Y),sy(P,10+E.d),sx(P,E.Y),P.y0,C.orange)+mPt(sx(P,E.Y),sy(P,10+E.d),C.orange)+mT(sx(P,E.Y)+12,sy(P,10+E.d)-12,'E₁','lab','start',C.orange));
+    // barras: cómo cambia cada componente de la demanda
+    const bx=N?100:690,by=N?640:120,bw=N?440:270,bars=[['ΔC',dC,C.purple,'dC'],['ΔI',dI,C.red,'dI'],['ΔG',S.dG,C.orange,'dG'],['ΔY',dY,C.ink,'dY']],z=by+180,sc=Math.max(10,...bars.map(b=>Math.abs(b[1])))/150;
+    s+=mT(bx,by-30,'Qué componente cambia','ttl','start','#5b6475')+`<line x1="${bx}" y1="${z}" x2="${bx+bw}" y2="${z}" stroke="#1b1b1b"/>`;
+    bars.forEach((b,k)=>{const x=bx+14+k*(bw-20)/4,w=(bw-20)/4-18,h=b[1]/sc;
+      s+=mG(b[3],`<rect x="${x}" y="${h>=0?z-h:z}" width="${w}" height="${Math.abs(h)}" rx="3" fill="${b[2]}" opacity=".85"/><rect x="${x}" y="${z-160}" width="${w}" height="320" fill="transparent"/>`
+        +mT(x+w/2,(h>=0?z-h:z-h)+(h>=0?-8:22),sgn(b[1],1),'small','middle',b[2])+mT(x+w/2,h>=0?z+26:z-10,b[0],'lab','middle',b[2]));});
+    return s;},
+  read(S){const E=acEq(S),dY=E.Y-120;
+    return mStats([{l:'ΔY',v:sgn(dY,1),s:'producto',hl:1},{l:'Δi',v:sgn(E.d,2),s:'tasa'},{l:'ΔI',v:sgn(-4*E.d,1),s:'inversión'},{l:'ΔY / ΔG',v:Math.abs(S.dG)>.3?fmt(dY/S.dG,2):'—',s:'multiplicador efectivo'}])
+      +mNote(Math.abs(S.dG)<.3?'Mové ΔG para empezar.':Math.abs(E.d)<.05?'La tasa no cambió: <b>no hay crowding out</b> y el multiplicador es el completo, α = 2.':E.d>0?'La tasa subió: parte del aumento de G se pierde por la caída de la inversión (crowding out).':'La tasa bajó: la emisión fue más que la necesaria para acomodar.',Math.abs(E.d)<.05&&Math.abs(S.dG)>.3?'g':'');},
+  ctrls:[{k:'dG',l:'ΔG (gasto público)',min:-30,max:30,st:1},{k:'dm',l:'Δ(M/P) (emisión)',min:-30,max:40,st:1}],
+  btns:[{l:'▶ Acomodar: el BC mantiene la tasa',set:S=>({dm:S.dG})},{l:'Financiar con deuda (ΔM = 0)',set:{dm:0}},{l:'↺ Volver al inicio',set:{dG:0,dm:0}}],
+  playT:'Jugá vos · subí G y probá cuánto hay que emitir para que la tasa no cambie',
+  steps:[
+   {t:'Partimos de E₀',set:{},txt:['El gobierno quiere aumentar el gasto. La pregunta es <b>cómo lo financia</b>: con deuda (vende bonos, M no cambia) o con emisión (el Banco Central crea dinero).',
+     'A la derecha se ve cómo cambia cada componente de la demanda: <b>Y = C + I + G</b>.']},
+   {t:'G ↑ financiado con deuda',set:{dG:20},dur:1.6,txt:['La IS se corre a la derecha. Con M fijo, Y sube, sube la demanda de dinero y <b>sube la tasa</b>.',
+     'La inversión cae: <b class="red">crowding out</b>. Y sube menos que α·ΔG (el punto gris es lo que daría el modelo simple con la tasa fija).']},
+   {t:'G ↑ acomodado con emisión',set:{dm:20},dur:1.6,txt:['El Banco Central emite <b>justo lo necesario</b> para que la LM se corra lo mismo que la IS: la tasa queda en i₀.',
+     'Sin suba de la tasa la inversión no cae: <b>no hay crowding out</b> y ΔY = α·ΔG (el multiplicador completo).',
+     '<span class="box">Cuánto hay que emitir: Δ(M/P) = α · k · ΔG</span>','<span class="note">En el ejemplo α = 2 y k = 0,5, así que Δ(M/P) = ΔG.</span>']},
+   {t:'Emisión a medias',set:{dm:10},txt:['Si el Banco Central emite menos de lo necesario, la tasa igual sube, aunque menos que con deuda.',
+     'Hay crowding out, pero parcial: Y sube más que con deuda y menos que con acomodación completa.']},
+   {t:'¿Cuál es el costo?',set:{dm:20},txt:['Con precios fijos, la acomodación no tiene costo visible. Pero con precios flexibles (OA-DA) la DA se corre <b>más</b> que sin acomodación, así que hay más presión sobre los precios.',
+     '<span class="tip">Respuesta típica: «¿se puede subir Y sin que suba i?» Sí, con una expansión fiscal acompañada de una monetaria que la acomode. El costo es más inflación.</span>']}],
+  x:{is:S=>XH('Curva IS',['Equilibrio del mercado de bienes.',Math.abs(S.dG)>.3?`Se corrió por ΔG = ${sgn(S.dG,0)}.`:'Todavía no se movió.'],MKT.goods),
+    is0:XH('IS inicial (IS₀)',['La IS antes del aumento de G.'],C.blue),lm:S=>XH('Curva LM',['Equilibrio del mercado de dinero.',Math.abs(S.dm)>.3?`Se corrió por la emisión: Δ(M/P) = ${sgn(S.dm,0)}.`:'Con M fijo no se mueve.'],MKT.money),
+    lm0:XH('LM inicial (LM₀)',['La LM antes de la emisión.'],C.blue),E0:XH('Equilibrio inicial (E₀)',['Y₀ = 120, i₀ = 10 (números del ejemplo).'],C.blue),
+    rg:XH('Lo que daría el modelo simple',['Si la tasa no cambiara, Y subiría α·ΔG (renta-gasto).','La distancia hasta el equilibrio final es el crowding out.']),
+    E:S=>{const E=acEq(S);return XH('Nuevo equilibrio (E₁)',[`ΔY = ${sgn(E.Y-120,1)} y Δi = ${sgn(E.d,2)}.`],C.orange);},
+    dC:XH('ΔC',['El consumo sube con el ingreso: ΔC = c·ΔY.'],C.purple),dI:XH('ΔI',['La inversión cae si sube la tasa: ΔI = −b·Δi.'],C.red),
+    dG:XH('ΔG',['El aumento del gasto público.'],C.orange),dY:XH('ΔY',['La suma: ΔY = ΔC + ΔI + ΔG.'])}};
+
+/* ---------- 2) Policy mix en los casos extremos ---------- */
+const PMXC={n:'Caso normal',b0:'b = 0 (IS vertical)',h0:'h = 0 (LM vertical)',tl:'Trampa de liquidez'};
+function pmEq(S){const g=S.g,m=S.m;
+  if(S.caso==='b0'){const Y=120+40*g;return {Y,i:10+(Y-120-40*m)/10,i0:10};}
+  if(S.caso==='h0'){const Y=120+40*m;return {Y,i:10+(40*g-40*m)/8,i0:10};}
+  if(S.caso==='tl')return {Y:120+40*g,i:6,i0:6};
+  const d=(40*g-40*m)/18;return {Y:120+40*m+10*d,i:10+d,i0:10};}
+function pmRule(c,g,m){const sg=Math.sign(Math.round(g*10)),sm=Math.sign(Math.round(m*10)),A=v=>v>0?'↑':v<0?'↓':'=';
+  const mix=(a,b)=>a===0?A(b):b===0?A(a):a===b?A(a):'depende';
+  const iR=mix(sg,-sm);
+  if(c==='b0')return {Y:A(sg),i:iR,nota:'Con b = 0 la inversión no depende de la tasa: <b>M no mueve Y</b>, solo la tasa. G conserva todo su efecto.'};
+  if(c==='h0')return {Y:A(sm),i:iR,nota:'Con h = 0 la LM es vertical: <b>G no mueve Y</b>, solo sube la tasa (crowding out total). M conserva todo su efecto.'};
+  if(c==='tl')return {Y:A(sg),i:'=',nota:'En la trampa la LM es horizontal: <b>M no mueve ni Y ni la tasa</b> (mientras la economía siga en la trampa). G tiene el multiplicador completo.'};
+  return {Y:mix(sg,sm),i:iR,nota:'Caso normal: lo que las dos políticas empujan para el <b>mismo lado</b> es seguro; lo que empujan para lados opuestos <b>depende</b> de cuánto se corre cada curva.'};}
+const PMX={unit:'islm',name:'Combinadas en los casos extremos',vb:N=>N?'0 0 640 600':'0 0 720 600',
+  init:{caso:'n',g:0,m:0},
+  draw(S){const N=MN(),P=ilP(N),c=S.caso,E=pmEq(S),i0=E.i0;let s=ilBase(P);
+    const isLine=(g,col,o)=>c==='b0'?mLine(P,[120+40*g,0],[120+40*g,18],col,o):mLine(P,[120+40*g-8*(18-i0),18],[120+40*g+8*i0,0],col,o);
+    const lmLine=(m,col,o)=>c==='h0'?mLine(P,[120+40*m,0],[120+40*m,18],col,o):c==='tl'?mLine(P,[60,6],[180,6],col,o):mLine(P,[60,10+(-60-40*m)/10],[180,10+(60-40*m)/10],col,o);
+    if(Math.abs(S.g)>.02){const l=isLine(0,C.blue,{dash:1});s+=mG('is0',l.s+ilLab(P,l,'IS₀',C.blue,24));}
+    if(Math.abs(S.m)>.02&&c!=='tl'){const l=lmLine(0,C.blue,{dash:1});s+=mG('lm0',l.s+ilLab(P,l,'LM₀',C.blue,22));}
+    {const l=isLine(S.g,MKT.goods,{w:3.2});s+=mG('is',l.s+ilLab(P,l,Math.abs(S.g)>.02?'IS₁':'IS₀',MKT.goods));}
+    {const l=lmLine(S.m,MKT.money,{w:3.2});s+=mG('lm',l.s+ilLab(P,l,c==='tl'?'LM (trampa)':Math.abs(S.m)>.02?'LM₁':'LM₀',MKT.money,c==='tl'?-10:-8));}
+    s+=mG('E0',mPt(sx(P,120),sy(P,i0),C.blue)+mT(sx(P,120)-12,sy(P,i0)-12,'E₀','lab','end',C.blue));
+    if(Math.abs(E.Y-120)>.4||Math.abs(E.i-i0)>.05)s+=mG('E',mPt(sx(P,E.Y),sy(P,E.i),C.orange)+mT(sx(P,E.Y)+12,sy(P,E.i)+24,'E₂','lab','start',C.orange));
+    s+=mT(P.x1,P.y1-30,PMXC[c],'lab','end','#5b6475');
+    return s;},
+  read(S){const r=pmRule(S.caso,S.g,S.m);return mStats([{l:'Y',v:r.Y,s:'producto',hl:1},{l:'i',v:r.i,s:'tasa'}])+mNote(r.nota);},
+  table(){const b=(k,v,l)=>`<button data-set='${JSON.stringify({[k]:v})}'>${l}</button>`;
+    return `<div class="mopt"><div class="row"><span>Caso</span><div class="seg2">${b('caso','n','Normal')}${b('caso','b0','b = 0')}${b('caso','h0','h = 0')}${b('caso','tl','Trampa')}</div></div>
+      <div class="row"><span>Fiscal</span><div class="seg2">${b('g',1,'G ↑')}${b('g',0,'G =')}${b('g',-1,'G ↓')}</div></div>
+      <div class="row"><span>Monetaria</span><div class="seg2">${b('m',1,'M ↑')}${b('m',0,'M =')}${b('m',-1,'M ↓')}</div></div></div>`;},
+  btns:[{l:'↺ Volver al inicio',set:{caso:'n',g:0,m:0}}],
+  playT:'Jugá vos · elegí un caso y una combinación de políticas',
+  steps:[
+   {t:'La pregunta típica',set:{},txt:['«¿Qué pasa con Y y con i si el gobierno sube G y el Banco Central sube M?» La respuesta cambia según el caso.',
+     'Arriba de los controles elegís el <b>caso</b> (normal, b = 0, h = 0, trampa) y la <b>combinación</b>. El cuadro dice qué es seguro y qué depende.']},
+   {t:'Caso normal: G ↑ y M ↑',set:{g:1,m:1},dur:1.6,txt:['Las dos empujan Y para arriba: <b>Y ↑ seguro</b>.','G sube la tasa y M la baja: <b>i depende</b> de cuánto se corre cada curva.']},
+   {t:'b = 0: la IS es vertical',set:{caso:'b0'},txt:['La inversión no depende de i, así que <b>M no mueve Y</b>: solo baja la tasa.','Y sube solo por G. La tasa depende.']},
+   {t:'h = 0: la LM es vertical',set:{caso:'h0'},txt:['La demanda de dinero no depende de i, así que <b>G no mueve Y</b>: solo sube la tasa.','Y sube solo por M. La tasa depende.']},
+   {t:'Trampa de liquidez',set:{caso:'tl'},txt:['La LM es horizontal en la tasa mínima: <b>M no mueve nada</b>.','Y sube solo por G, con el multiplicador completo, y la tasa no cambia.']},
+   {t:'El resumen',set:{caso:'n',g:0,m:0},txt:[tbl(['Caso','Mueve Y','No mueve Y'],[['Normal','G y M','—'],['b = 0','G','M (solo baja i)'],['h = 0','M','G (solo sube i)'],['Trampa','G','M']]),
+     'Probá las combinaciones con los botones: por ejemplo, G ↓ con M ↑ en cada caso.']}],
+  x:{is:S=>XH('Curva IS',[S.caso==='b0'?'Vertical: la inversión no depende de la tasa.':'Equilibrio del mercado de bienes.'],MKT.goods),is0:XH('IS inicial',['Antes de la política fiscal.'],C.blue),
+    lm:S=>XH('Curva LM',[S.caso==='h0'?'Vertical: la demanda de dinero no depende de la tasa.':S.caso==='tl'?'Horizontal en la tasa mínima: la gente se guarda todo el dinero que haya.':'Equilibrio del mercado de dinero.'],MKT.money),
+    lm0:XH('LM inicial',['Antes de la política monetaria.'],C.blue),E0:XH('Equilibrio inicial (E₀)',['Antes de las políticas.'],C.blue),
+    E:S=>{const E=pmEq(S);return XH('Equilibrio final (E₂)',[`Con los desplazamientos del ejemplo: ΔY = ${sgn(E.Y-120,1)}, Δi = ${sgn(E.i-E.i0,2)}.`,'Si las curvas se corrieran otras distancias, lo que «depende» podría cambiar de signo.'],C.orange);}}};
+
+/* ---------- 3) Calculadora numérica de IS-LM ---------- */
+// α = 1/(1 − c(1 − t)) ; A₀ = C₀ − c·T₀ + c·TR₀ + I₀ + G ; IS: i = A₀/b − Y/(α·b) ; LM: M/P = k·Y − h·i
+function clc(S,G,M){const al=1/(1-S.c*(1-S.t)),A0=S.C0-S.c*S.T0+S.c*S.TR0+S.I0+G,mp=M/S.P,D=S.h+S.k*al*S.b;
+  const Y=(S.h*al*A0+al*S.b*mp)/D,i=(S.k*Y-mp)/S.h;return {al,A0,mp,Y,i,fm:al*S.h/D,mm:al*S.b/D};}
+const CALC_BASE={c:.8,t:.25,C0:200,I0:300,b:20,G:400,T0:0,TR0:0,k:.5,h:40,M:800,P:1};
+const CALC={unit:'islm',name:'Calculadora IS-LM',vb:N=>N?'0 0 640 600':'0 0 760 600',
+  init:{...CALC_BASE,dG:0,dM:0},keep:Object.keys(CALC_BASE),
+  draw(S){const N=MN(),e0=clc(S,S.G,S.M),e1=clc(S,S.G+S.dG,S.M+S.dM),moved=Math.abs(S.dG)>1e-9||Math.abs(S.dM)>1e-9,yrg=e0.Y+e0.al*S.dG;
+    const ys=[e0.Y,e1.Y,moved?yrg:e0.Y],is=[e0.i,e1.i];
+    if(![...ys,...is].every(isFinite))return mT(60,80,'Revisá los datos: con estos valores no hay equilibrio.','lab','start',C.red);
+    const span=Math.max(...ys)-Math.min(...ys),mid=(Math.max(...ys)+Math.min(...ys))/2,half=Math.max(span*.9,Math.abs(mid)*.25,10);
+    const ilo=Math.min(0,...is.map(v=>v-Math.abs(v)*.6-1)),ihi=Math.max(...is.map(v=>v+Math.abs(v)*.6+1));
+    const P={x0:110,x1:N?560:680,y0:530,y1:70,X:[mid-half,mid+half],Y:[ilo,ihi]};let s=mAxes(P,'Y','i (%)');
+    const isL=(G,col,o)=>{const r=clc(S,G,S.M);return mLine(P,[P.X[0],r.A0/S.b-P.X[0]/(r.al*S.b)],[P.X[1],r.A0/S.b-P.X[1]/(r.al*S.b)],col,o);};
+    const lmL=(M,col,o)=>{const mp=M/S.P;return mLine(P,[P.X[0],(S.k*P.X[0]-mp)/S.h],[P.X[1],(S.k*P.X[1]-mp)/S.h],col,o);};
+    if(ilo<0)s+=`<line x1="${P.x0}" y1="${sy(P,0)}" x2="${P.x1}" y2="${sy(P,0)}" stroke="#c9ced6" stroke-dasharray="3 5"/>`;
+    {const l=isL(S.G,moved&&Math.abs(S.dG)>1e-9?C.blue:MKT.goods,moved&&Math.abs(S.dG)>1e-9?{dash:1}:{w:3.2});s+=mG('is0',l.s+ilLab(P,l,'IS₀',moved&&Math.abs(S.dG)>1e-9?C.blue:MKT.goods,24));}
+    {const l=lmL(S.M,moved&&Math.abs(S.dM)>1e-9?C.blue:MKT.money,moved&&Math.abs(S.dM)>1e-9?{dash:1}:{w:3.2});s+=mG('lm0',l.s+ilLab(P,l,'LM₀',moved&&Math.abs(S.dM)>1e-9?C.blue:MKT.money));}
+    if(Math.abs(S.dG)>1e-9){const l=isL(S.G+S.dG,MKT.goods,{w:3.2});s+=mG('is1',l.s+ilLab(P,l,'IS₁',MKT.goods,24));}
+    if(Math.abs(S.dM)>1e-9){const l=lmL(S.M+S.dM,MKT.money,{w:3.2});s+=mG('lm1',l.s+ilLab(P,l,'LM₁',MKT.money));}
+    const pt=(key,Y,i,col,lab,hol,left,dy)=>inP(P,Y,i)?mG(key,mPt(sx(P,Y),sy(P,i),col,hol,hol?5.5:7)+mT(sx(P,Y)+(left?-12:12),sy(P,i)+(dy||-12),lab,'small',left?'end':'start',col)):'';
+    s+=pt('E0',e0.Y,e0.i,C.blue,`E₀ (${fmt(e0.Y,1)} ; ${fmt(e0.i,2)})`,0,1);
+    if(moved){if(Math.abs(S.dG)>1e-9)s+=pt('rg',yrg,e0.i,'#777','renta-gasto',1,0,26);s+=pt('E1',e1.Y,e1.i,C.orange,`E₁ (${fmt(e1.Y,1)} ; ${fmt(e1.i,2)})`);}
+    return s;},
+  read(S){const e0=clc(S,S.G,S.M),e1=clc(S,S.G+S.dG,S.M+S.dM),moved=Math.abs(S.dG)>1e-9||Math.abs(S.dM)>1e-9;
+    let h=mStats([{l:'α',v:fmt(e0.al,3),s:'1 / (1 − c(1 − t))'},{l:'A₀',v:fmt(e0.A0,1),s:'gasto autónomo'},{l:'Y',v:fmt(e0.Y,2),s:'equilibrio',hl:1},{l:'i',v:fmt(e0.i,2),s:'equilibrio'}]);
+    h+=mNote(`IS: i = ${fmt(e0.A0/S.b,2)} − ${fmt(1/(e0.al*S.b),4)}·Y &nbsp;·&nbsp; LM: i = ${fmt(S.k/S.h,4)}·Y − ${fmt(e0.mp/S.h,2)}<br>Multiplicador fiscal αh/(h + kαb) = <b>${fmt(e0.fm,3)}</b> · monetario αb/(h + kαb) = <b>${fmt(e0.mm,3)}</b>`);
+    if(moved){const dY=e1.Y-e0.Y,di=e1.i-e0.i;h+=mStats([{l:'ΔY',v:sgn(dY,2),hl:1},{l:'Δi',v:sgn(di,2)},{l:'ΔI',v:sgn(-S.b*di,2),s:'= −b·Δi'},{l:'ΔC',v:sgn(S.c*(1-S.t)*dY,2),s:'= c(1 − t)·ΔY'}]);
+      if(Math.abs(S.dG)>1e-9)h+=mNote(`Con la tasa fija (renta-gasto) Y subiría α·ΔG = ${fmt(e0.al*S.dG,2)}. ${Math.abs(S.dM)<1e-9?`Crowding out: <b>${fmt(e0.al*S.dG-dY,2)}</b> de producto.`:''}`);}
+    return h;},
+  table(){const f=(k,l,d)=>`<label class="cf"><span>${l}</span><input type="number" step="any" data-k="${k}" data-d="${d||2}"></label>`;
+    return `<div class="cgrid"><div class="cg"><b>Mercado de bienes</b>${f('c','c')}${f('t','t')}${f('C0','C₀')}${f('I0','I₀')}${f('b','b')}${f('G','G')}${f('T0','T₀')}${f('TR0','TR₀')}</div>
+      <div class="cg"><b>Mercado de dinero</b>${f('k','k',3)}${f('h','h')}${f('M','M')}${f('P','P')}</div>
+      <div class="cg"><b>Política</b>${f('dG','ΔG')}${f('dM','ΔM')}</div></div>`;},
+  btns:[{l:'Aplicar ΔG = 100',set:{dG:100,dM:0}},{l:'Aplicar ΔM = 100',set:{dG:0,dM:100}},{l:'Sin política',set:{dG:0,dM:0}},{l:'↺ Volver al ejemplo',set:{...CALC_BASE,dG:0,dM:0}}],
+  playT:'Jugá vos · cambiá los datos con los de tu ejercicio',
+  steps:[
+   {t:'Los datos',set:{},txt:['Cargá abajo los datos de tu ejercicio y la calculadora hace las cuentas. Usa la notación de la materia:',
+     '<b>C = C₀ + c·Yd</b>, con Yd = Y − T₀ − t·Y + TR₀ · <b>I = I₀ − b·i</b> · <b>M/P = k·Y − h·i</b>','<span class="note">Los valores que vienen cargados son un ejemplo.</span>']},
+   {t:'Multiplicador y gasto autónomo',set:{},txt:['<b>α = 1 / (1 − c(1 − t))</b>. Con c = 0,8 y t = 0,25: α = 1 / (1 − 0,6) = <b>2,5</b>.',
+     '<b>A₀ = C₀ − c·T₀ + c·TR₀ + I₀ + G</b> = 200 + 300 + 400 = <b>900</b> (en el ejemplo).']},
+   {t:'La IS',set:{},txt:['Del equilibrio Y = α·(A₀ − b·i) se despeja: <b>i = A₀/b − Y/(α·b)</b>.','En el ejemplo: i = 900/20 − Y/(2,5·20) = <b>45 − 0,02·Y</b>.']},
+   {t:'La LM',set:{},txt:['Del equilibrio M/P = k·Y − h·i se despeja: <b>i = (k/h)·Y − (M/P)/h</b>.','En el ejemplo: i = 0,0125·Y − 800/40 = <b>0,0125·Y − 20</b>.']},
+   {t:'El equilibrio',set:{},txt:['Se igualan las dos: 45 − 0,02·Y = 0,0125·Y − 20 ⇒ <b>Y = 2000</b> e <b>i = 5</b> (en el ejemplo).',
+     'Fórmula general: <b>Y = (h·α·A₀ + α·b·M/P) / (h + k·α·b)</b>.']},
+   {t:'Política fiscal: ΔG = 100',set:{dG:100},txt:['Multiplicador fiscal en IS-LM: <b>αh / (h + kαb)</b> = 100 / 65 ≈ 1,54 (en el ejemplo). Es menor que α = 2,5.',
+     'ΔY ≈ 153,8 e i sube a ≈ 6,92. Con la tasa fija hubiera sido α·ΔG = 250: el <b>crowding out</b> es ≈ 96,2.']},
+   {t:'Política monetaria: ΔM = 100',set:{dM:100},txt:['Multiplicador monetario: <b>αb / (h + kαb)</b> = 50 / 65 ≈ 0,77 (con P = 1).','ΔY ≈ 76,9 y la tasa baja a ≈ 3,46.']}],
+  x:{is0:XH('IS inicial',['i = A₀/b − Y/(α·b).'],MKT.goods),is1:XH('IS con ΔG',['Se corre a la derecha α·ΔG para cada tasa.'],MKT.goods),
+    lm0:XH('LM inicial',['i = (k/h)·Y − (M/P)/h.'],MKT.money),lm1:XH('LM con ΔM',['Se corre a la derecha Δ(M/P)/k para cada tasa.'],MKT.money),
+    E0:XH('Equilibrio inicial',['Donde se cortan IS₀ y LM₀.'],C.blue),E1:XH('Equilibrio con la política',['Donde se cortan las curvas nuevas.'],C.orange),
+    rg:XH('Renta-gasto',['Lo que daría el modelo simple con la tasa fija: Y₀ + α·ΔG.','La distancia hasta E₁ es el crowding out.'])}};
+
+Object.assign(MODS,{ACO,PMX,CALC});
 
 // altura real del encabezado (puede ocupar uno o dos renglones) para que los gráficos entren en pantalla
 const fitTop=()=>document.documentElement.style.setProperty('--top',$('top').offsetHeight+'px');
