@@ -399,6 +399,8 @@ a.hcard.hl{text-decoration:none;color:inherit}a.hcard.hl:hover{border-color:var(
 .vfj{font-size:14.5px;color:#3b4250;border-top:1px dashed #d5d9e0;padding-top:8px}
 @media (max-width:700px){.vfgrid{grid-template-columns:1fr}}
 
+/* escritorio: primero se lee (izquierda) y después se mira el gráfico (derecha) */
+@media (min-width:1001px){.app>.side,.mods>.side{order:-1}}
 @media (max-width:1000px){
   .top{gap:10px;padding:8px 12px}
   .brand{font-size:20px}
