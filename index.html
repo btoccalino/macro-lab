@@ -419,7 +419,9 @@ a.hcard.hl{text-decoration:none;color:inherit}a.hcard.hl:hover{border-color:var(
 @media (max-width:760px){
   .app{padding:8px 8px 96px;gap:12px}
   .brand{font-size:19px;margin:0}
-  .topic .tl{display:none}
+  .topic{flex:none}
+  .topic .tu,.topic b{display:none}
+  .topic .tl{font-size:14px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--ink);padding-right:2px;border-right:0}
   .topic{padding:6px 10px;font-size:14px}
   .idxin{padding:12px 12px 16px}
   .idxgrid{grid-template-columns:1fr}
@@ -983,11 +985,11 @@ function mkCombined(sg,sm){
   const TBL=tbl(['',`${Gt} sola`,`${Mt} sola`,'Juntas'],[['Y',up(sg),up(sm),same?sure(up(sg)):'<td class="s">?</td>'],['i',up(sg),up(-sm),same?'<td class="s">?</td>':sure(up(sg))]]);
   const easy=same?[
       `Y ${sg>0?'sube':'baja'} <b>seguro</b>: las dos políticas lo empujan para el mismo lado. La tasa <b>depende</b>: una la sube y la otra la baja.`,
-      '<span class="box warn">Decisión mía: corrí la LM justo lo necesario para que E₂ quede <b>a la misma altura que E₀</b> (la tasa no cambia). Es el caso más fácil de dibujar.</span>',
+      '<span class="box warn"><b>En este ejemplo</b> la LM se corre justo lo necesario para que E₂ quede <b>a la misma altura que E₀</b> (la tasa no cambia), que es el caso más fácil de dibujar. Si se corre más o menos, la tasa puede subir o bajar.</span>',
       sg>0?'Como i no sube, la inversión no cae: <b class="red">no hay crowding out</b>. E₂ cae justo en el punto renta-gasto.'
           :'Como i no baja, la inversión no sube: <b class="red">no hay crowding in</b>. Y cae todo lo del punto renta-gasto.']
    :[`La tasa ${sg>0?'sube':'baja'} <b>seguro</b>: las dos políticas la empujan para el mismo lado. Y <b>depende</b>: una lo sube y la otra lo baja.`,
-      `<span class="box warn">Decisión mía: corrí la LM justo lo necesario para que E₂ quede <b>justo ${sg>0?'arriba':'abajo'} de E₀</b> (Y no cambia). Es el caso más fácil de dibujar.</span>`,
+      `<span class="box warn"><b>En este ejemplo</b> la LM se corre justo lo necesario para que E₂ quede <b>justo ${sg>0?'arriba':'abajo'} de E₀</b> (Y no cambia), que es el caso más fácil de dibujar. Si se corre más o menos, Y puede subir o bajar.</span>`,
       sg>0?'Con Y igual, C no cambia. La suba de i baja la inversión lo mismo que subió G: <b class="red">crowding out total</b>.'
           :'Con Y igual, C no cambia. La baja de i sube la inversión lo mismo que bajó G: <b class="red">crowding in</b>: la inversión reemplaza al gasto público.'];
   const less=same?(sg>0?['El cruce queda <b>más arriba</b> que E₀: i₂ &gt; i₀.','Vuelve a aparecer algo de <b class="red">crowding out</b>: Y sube menos que en el punto renta-gasto.']
@@ -1120,7 +1122,7 @@ function mkExtreme(t){
      intro:'h → ∞: trampa de liquidez. A una tasa mínima, la gente se guarda todo el dinero que haya.',
      pre:['Si la tasa ya está en un mínimo (<b>i_min</b>), nadie quiere bonos: todos esperan que la tasa suba (y el precio de los bonos baje). Se guardan el dinero.',
           'En el mercado de dinero la L se vuelve <b>horizontal</b> en i_min ⇒ <b>la LM es horizontal</b> en ese tramo.','La IS es la de siempre.',
-          '<span class="box warn">Decisión mía: puse i_min a la misma altura que i₀, para que E₀ ya esté en la trampa. En el pizarrón i_min suele dibujarse bien abajo; la idea es la misma.</span>'],
+          '<span class="box warn"><b>En este ejemplo</b> i_min está a la misma altura que i₀, para que E₀ ya esté en la trampa. Muchas veces se dibuja más abajo; la idea es la misma.</span>'],
      fis:['G ↑ ⇒ la IS se corre a la derecha, como siempre.'],
      fisEq:['Con la LM horizontal, la tasa no sube aunque aumente la demanda de dinero.','Sin suba de i, la inversión no cae: <b class="red">no hay crowding out</b>. Y sube todo lo de renta-gasto.','<b>La política fiscal es plenamente eficaz.</b>'],
      mon:['M ↑ ⇒ la LM se corre: el tramo horizontal se alarga hacia la derecha.'],
@@ -2675,7 +2677,7 @@ const MKS={unit:'base',name:'Modelo keynesiano simple',vb:'0 0 780 720',ar:780/7
 
 /* =========================================================
    2) DERIVAR LA IS (MKS arriba, i–Y abajo)
-   Decisión mía: el gasto autónomo se ajusta para que con i = 10 el equilibrio quede en Y = 120.
+   Supuesto del ejemplo: el gasto autónomo se ajusta para que con i = 10 el equilibrio quede en Y = 120.
    Así, al cambiar b o c, la IS gira alrededor del punto A y se ve bien la pendiente.
    ========================================================= */
 const isY=(i,G,b,c)=>120+(G+b*(10-i))/(1-c), isDA=(Y,i,G,b,c)=>(1-c)*120+G+b*(10-i)+c*Y;
@@ -2739,7 +2741,7 @@ const DIS={unit:'base',name:'Derivar la IS',vb:'0 0 660 1110',ar:660/1110,
 
 /* =========================================================
    3) DERIVAR LA LM (mercado de dinero a la izquierda, i–Y a la derecha)
-   Decisión mía: L = 50 + k(Y − 120) − h(i − 10), así con Y = 120 e i = 10 siempre hay equilibrio
+   Supuesto del ejemplo: L = 50 + k(Y − 120) − h(i − 10), así con Y = 120 e i = 10 siempre hay equilibrio
    y al cambiar h o k la LM gira alrededor del punto A (con h = 5 y k = 0,5 es la LM de los escenarios).
    ========================================================= */
 const lmI=(Y,M,h,k)=>h<.05?NaN:10+(k*(Y-120)-(M-50))/h, lmYv=(M,k)=>120+(M-50)/k, lmL=(i,Y,h,k)=>50+k*(Y-120)-h*(i-10);
@@ -3024,7 +3026,7 @@ const MODS={MKS,DIS,DLM,PHI,PBI,IPC,LOR};
    MUNDELL-FLEMING (IS-LM-BP con perfecta movilidad de capitales)
    Mismos números que IS-LM: IS: Y = 120 + 2·(ΔG + ΔNX₀ + 0,5·Δe) − 8·(i − 10)
                              LM: i = 10 + (0,5·(Y − 120) − ΔM)/5      BP: i = i* = 10
-   Decisión mía: el tipo de cambio es un índice ilustrativo (base 100); cada 2 puntos de e, NX sube 1.
+   Supuesto del ejemplo: el tipo de cambio es un índice ilustrativo (base 100); cada 2 puntos de e, NX sube 1.
    ========================================================= */
 const IST=10;
 const mfA=S=>S.dG+S.dNX+.5*S.de;
@@ -3037,18 +3039,19 @@ function mfDraw(S){const N=MN(),P={x0:100,x1:N?560:600,y0:560,y1:90,X:[60,180],Y
   {const mv=Math.abs(S.ist-IST)>.05;if(mv){const g=mLine(P,[60,IST],[180,IST],C.purple,{dash:1});s+=mG('bp0',g.s+mT(P.x0+12,sy(P,IST)+24,'BP₀','small','start',C.purple),S.sBP);}
   const l=mLine(P,[60,S.ist],[180,S.ist],C.purple,{w:3.4});s+=mG('bp',l.s+mT(P.x0+12,sy(P,S.ist)-12,mv?'BP₁ (i = i*₁)':'BP (i = i*)','lab','start',C.purple),S.sBP);}
   const A=mfA(S),isP=a=>[[120+2*a-8*(18-IST),18],[120+2*a+8*IST,0]],lmP=m=>[[60,IST+(.5*(-60)-m)/5],[180,IST+(.5*60-m)/5]];
-  if(S.sIS0>.01&&Math.abs(A)>.3){const l=mLine(P,...isP(0),C.blue,{dash:1});s+=mG('is0',l.s+(l.e?mT(sx(P,l.e[0])-10,sy(P,l.e[1])-8,'IS₀','lab','end',C.blue):''),S.sIS0*clamp01(Math.abs(A)/3));}
+  if(S.sIS0>.01&&Math.abs(A)>.3){const l=mLine(P,...isP(0),C.blue,{dash:1});s+=mG('is0',l.s+(l.e?mT(sx(P,l.e[0])-12,sy(P,l.e[1])+30,'IS₀','lab','end',C.blue):''),S.sIS0*clamp01(Math.abs(A)/3));}
   if(S.sLM0>.01&&Math.abs(S.dm)>.3){const l=mLine(P,...lmP(0),C.blue,{dash:1});s+=mG('lm0',l.s+(l.e?mT(sx(P,l.e[0])-6,sy(P,l.e[1])-10,'LM₀','lab','end',C.blue):''),S.sLM0*clamp01(Math.abs(S.dm)/3));}
-  {const l=mLine(P,...isP(A),MKT.goods,{w:3.4});s+=mG('is',l.s+(l.e?(N?mT(sx(P,l.e[0])-8,sy(P,l.e[1])-18,S.isL,'lab','end',MKT.goods):mT(sx(P,l.e[0])+8,sy(P,l.e[1])-8,S.isL,'lab','start',MKT.goods)):''),S.sG);}
+  {const l=mLine(P,...isP(A),MKT.goods,{w:3.4});s+=mG('is',l.s+(l.e?(N&&S.isL.length>4?mT(sx(P,l.e[0])-12,sy(P,l.e[1])+32,S.isL,'lab','end',MKT.goods):mT(sx(P,l.e[0])+8,sy(P,l.e[1])-8,S.isL,'lab','start',MKT.goods)):''),S.sG);}
   {const l=mLine(P,...lmP(S.dm),MKT.money,{w:3.4});s+=mG('lm',l.s+(l.e?mT(sx(P,l.e[0])+8,sy(P,l.e[1])+4,S.lmL,'lab','start',MKT.money):''),S.sG);}
   s+=mG('E0',mPt(sx(P,120),sy(P,IST),C.blue)+mT(sx(P,120)-12,sy(P,IST)-12,'E₀','lab','end',C.blue),S.sG);
   if(S.e1&&S.sE1>.01)s+=mG('E1',mPt(sx(P,S.e1.Y),sy(P,S.e1.i),'#666',1,6)+mT(sx(P,S.e1.Y)+12,sy(P,S.e1.i)+(S.e1.i>S.ist?-10:24),'E₁','lab','start','#666'),S.sE1);
   const E=mfEq(S);
-  if(inP(P,E.Y,E.i)&&(Math.abs(E.Y-120)>.4||Math.abs(E.i-IST)>.05)){
-    s+=mG('E',mDash(sx(P,E.Y),sy(P,E.i),sx(P,E.Y),P.y0,C.orange)+mPt(sx(P,E.Y),sy(P,E.i),C.orange)+mT(sx(P,E.Y),P.y0+28,(S.sE2>.5?'Y₂':'Y')+' = '+fmt(E.Y,0),'small','middle',C.orange)
+  const dX=sx(P,E.Y)-sx(P,120),near=Math.abs(dX)<(N?120:100),showE=inP(P,E.Y,E.i)&&(Math.abs(E.Y-120)>.4||Math.abs(E.i-IST)>.05),apart=showE&&near&&Math.abs(E.Y-120)>.4;
+  if(showE){
+    s+=mG('E',mDash(sx(P,E.Y),sy(P,E.i),sx(P,E.Y),P.y0,C.orange)+mPt(sx(P,E.Y),sy(P,E.i),C.orange)+mT(sx(P,E.Y)+(apart?(dX>0?-4:4):0),P.y0+28,(S.sE2>.5?'Y₂':'Y')+' = '+fmt(E.Y,0),'small',apart?(dX>0?'start':'end'):'middle',C.orange)
       +(S.sE2>.5?mT(sx(P,E.Y)+12,sy(P,E.i)+26,'E₂','lab','start',C.orange):''));}
-  s+=mT(sx(P,120),P.y0+(Math.abs(E.Y-120)<30?52:28),'Y₀ = 120','small','middle',C.blue);
-  if(Math.abs(S.flow)>.01){const up=S.flow>0,col=up?C.green:C.red,y=up?sy(P,15.6):sy(P,3.2),x=sx(P,170);
+  s+=mT(sx(P,120)+(apart?(dX>0?-8:8):0),P.y0+(showE&&Math.abs(E.Y-120)<=.4?52:28),'Y₀ = 120','small',apart?(dX>0?'end':'start'):'middle',C.blue);
+  if(Math.abs(S.flow)>.01){const up=S.flow>0,col=up?C.green:C.red,y=up?sy(P,15.6):sy(P,3.2),x=sx(P,N?160:170);
     s+=mG('flow',`<rect x="${x-190}" y="${y-24}" width="200" height="38" rx="19" fill="${col}"/>`+`<text x="${x-90}" y="${y+2}" text-anchor="middle" class="small" fill="#fff">${up?'⇣ entran capitales':'⇡ salen capitales'}</text>`,Math.abs(S.flow));}
   // indicadores
   if(S.noG)return s;
@@ -3533,9 +3536,24 @@ const arrowP=(d,col,w)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width
 const boxS=(x,y,w,h,t,sub,col)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#fff" stroke="${col}" stroke-width="2.4"/>`+mT(x+w/2,y+h/2+(sub?-2:7),t,'lab','middle',col).replace(' halo','')+(sub?mT(x+w/2,y+h/2+22,sub,'small','middle','#6f7684').replace(' halo',''):'');
 
 /* ---------- 1) Qué estudia la macro: gasto = ingreso ---------- */
-const INTRO={unit:'intro',name:'Qué estudia la macroeconomía',vb:N=>N?'0 0 1000 640':'0 0 1000 620',
+const INTRO={unit:'intro',name:'Qué estudia la macroeconomía',vb:N=>N?'0 0 1000 830':'0 0 1000 620',
   init:{f1:0,f2:0,f3:0,f4:0},
   draw(S){let s='';const B='#1d3f9e',G2=C.green,O=C.orange,P2=C.purple;
+    if(MN()){ // celular: letras más grandes ⇒ cajas más anchas, en dos columnas
+      s+=mG('est',boxS(330,20,340,120,'Estado','cobra T, gasta G',O),S.f3);
+      s+=mG('fam',boxS(20,330,330,140,'Familias','trabajan y consumen',B));
+      s+=mG('emp',boxS(650,330,330,140,'Empresas','producen, invierten',B));
+      s+=mG('fin',boxS(20,680,330,130,'Mercado financiero','bancos y bonos','#5b6475'),S.f2);
+      s+=mG('rdm',boxS(650,680,330,130,'Resto del mundo','',P2),S.f4);
+      s+=mG('gC',arrowP('M 300 328 C 420 250, 580 250, 698 328',B)+mT(500,240,'Gasto en consumo (C)','small','middle',B),S.f1);
+      s+=mG('gY',arrowP('M 700 472 C 580 560, 420 560, 302 474',G2)+mT(500,585,'Ingresos: salarios y ganancias (Y)','small','middle',G2),S.f1);
+      s+=mG('gS',arrowP('M 120 472 L 120 676','#5b6475',2.6)+mT(100,585,'S','small','end','#5b6475'),S.f2);
+      s+=mG('gI',arrowP('M 352 745 C 560 745, 760 650, 760 476','#5b6475',2.6)+mT(520,702,'I','small','middle','#5b6475'),S.f2);
+      s+=mG('gT',arrowP('M 100 328 C 100 150, 200 80, 326 80',O,2.6)+mT(130,215,'Impuestos (T)','small','start',O),S.f3);
+      s+=mG('gG',arrowP('M 672 80 C 800 80, 900 150, 900 326',O,2.6)+mT(870,215,'Gasto público (G)','small','end',O),S.f3);
+      s+=mG('gX',arrowP('M 840 678 L 840 474',P2,2.6)+mT(820,585,'X','small','end',P2),S.f4);
+      s+=mG('gM',arrowP('M 920 474 L 920 676',P2,2.6)+mT(940,585,'M','small','start',P2),S.f4);
+      return s;}
     s+=mG('fam',boxS(40,250,230,110,'Familias','trabajan y consumen',B));
     s+=mG('emp',boxS(730,250,230,110,'Empresas','producen, invierten',B));
     s+=mG('fin',boxS(390,270,220,70,'Mercado financiero','bancos y bonos','#5b6475'),S.f2);
@@ -3770,8 +3788,10 @@ anSet('DIS',[['Y₀ = α·(A₀ − b·i₀) = 2 × (100 − 4 × 10) = 120'],['
 anSet('DLM',[['M/P = k·Y − h·i ⇒ 10 = 0,5 × 120 − 5·i₀ ⇒ i₀ = 10'],['Y₁ = 150 ⇒ i₁ = (k·Y₁ − M/P)/h = (75 − 10)/5 = 13'],['LM: i = (k/h)·Y − (M/P)/h = 0,1·Y − 2'],['Δ(M/P) = +20 ⇒ M/P = 30 ⇒ LM: i = 0,1·Y − 6 (para cada Y, la tasa baja 20/h = 4)'],['Pendiente de la LM: k/h. Con h = 15: 0,5/15 ≈ 0,033 (más plana que 0,1)']]);
 
 /* ---------- fracciones: a/b ⇒ raya horizontal ---------- */
-function FR(html){if(html==null)return html;html=String(html);if(html.indexOf('/')<0)return html;
-  return html.split(/(<[^>]*>)/).map(seg=>seg.charAt(0)==='<'?seg:frText(seg)).join('');}
+// paréntesis cortos (M − X), (1 − t)… no se parten al final de un renglón
+function glue(t){return t.replace(/\(([^()]{1,14})\)/g,m=>m.replace(/ /g,'\u00A0'));}
+function FR(html){if(html==null)return html;html=String(html);
+  return html.split(/(<[^>]*>)/).map(seg=>seg.charAt(0)==='<'?seg:glue(frText(seg))).join('');}
 function frText(t){if(t.indexOf('/')<0)return t;const FR_L=/[A-Za-zÁÉÍÓÚÑáéíóúñΑ-Ωα-ωΔΣ0-9₀-₉ₜₙᵉ*·,.'_\uE000-\uE0FF]+(?:−1)?$/,FR_R=/^[A-Za-zÁÉÍÓÚÑáéíóúñΑ-Ωα-ωΔΣ0-9₀-₉ₜₙᵉ*,.'\uE000-\uE0FF]+(?:_[A-Za-z0-9]+(?:−1)?)?(?:\^[A-Za-z0-9]+)?/;const store=[];let s=t,from=0,guard=0;
   const wordy=x=>/[a-záéíóúñ]{4,}/i.test(x.replace(/_[A-Za-z0-9−]+/g,''));
   const unwrap=x=>{if(x[0]!=='('||x[x.length-1]!==')')return x;let d=0;for(let i=0;i<x.length;i++){if(x[i]==='(')d++;else if(x[i]===')'){d--;if(d===0&&i<x.length-1)return x;}}return x.slice(1,-1);};
