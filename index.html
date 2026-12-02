@@ -505,6 +505,7 @@ a.hcard.hl{text-decoration:none;color:inherit}a.hcard.hl:hover{border-color:var(
       <div class="subs" id="sub-mf"><h3>Economía abierta<small>Mundell-Fleming</small></h3><div class="grp"><span>Armar el modelo</span><div class="seg"><button data-s="MFI">IS-LM-BP</button></div></div><div class="grp"><span>Tipo de cambio flexible</span><div class="seg"><button data-s="MFFM">M↑</button><button data-s="MFFMC">M↓</button><button data-s="MFFG">G↑</button><button data-s="MFFNX">NX₀↑</button><button data-s="MFFIS">i*↑</button><button data-s="MFFTA">Aranceles↓</button></div></div><div class="grp"><span>Tipo de cambio fijo</span><div class="seg"><button data-s="MFXM">M↑</button><button data-s="MFXG">G↑</button><button data-s="MFXNX">NX₀↑</button><button data-s="MFXDEV">Devaluación</button><button data-s="MFXIS">i*↑</button><button data-s="MFXTA">Aranceles↓</button></div></div></div>
     </div></div>
     <div class="idxsec"><div class="idxsh"><b>Para estudiar</b><span>repaso y práctica</span></div><div class="idxgrid">
+      <div class="subs" id="sub-crec"><h3>Crecimiento económico<small>Largo plazo y modelo de Solow</small></h3><div class="grp"><span>Qué es crecer</span><div class="seg"><button data-s="CREC">Crecer y desarrollarse</button></div></div><div class="grp"><span>Modelo de Solow</span><div class="seg"><button data-s="SOL">Modelo de Solow</button></div></div></div>
       <div class="subs" id="sub-est"><h3>Repasar y practicar<small>Fórmulas, cuentas y preguntas</small></h3><div class="grp"><span>Repaso</span><div class="seg"><button data-go="form">Formulario</button></div></div><div class="grp"><span>Calcular</span><div class="seg"><button data-s="CALC">Calculadora IS-LM</button></div></div><div class="grp"><span>Practicar</span><div class="seg"><button data-go="vf">Preguntas y simulacro</button></div></div></div>
     </div></div>
    </div>
@@ -1628,14 +1629,14 @@ function showPage(p){   // 'app' (escenarios), 'mods' (módulos), 'vf' (pregunta
 }
 function showVF(on){showPage(on?'vf':'app');}
 /* ---------- navegación: unidad → escenario, con dirección propia (#/islm/FE, #/oada/ODF, #/vf) ---------- */
-const UNITS=['intro','med','bien','din','cons','islm','oada','phi','mf','est'];
-const PARTS={p1:['intro','med','bien','din','cons'],p2:['islm','oada','phi','mf'],est:['est','vf','form']};
+const UNITS=['intro','med','bien','din','cons','islm','oada','phi','mf','crec','est'];
+const PARTS={p1:['intro','med','bien','din','cons'],p2:['islm','oada','phi','mf','crec'],est:['est','vf','form']};
 const PART_OF=u=>Object.keys(PARTS).find(p=>PARTS[p].includes(u))||'p2';
 const lastP={p1:'#/intro/INTRO',p2:'#/islm/FE',est:'#/form'};
 const UNIT_OF=id=>MODS[id]?MODS[id].unit:id.startsWith('OD')?'oada':'islm';
-const lastIn={intro:'INTRO',cons:'CONS',med:'PBI',bien:'MKS',din:'DLM',islm:'FE',oada:'ODDA',phi:'PHI',mf:'MFI',est:'CALC'};
+const lastIn={intro:'INTRO',cons:'CONS',med:'PBI',bien:'MKS',din:'DLM',islm:'FE',oada:'ODDA',phi:'PHI',mf:'MFI',crec:'CREC',est:'CALC'};
 // botón «Índice»: muestra el tema actual y abre la lista completa
-const UNAME={inicio:'Inicio',intro:'Empezar',cons:'Consumo',med:'Medir la economía',bien:'Mercado de bienes',din:'Dinero',islm:'IS-LM',oada:'OA-DA',phi:'Phillips',mf:'Economía abierta',est:'Para estudiar',vf:'Para estudiar',form:'Para estudiar'};
+const UNAME={inicio:'Inicio',intro:'Empezar',cons:'Consumo',med:'Medir la economía',bien:'Mercado de bienes',din:'Dinero',islm:'IS-LM',oada:'OA-DA',phi:'Phillips',mf:'Economía abierta',crec:'Crecimiento',est:'Para estudiar',vf:'Para estudiar',form:'Para estudiar'};
 function setTopic(u,name){$('topicUnit').textContent=UNAME[u]+' ·';$('topicName').textContent=name;}
 function openIdx(){$('idx').hidden=false;document.body.classList.add('idxopen');$('topicBtn').setAttribute('aria-expanded','true');if(typeof fitTop==='function')fitTop();}
 function closeIdx(){$('idx').hidden=true;document.body.classList.remove('idxopen');$('topicBtn').setAttribute('aria-expanded','false');}
@@ -2368,7 +2369,23 @@ const VF=[
   j:'La devaluación sube el tipo de cambio real ⇒ NX ↑ ⇒ IS a la derecha ⇒ i > i* ⇒ entran capitales ⇒ el BC compra divisas ⇒ M ↑ ⇒ LM a la derecha. La tasa vuelve a i* pero con más producto: es expansiva.'},
  {t:'mf',o:'T',ok:false,
   q:'En el modelo Mundell-Fleming, el supuesto de perfecta movilidad de capitales implica que el capital no puede fluir hacia donde se obtienen mayores rendimientos.',
-  j:'Es al revés: con perfecta movilidad el capital fluye sin trabas hacia donde rinde más. Por eso cualquier diferencia entre i e i* se corrige y la BP es horizontal en i*.'}
+  j:'Es al revés: con perfecta movilidad el capital fluye sin trabas hacia donde rinde más. Por eso cualquier diferencia entre i e i* se corrige y la BP es horizontal en i*.'},
+ // ---------- Crecimiento ----------
+ {t:'crec',o:'T',ok:false,
+  q:'En el modelo de Solow, si un país aumenta su tasa de ahorro, su PBI per cápita crece más rápido para siempre.',
+  j:'Más ahorro sube k* e y* (el nivel). Durante la transición y crece más rápido, pero en el nuevo estado estacionario vuelve a no crecer: la tasa de crecimiento de largo plazo no cambia.'},
+ {t:'crec',o:'T',ok:false,
+  q:'En el estado estacionario del modelo de Solow, el PBI total no crece.',
+  j:'Lo que no crece es el producto por trabajador y = Y/N. Como la población crece a la tasa n, el PBI total Y crece a la tasa n.'},
+ {t:'crec',o:'T',ok:true,
+  q:'En el modelo de Solow, un aumento de la tasa de crecimiento de la población reduce el producto por trabajador de estado estacionario.',
+  j:'La recta (δ + n)·k rota hacia arriba: hace falta más inversión solo para equipar a los nuevos trabajadores. Corta a s·f(k) más a la izquierda: k* e y* bajan.'},
+ {t:'crec',o:'T',ok:true,
+  q:'En el modelo de Solow, la única forma de que el producto per cápita crezca indefinidamente es el progreso tecnológico.',
+  j:'Más ahorro o menos crecimiento de la población solo suben el nivel de estado estacionario. Si A crece de forma continua, f(k) se desplaza hacia arriba una y otra vez y el producto per cápita no se detiene.'},
+ {t:'crec',o:'T',ok:false,
+  q:'Crecimiento económico y desarrollo económico son sinónimos.',
+  j:'El crecimiento es cuantitativo (sube el PBI o el PBI per cápita). El desarrollo incluye la calidad de vida: educación, salud, esperanza de vida, instituciones (se mide con el IDH). El crecimiento es necesario pero no suficiente para el desarrollo.'},
 ];
 
 /* ---------- preguntas para razonar (respuesta abierta; la respuesta modelo aparece al enviar) ---------- */
@@ -2438,7 +2455,7 @@ VF.push(...[
   j:'Verdadero. Para que el peso no se deprecie, el BC vende dólares; los pesos que recibe salen de circulación, así que M baja y la LM se corre a la izquierda.'},
  {t:'sim',o:'R',ok:true,q:'<b>Punto 5 · V/F.</b> Una suba de la inflación esperada desplaza hacia arriba la curva de Phillips de corto plazo, pero no mueve la de largo plazo.',
   j:'Verdadero. La de corto plazo depende de πᵉ: con más inflación esperada, hay más inflación para cada desempleo. La de largo plazo es vertical en u* y no depende de las expectativas.'});
-const VFT={all:'Todas',raz:'Para razonar',sim:'Simulacro de parcial',comb:'Combinadas',ext:'Casos extremos',mec:'Mecanismo y curvas',oada:'OA-DA y Phillips',mf:'Mundell-Fleming'};
+const VFT={all:'Todas',raz:'Para razonar',sim:'Simulacro de parcial',comb:'Combinadas',ext:'Casos extremos',mec:'Mecanismo y curvas',oada:'OA-DA y Phillips',mf:'Mundell-Fleming',crec:'Crecimiento'};
 const VA={};let vfTema='all',vfOrig='all',vfOrder=VF.map((_,k)=>k);
 let vfSent=false;
 const vfVis=()=>vfOrder.filter(k=>vfTema==='all'||VF[k].t===vfTema);
@@ -3378,7 +3395,13 @@ const FORMS=[
   {n:'Tipo de cambio real',f:'rer = e · P* / P',v:'e pesos por dólar · P* precios del resto del mundo · P precios locales',u:'Si rer sube, los bienes locales se abaratan para el mundo.'},
   {n:'Exportaciones netas',f:'NX = NX₀ + x·rer − m·Y',v:'x sensibilidad al tipo de cambio real · m propensión a importar',u:'Suben con el tipo de cambio real y bajan con el ingreso (más importaciones).'},
   {n:'Multiplicador en economía abierta',f:'α = 1 / (1 − c(1 − t) + m)',u:'Es menor que en economía cerrada: parte de cada ronda se gasta en importaciones.'},
-  {n:'BP con perfecta movilidad de capitales',f:'i = i*',u:'Si i ≠ i*, entran o salen capitales sin límite: el equilibrio final siempre está sobre la BP.',go:'MFI'}]}];
+  {n:'BP con perfecta movilidad de capitales',f:'i = i*',u:'Si i ≠ i*, entran o salen capitales sin límite: el equilibrio final siempre está sobre la BP.',go:'MFI'}]},
+ {g:'Crecimiento',it:[
+  {n:'Crecimiento compuesto',f:'Y_t = Y₀ · (1 + g)^t',v:'g tasa de crecimiento por año · t años',u:'Diferencias chicas en g se vuelven enormes con los años.',go:'CREC'},
+  {n:'Función de producción',f:'Y = A · F(K, N)',v:'A productividad (tecnología) · K capital · N trabajadores',u:'Rendimientos constantes a escala y rendimientos decrecientes de cada factor por separado.',go:'SOL'},
+  {n:'Por trabajador',f:'y = f(k), con y = Y/N y k = K/N',u:'El modelo de Solow trabaja por trabajador (per cápita).',go:'SOL'},
+  {n:'Ecuación central de Solow',f:'k̇ = s · f(k) − (δ + n) · k',v:'s tasa de ahorro · δ depreciación · n crecimiento de la población',u:'Si lo que se invierte, s·f(k), supera lo que hace falta para mantener k, el capital por trabajador crece (k̇ > 0).',go:'SOL'},
+  {n:'Estado estacionario',f:'s · f(k*) = (δ + n) · k*  ⇒  y* = f(k*)',u:'En el estado estacionario y no crece y el PBI total crece a la tasa n. Solo el progreso tecnológico continuo hace crecer y en el largo plazo.',go:'SOL'}]}];
 let fTema='all';
 const fNorm=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const fSub=t=>String(t).replace(/_([A-Za-z0-9]+(?:−1)?)/g,'<sub>$1</sub>');   // p_base → p con subíndice
@@ -3780,6 +3803,165 @@ const CONS={unit:'cons',name:'Teorías del consumo',vb:N=>N?'0 0 700 600':'0 0 1
 Object.assign(MODS,{INTRO,VAG,TRAB,BANK,TCD,CONS});
 ['INTRO','VAG','TRAB','BANK','TCD','CONS'].forEach(id=>MODS[id].id=id);
 
+/* =========================================================
+   CRECIMIENTO ECONÓMICO (largo plazo): crecimiento compuesto y modelo de Solow
+   Notación de la materia: Y = A·F(K, N), y = f(k), k = K/N, i = s·y, k̇ = s·f(k) − (δ + n)·k, estado estacionario k*.
+   Supuesto del ejemplo: y = A·√k (una Cobb-Douglas con α = 1/2), así k* = (s·A/(δ + n))².
+   ========================================================= */
+const CR_B={gA:1.2,gB:2,T:100,sB:0,sOA:1};
+const crPath=(g,T)=>{const p=[];for(let j=0;j<=120;j++){const t=T*j/120;p.push([t,100*Math.pow(1+g/100,t)]);}return p;};
+const crPct=g=>fmt(g,g<.1?2:1)+'\u00A0%';
+const CREC={unit:'crec',name:'Crecer y desarrollarse',vb:N=>N?'0 0 640 640':'0 0 1000 620',
+  init:{...CR_B},
+  draw(S){const N=MN(),vA=100*Math.pow(1+S.gA/100,S.T),vB=100*Math.pow(1+S.gB/100,S.T),M=Math.max(150,vA,S.sB>.5?vB:0)*(N?1.1+.8*clamp01(S.sOA):1.1);   // celular: lugar arriba para el recuadro de OA-DA
+    const P={x0:100,x1:N?600:930,y0:N?560:540,y1:80,X:[0,S.T],Y:[0,M]};
+    let s=mAxes(P,'años','')+mT(P.x0+16,P.y1-4,'PBI per cápita (año 0 = 100)','lab','start');
+    const st=M>2400?1000:M>1200?500:M>600?200:M>300?100:50;
+    for(let v=st;v<M;v+=st)s+=`<line x1="${P.x0-6}" y1="${sy(P,v)}" x2="${P.x0}" y2="${sy(P,v)}" stroke="#1b1b1b"/>`+mT(P.x0-12,sy(P,v)+6,v,'small','end','#7a8291');
+    const sx0=S.T<=50?10:S.T<=120?20:S.T<=160?40:50;
+    for(let t=sx0;t<=S.T+1e-9;t+=sx0)s+=`<line x1="${sx(P,t)}" y1="${P.y0}" x2="${sx(P,t)}" y2="${P.y0+6}" stroke="#1b1b1b"/>`+(sx(P,t)>P.x1-60?'':mT(sx(P,t),P.y0+26,t,'small','middle','#7a8291'));
+    s+=`<line x1="${P.x0}" y1="${sy(P,100)}" x2="${P.x1}" y2="${sy(P,100)}" stroke="#c9ced6" stroke-dasharray="3 5"/>`;
+    const near=S.sB>.5&&Math.abs(sy(P,vA)-sy(P,vB))<34,aBelow=near&&vA<=vB;
+    {const p=crPath(S.gA,S.T),d=mPath(P,p);s+=mG('cA',`<path d="${d}" class="mcv" stroke="${C.blue}" stroke-width="3.4"/><path d="${d}" class="mhit"/>`+mPt(sx(P,S.T),sy(P,vA),C.blue,0,6)
+      +mT(sx(P,S.T)-10,sy(P,vA)+(aBelow?30:-16),crPct(S.gA)+' por año','small','end',C.blue));}
+    {const p=crPath(S.gB,S.T),d=mPath(P,p);s+=mG('cB',`<path d="${d}" class="mcv" stroke="${C.orange}" stroke-width="3.4"/><path d="${d}" class="mhit"/>`+mPt(sx(P,S.T),sy(P,vB),C.orange,0,6)
+      +mT(sx(P,S.T)-10,sy(P,vB)+(near&&!aBelow?30:-16),crPct(S.gB)+' por año','small','end',C.orange),S.sB);}
+    // recuadro: en OA-DA, crecer es correr la OA vertical a la derecha
+    if(S.sOA>.01){const bx=P.x0+30,by=P.y1+24,bw=N?300:300,bh=N?250:210,Q={x0:bx+(N?50:44),x1:bx+bw-(N?30:24),y0:by+bh-(N?44:40),y1:by+(N?66:34),X:[0,10],Y:[0,10]};
+      let o=`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="12" fill="#fff" stroke="#d5d9e0" stroke-width="1.5"/>`+mT(bx+14,by+(N?28:24),'En OA-DA','small','start','#5b6475');
+      o+=`<line x1="${Q.x0}" y1="${Q.y0}" x2="${Q.x1}" y2="${Q.y0}" stroke="#1b1b1b" stroke-width="1.6"/><line x1="${Q.x0}" y1="${Q.y0}" x2="${Q.x0}" y2="${Q.y1}" stroke="#1b1b1b" stroke-width="1.6"/>`
+        +mT(Q.x1,Q.y0+22,'Y','small','end')+mT(Q.x0-8,Q.y1+14,'P','small','end');
+      o+=`<line x1="${sx(Q,1)}" y1="${sy(Q,8.6)}" x2="${sx(Q,9.6)}" y2="${sy(Q,1.6)}" stroke="${C.blue}" stroke-width="2.6"/>`+mT(sx(Q,8.4),sy(Q,8.6-(8.4-1)*7/8.6)-14,'DA','small','middle',C.blue);
+      o+=`<line x1="${sx(Q,3.6)}" y1="${Q.y0}" x2="${sx(Q,3.6)}" y2="${Q.y1}" stroke="#8a93a3" stroke-width="2.4" stroke-dasharray="7 5"/>`+mT(sx(Q,3.6),Q.y1-6,'OA₀','small','middle','#5b6475')+mT(sx(Q,3.6),Q.y0+22,'Y₀*','small','middle','#5b6475');
+      o+=`<line x1="${sx(Q,6.6)}" y1="${Q.y0}" x2="${sx(Q,6.6)}" y2="${Q.y1}" stroke="${C.green}" stroke-width="2.8"/>`+mT(sx(Q,6.6),Q.y1-6,'OA₁','small','middle',C.green)+mT(sx(Q,6.6),Q.y0+22,'Y₁*','small','middle',C.green);
+      o+=`<line x1="${sx(Q,3.9)}" y1="${sy(Q,7.4)}" x2="${sx(Q,6.2)}" y2="${sy(Q,7.4)}" stroke="#2b3a67" stroke-width="2.2" marker-end="url(#mah)"/>`;
+      s+=mG('oa',o+`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="transparent"/>`,S.sOA);}
+    return s;},
+  read(S){const vA=100*Math.pow(1+S.gA/100,S.T),vB=100*Math.pow(1+S.gB/100,S.T),dbl=g=>g>0?fmt(Math.log(2)/Math.log(1+g/100),0)+' años':'nunca';
+    const L=[{l:'Azul: '+crPct(S.gA)+' por año',v:'× '+fmt(vA/100,vA<1000?2:1),s:`en ${S.T} años`,hl:S.sB<.5}];
+    if(S.sB>.5)L.push({l:'Naranja: '+crPct(S.gB)+' por año',v:'× '+fmt(vB/100,vB<1000?2:1),s:`en ${S.T} años`},{l:'Diferencia final',v:fmt(Math.max(vA,vB)/Math.min(vA,vB),1)+' veces',s:'el más rico sobre el otro',hl:1});
+    return mStats(L)+mNote(`Al ${crPct(S.gA)} anual el PBI per cápita se duplica cada ${dbl(S.gA)}`+(S.sB>.5?`; al ${crPct(S.gB)}, cada ${dbl(S.gB)}.`:'.'));},
+  ctrls:[{k:'gA',l:'Crecimiento por año (azul)',min:0,max:5,st:.01,d:2,u:' %'},{k:'gB',l:'Crecimiento por año (naranja)',min:0,max:5,st:.01,d:2,u:' %'},{k:'T',l:'Cantidad de años',min:10,max:200,st:5}],
+  btns:[{l:'Comparar dos ritmos',set:{sB:1,sOA:0}},{l:'↺ Volver al ejemplo',set:{...CR_B,sB:1,sOA:0}}],
+  playT:'Jugá vos · probá cuánto cambia medio punto de crecimiento en 100 años',
+  steps:[
+   {t:'Crecer es correr la OA',set:{sOA:1,sB:0},txt:['En los temas anteriores estudiamos <b>fluctuaciones</b>: cómo la economía se aleja del equilibrio y cómo la política puede corregirlo. En todos esos modelos el producto potencial <b>Y*</b> (el Ȳ de OA-DA) era un dato fijo.',
+     'El <b>crecimiento económico</b> es el aumento sostenido de las posibilidades de producción a lo largo del tiempo. En OA-DA es <b>correr la OA vertical a la derecha</b>: de Y₀* a Y₁*.',
+     {c:'La curva azul es un PBI per cápita que crece 1,2 % por año: en 100 años se multiplica por 3,3.',a:'Con una tasa g constante: <b>Yₜ = Y₀ · (1 + g)ᵗ</b>. Con g = 1,2 % y t = 100: 100 × 1,012¹⁰⁰ = 329.'}]},
+   {t:'Un poco más rápido, mucho más rico',set:{sOA:0,sB:1},txt:['Dos economías arrancan igual: una crece <b class="b">1,2 %</b> por año y la otra <b class="o">2 %</b>.',
+     {c:'Parece poca diferencia, pero en 100 años la primera se multiplica por 3,3 y la segunda por 7,2: termina <b>más del doble de rica</b>. Es el interés compuesto.',a:'1,012¹⁰⁰ = 3,29 y 1,02¹⁰⁰ = 7,24 ⇒ la segunda termina 7,24 / 3,29 = 2,2 veces más rica.'},
+     '<span class="tip">Diferencias chicas en la tasa de crecimiento generan diferencias enormes en el largo plazo.</span>']},
+   {t:'Antes y después de la Revolución Industrial',set:{gA:.02,gB:1.2,T:180},txt:['Entre el año 1 y 1820 el PBI per cápita mundial creció apenas un <b>50 %</b> en total: <b class="b">0,02 % por año</b>.',
+     'Entre 1820 y 2000 creció un <b>750 %</b>: <b class="o">1,2 % por año</b>. Desde la Revolución Industrial, las economías capitalistas crecen de forma sostenida.',
+     {c:'El gráfico compara los dos ritmos durante 180 años.',a:'En 180 años: 1,0002¹⁸⁰ = 1,04 y 1,012¹⁸⁰ = 8,6.'}]},
+   {t:'Crecimiento no es lo mismo que desarrollo',set:{gA:1.2,gB:2,T:100},txt:['El <b>crecimiento</b> es un concepto <b>cuantitativo</b>: aumenta el PBI total o per cápita, y se mide con datos macroeconómicos.',
+     'El <b>desarrollo</b> es más amplio: mejoras en educación, salud, esperanza de vida, calidad institucional, libertades y bienestar. Se mide con el <b>IDH</b> (Índice de Desarrollo Humano, de la ONU).',
+     'Están muy relacionados, pero no son sinónimos: puede haber períodos de mucho crecimiento sin mejoras en los indicadores sociales o en la distribución del ingreso, y al revés. El crecimiento es una condición <b>necesaria pero no suficiente</b> para el desarrollo.']}],
+  x:{cA:S=>XH('PBI per cápita (azul)',[`Crece ${crPct(S.gA)} por año, siempre sobre el valor del año anterior (interés compuesto).`,'Por eso la curva se empina con el tiempo aunque la tasa no cambie.'],C.blue),
+    cB:S=>XH('PBI per cápita (naranja)',[`Crece ${crPct(S.gB)} por año.`,'Comparala con la azul: la distancia entre las dos se agranda cada año.'],C.orange),
+    oa:XH('Crecimiento en OA-DA',['La OA vertical marca el producto potencial Y*.','Crecer es que Y* aumente: la OA se corre a la derecha (de OA₀ a OA₁).'],C.green)}};
+
+const SL_B={s:.4,n:.03,d:.05,A:1,s0:.4,n0:.03,d0:.05,A0:1,sStep:0,sS:0,sSplit:0,sD:0,sE:0,sK:0,kt:9};
+const slF=(A,k)=>A*Math.sqrt(Math.max(0,k)),slK=(s,A,d,n)=>Math.pow(s*A/(d+n),2);
+const slRun=(S,years)=>{let k=S.kt;for(let j=0;j<years;j++)k=Math.max(.05,k+S.s*slF(S.A,k)-(S.d+S.n)*k);return +k.toFixed(3);};
+const SOL={unit:'crec',name:'Modelo de Solow',vb:N=>N?'0 0 640 660':'0 0 1000 620',
+  init:{...SL_B},
+  draw(S){const N=MN(),YM=8.5,P={x0:90,x1:N?600:930,y0:N?580:550,y1:70,X:[0,50],Y:[0,YM]};
+    let s=mAxes(P,'k = K/N','y');
+    const ks=[];for(let j=0;j<=140;j++)ks.push(50*Math.pow(j/140,2));
+    const curve=fn=>{const p=[];for(const k of ks){const v=fn(k);if(v>YM){const q=p[p.length-1];if(q){const t=(YM-q[1])/(v-q[1]);p.push([q[0]+(k-q[0])*t,YM]);}break;}p.push([k,v]);}return p;};
+    const path=(pts,col,w,dash)=>{const d=mPath(P,pts);return `<path d="${d}" class="mcv" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="9 7"':''}/><path d="${d}" class="mhit"/>`;};
+    const at=(pts,k)=>{let b=pts[0];for(const q of pts)if(Math.abs(q[0]-k)<Math.abs(b[0]-k))b=q;return b;};
+    const GL=(x,y,t,a)=>N?'':mT(x,y,t,'small',a||'middle','#8a93a3'),G='#8a93a3',chA=Math.abs(S.A-S.A0)>.005,chs=Math.abs(S.s-S.s0)>.005,chS=chs||chA,chN=Math.abs(S.n-S.n0)>.0005,chD=chN||Math.abs(S.d-S.d0)>.0005;
+    const fL=chA?'A₁·f(k)':'f(k)',sL=chA?'s·A₁·f(k)':chs?'s₁·f(k)':'s·f(k)',dL=chN?'(δ + n₁)·k':chD?'(δ₁ + n)·k':'(δ + n)·k';
+    // curvas anteriores (fantasmas) cuando algo cambió respecto del punto de partida
+    if(chA){const p=curve(k=>slF(S.A0,k)),q=at(p,30);s+=mG('f0',path(p,C.blue,2.4,1)+GL(sx(P,q[0]),sy(P,q[1])+28,'A₀·f(k)'),S.sStep<.5?1:0);}
+    if(chS){const p=curve(k=>S.s0*slF(S.A0,k)),q=at(p,30);s+=mG('sf0',path(p,C.green,2.4,1)+GL(sx(P,q[0]),sy(P,q[1])+28,chA?'s·A₀·f(k)':'s₀·f(k)'),S.sS);}
+    if(chD){const p=curve(k=>(S.d0+S.n0)*k);s+=mG('dk0',path(p,C.red,2.4,1)+GL(sx(P,20),sy(P,(S.d0+S.n0)*20)+28,chN?'(δ + n₀)·k':'(δ₀ + n)·k'),S.sD);}
+    // f(k)
+    {const p=curve(k=>slF(S.A,k)),q=at(p,44);s+=mG('f',path(p,C.blue,3.4)+mT(sx(P,q[0]),sy(P,q[1])-16,fL,'lab','middle',C.blue));}
+    // rendimientos decrecientes: mismos saltos de k, saltos de y cada vez más chicos
+    if(S.sStep>.01){let o='';[5,15,25,35].forEach(k=>{const a=slF(S.A,k),b=slF(S.A,k+10);
+        o+=mDash(sx(P,k),sy(P,a),sx(P,k+10),sy(P,a),'#5b6475')+`<line x1="${sx(P,k+10)}" y1="${sy(P,a)}" x2="${sx(P,k+10)}" y2="${sy(P,b)}" stroke="${C.green}" stroke-width="4" stroke-linecap="round"/>`
+          +mT(sx(P,k+10)+8,sy(P,(a+b)/2)+6,'+'+fmt(b-a,2),'small','start',C.green);});
+      s+=mG('st',o,S.sStep);}
+    // inversión s·f(k)
+    {const p=curve(k=>S.s*slF(S.A,k)),q=at(p,44),red=(S.d+S.n)*q[0],under=S.sD>.5&&red>q[1]-.75;s+=mG('sf',path(p,C.green,3.4)+mT(sx(P,q[0]),sy(P,q[1])+(under?32:-16),sL,'lab','middle',C.green),S.sS);}
+    // a dónde va la producción: inversión y consumo
+    if(S.sSplit>.01){const k=12,y=slF(S.A,k),i=S.s*y,x=sx(P,k);
+      s+=mG('sp',mDash(x,P.y0,x,sy(P,y),'#5b6475')+`<line x1="${x}" y1="${P.y0}" x2="${x}" y2="${sy(P,i)}" stroke="${C.green}" stroke-width="7" stroke-linecap="butt" opacity=".75"/>`
+        +`<line x1="${x}" y1="${sy(P,i)}" x2="${x}" y2="${sy(P,y)}" stroke="${C.blue}" stroke-width="7" stroke-linecap="butt" opacity=".35"/>`
+        +mT(x+12,sy(P,i/2)+6,'i = s·y','small','start',C.green)+mT(x+12,sy(P,(i+y)/2)+6,'c = (1 − s)·y','small','start',C.blue)+mT(x,P.y0+28,'k = 12','small','middle','#5b6475'),S.sSplit);}
+    // (δ + n)·k
+    {const p=curve(k=>(S.d+S.n)*k),e=p[p.length-1];s+=mG('dk',path(p,C.red,3.4)+mT(sx(P,e[0])-6,sy(P,e[1])-16,dL,'lab','end',C.red),S.sD);}
+    // estado estacionario
+    if(S.sE>.01){const k1=slK(S.s,S.A,S.d,S.n),k0=slK(S.s0,S.A0,S.d0,S.n0),moved=Math.abs(k1-k0)>.05;let o='';
+      if(moved&&k0<=50){const y0=slF(S.A0,k0);o+=mDash(sx(P,k0),sy(P,y0),sx(P,k0),P.y0,G)+mDash(P.x0,sy(P,y0),sx(P,k0),sy(P,y0),G)+mPt(sx(P,k0),sy(P,y0),G,1,5)
+        +mT(sx(P,k0),P.y0+(Math.abs(sx(P,k1)-sx(P,k0))<60?52:28),'k₀*','small','middle',G)+mT(P.x0-10,sy(P,y0)+(Math.abs(sy(P,slF(S.A,k1))-sy(P,y0))<26?(slF(S.A,k1)>y0?22:-6):6),'y₀*','small','end',G);}
+      if(k1<=50){const y1=slF(S.A,k1),i1=(S.d+S.n)*k1;
+        o+=mDash(sx(P,k1),sy(P,y1),sx(P,k1),P.y0,C.orange)+mDash(P.x0,sy(P,y1),sx(P,k1),sy(P,y1),C.orange)+mPt(sx(P,k1),sy(P,i1),C.orange,0,7)+mPt(sx(P,k1),sy(P,y1),C.orange,1,6)
+          +mT(sx(P,k1),P.y0+28,moved?'k₁*':'k*','lab','middle',C.orange)+mT(P.x0-10,sy(P,y1)+7,moved?'y₁*':'y*','lab','end',C.orange);
+        const yA=P.y0-16;
+        if(k1>6)o+=`<line x1="${sx(P,k1*.3)}" y1="${yA}" x2="${sx(P,k1*.8)}" y2="${yA}" stroke="#2b3a67" stroke-width="2.4" marker-end="url(#mah)"/>`;
+        if(k1<44)o+=`<line x1="${sx(P,k1+(50-k1)*.8)}" y1="${yA}" x2="${sx(P,k1+(50-k1)*.2)}" y2="${yA}" stroke="#2b3a67" stroke-width="2.4" marker-end="url(#mah)"/>`;}
+      s+=mG('kss',o,S.sE);}
+    // la economía hoy: k actual y el signo de k̇
+    if(S.sK>.01&&S.kt<=50){const k=S.kt,y=slF(S.A,k),i=S.s*y,dep=(S.d+S.n)*k,up=i>=dep,col=Math.abs(i-dep)<.02?'#5b6475':up?C.green:C.red;
+      s+=mG('kt',mDash(sx(P,k),P.y0,sx(P,k),sy(P,y),'#2b3a67')+`<line x1="${sx(P,k)}" y1="${sy(P,i)}" x2="${sx(P,k)}" y2="${sy(P,dep)}" stroke="${col}" stroke-width="6" stroke-linecap="round"/>`
+        +mPt(sx(P,k),sy(P,y),'#2b3a67',1,6)+mT(sx(P,k),sy(P,y)-16,'hoy','small','middle','#2b3a67'),S.sK);}
+    return s;},
+  read(S){const k1=slK(S.s,S.A,S.d,S.n),y1=slF(S.A,k1),kd=S.s*slF(S.A,S.kt)-(S.d+S.n)*S.kt;
+    const st=mStats([{l:'Capital por trabajador',v:k1>50?'> 50':fmt(k1,1),s:'k* (estado estacionario)'},{l:'Producto por trabajador',v:fmt(y1,2),s:'y* = f(k*)',hl:1},
+      {l:'Consumo por trabajador',v:fmt((1-S.s)*y1,2),s:'c* = (1 − s)·y*'},{l:'Crecimiento de largo plazo',v:'y: 0 %',s:'Y total: n = '+fmt(S.n*100,1)+' % por año'}]);
+    if(S.sK<.5)return st+mNote('En k* lo que se invierte alcanza justo para reponer el capital desgastado y equipar a los nuevos trabajadores: <b>k̇ = 0</b>.');
+    return st+mNote(Math.abs(kd)<.02?`Hoy k = ${fmt(S.kt,1)}: ya está en el estado estacionario (k̇ = 0).`:kd>0?`Hoy k = ${fmt(S.kt,1)}: s·f(k) &gt; (δ + n)·k ⇒ <b>k̇ &gt; 0</b>, el capital por trabajador crece. Apretá «Pasan 10 años».`
+      :`Hoy k = ${fmt(S.kt,1)}: s·f(k) &lt; (δ + n)·k ⇒ <b>k̇ &lt; 0</b>, el capital por trabajador cae. Apretá «Pasan 10 años».`,Math.abs(kd)<.02?'g':'');},
+  ctrls:[{k:'s',l:'s (tasa de ahorro)',min:.1,max:.6,st:.01,d:2},{k:'n',l:'n (crecimiento de la población)',min:0,max:.06,st:.005,d:3},{k:'d',l:'δ (depreciación)',min:.02,max:.1,st:.005,d:3},{k:'A',l:'A (productividad)',min:.6,max:1.5,st:.05,d:2}],
+  btns:[{l:'⏭ Pasan 10 años',title:'k cambia según k̇ = s·f(k) − (δ + n)·k',set:S=>({kt:slRun(S,10),sK:1})},
+    {l:'Marcar como punto de partida',set:S=>({s0:S.s,n0:S.n,d0:S.d,A0:S.A})},
+    {l:'↺ Volver al ejemplo',set:{...SL_B,sS:1,sD:1,sE:1}}],
+  playT:'Jugá vos · cambiá s, n o A y apretá «Pasan 10 años» para ver la transición',
+  steps:[
+   {t:'La función de producción',set:{},txt:['Para explicar cómo crece <b>Y*</b> con el tiempo usamos el <b>modelo de Solow</b>. La producción depende del capital (K), del trabajo (N) y de la tecnología (A): <b>Y = A · F(K, N)</b>.',
+     'Supuestos: los trabajadores son idénticos (toda la población trabaja), hay <b>rendimientos constantes a escala</b> (si se duplican K y N, se duplica Y) y <b>rendimientos decrecientes</b> de cada factor por separado.',
+     {c:'El modelo trabaja <b>por trabajador</b>, que es como decir per cápita: el producto por trabajador depende del capital por trabajador.',a:'Dividiendo por N: <b>y = f(k)</b>, con y = Y/N y <b>k = K/N</b>. En el ejemplo, y = A·√k con A = 1 (una Cobb-Douglas).'}]},
+   {t:'Rendimientos decrecientes',set:{sStep:1},txt:['Cada vez que k sube lo mismo (10 unidades), y sube <b>cada vez menos</b>: +1,64, +1,13, +0,92 y +0,79.',
+     'Por eso la curva se va aplanando: acumular capital ayuda, pero cada vez menos.']},
+   {t:'Ahorro e inversión',set:{sStep:0,sS:1,sSplit:1},txt:['Las familias ahorran una parte <b>s</b> de su ingreso, y ese ahorro se canaliza en <b>inversión</b>, que agrega capital nuevo a la economía.',
+     {c:'La curva verde es la inversión por trabajador: una fracción fija de la producción. Lo que queda entre las dos curvas es el consumo.',a:'<b>i = s · y = s · f(k)</b> y c = (1 − s) · y. Con s = 0,4 y k = 12: y = 3,46, i = 1,39 y c = 2,08.'}]},
+   {t:'Lo que hace bajar k',set:{sSplit:0,sD:1},txt:['Dos cosas hacen <b>bajar</b> el capital por trabajador:',
+     '<b>Depreciación</b>: el capital se desgasta con el uso; cada período se pierde una fracción <b>δ</b> del stock (−δk).',
+     '<b>Crecimiento de la población</b>: si hay más trabajadores, el capital existente se «reparte» entre más personas y k = K/N cae (−nk).',
+     {c:'La recta roja es la inversión que hace falta solo para que k no baje.',a:'Inversión necesaria para mantener k: <b>(δ + n)·k</b>. En el ejemplo, δ = 0,05 y n = 0,03.'}]},
+   {t:'La ecuación central',set:{sK:1,kt:9},txt:[{c:'Si lo que se invierte (verde) supera lo que hace falta para mantener k (rojo), el capital por trabajador crece. Si no alcanza, cae.',a:'<b>k̇ = s·f(k) − (δ + n)·k</b>. Con k = 9: s·f(k) = 0,4 × 3 = 1,2 y (δ + n)·k = 0,08 × 9 = 0,72 ⇒ k̇ = 0,48 > 0.'},
+     'Con k = 9 la verde está arriba de la roja: <b>k̇ > 0</b> y k crece. Apretá <b>«Pasan 10 años»</b> abajo para ver cómo avanza.']},
+   {t:'El estado estacionario',set:{sE:1,kt:25},txt:['k crece hasta que las dos curvas se cruzan: ahí <b>s·f(k) = (δ + n)·k</b> y <b>k̇ = 0</b>. Es el <b>estado estacionario</b> (steady state) <b>k*</b>, con producto <b>y* = f(k*)</b>.',
+     {c:'Si la economía arranca a la izquierda de k*, el capital crece; si arranca a la derecha, cae. Siempre converge a k* (las flechas).',a:'s·A·√k* = (δ + n)·k* ⇒ √k* = s·A / (δ + n) = 0,4 / 0,08 = 5 ⇒ k* = 25 e y* = 5.'},
+     'En el estado estacionario <b>y* no crece</b>. El PBI total Y = y·N crece solo porque crece la población: a la tasa <b>n</b>.']},
+   {t:'Más ahorro',set:{s:.5,s0:.4,kt:25},txt:['El país ahorra más: <b>s</b> pasa de 0,4 a 0,5. La curva verde sube y corta a la roja más a la derecha.',
+     {c:'<b>k* e y* suben</b>: más capital y más producto por trabajador. La economía arranca en el k* viejo y va subiendo de a poco.',a:'√k₁* = 0,5 / 0,08 = 6,25 ⇒ k₁* = 39,1 e y₁* = 6,25 (antes, 25 y 5).'},
+     '<b>Pero</b> una vez en el nuevo estado estacionario, y vuelve a no crecer. Más ahorro sube el <b>nivel</b>, no la <b>tasa de crecimiento</b> de largo plazo.']},
+   {t:'Más crecimiento de la población',set:{s:.4,s0:.4,n:.05,n0:.03,kt:25},txt:['La población crece más rápido: <b>n</b> pasa de 0,03 a 0,05. La recta roja <b>rota hacia arriba</b>: hace falta más inversión solo para equipar a los nuevos trabajadores.',
+     {c:'<b>k* e y* bajan</b>: el capital se «diluye» entre más personas.',a:'√k₁* = 0,4 / 0,10 = 4 ⇒ k₁* = 16 e y₁* = 4 (antes, 25 y 5).'},
+     'Por eso a los países con alta natalidad les cuesta más acumular capital y elevar el nivel de vida. El PBI total sí crece más rápido: a la nueva tasa n.']},
+   {t:'Progreso tecnológico',set:{n:.03,n0:.03,A:1.2,A0:1,kt:25},txt:['Mejora la tecnología: <b>A</b> sube de 1 a 1,2. Con el mismo capital se produce más: <b>f(k) se desplaza hacia arriba</b>, y con ella la inversión.',
+     {c:'<b>k* e y* suben</b>.',a:'√k₁* = 0,4 × 1,2 / 0,08 = 6 ⇒ k₁* = 36 e y₁* = 1,2 × 6 = 7,2.'},
+     'Es la salida: si A <b>crece de forma continua</b>, el producto per cápita nunca se detiene. <b>Solo el progreso tecnológico</b> sostiene el crecimiento per cápita en el largo plazo.']},
+   {t:'Resumen',set:{A:1,A0:1,kt:25},txt:['<table class="tt"><tr><th>Cambio</th><th>k* e y*</th><th>Crecimiento de largo plazo</th></tr><tr><td>s ↑</td><td>suben</td><td>sin cambio</td></tr><tr><td>n ↑</td><td>bajan</td><td>Y crece más (a la tasa n)</td></tr><tr><td>A ↑</td><td>suben</td><td>si A crece siempre, y crece siempre</td></tr></table>',
+     'Más ahorro y menos crecimiento de la población suben el <b>nivel</b> de ingreso de estado estacionario. Solo el progreso tecnológico cambia la <b>tasa</b> de crecimiento per cápita.']}],
+  x:{f:S=>XH('Función de producción por trabajador',['y = f(k): cuánto produce cada trabajador según el capital que tiene.','Se aplana por los rendimientos decrecientes. Si sube A (tecnología), se desplaza hacia arriba.'],C.blue),
+    f0:XH('Función de producción anterior',['Con la tecnología del punto de partida (A₀).']),
+    sf:S=>XH('Inversión por trabajador',['i = s·f(k): la parte de la producción que se ahorra y se invierte.',`Con s = ${fmt(S.s,2)}: ${fmt(S.s*100,0)} % de lo producido.`],C.green),
+    sf0:XH('Inversión anterior',['La inversión con los valores del punto de partida.']),
+    dk:S=>XH('Inversión necesaria para mantener k',['(δ + n)·k: reponer el capital que se desgasta (δ) y equipar a los nuevos trabajadores (n).',`Pendiente δ + n = ${fmt(S.d+S.n,3)}.`],C.red),
+    dk0:XH('Recta anterior',['(δ + n)·k con los valores del punto de partida.']),
+    st:XH('Rendimientos decrecientes',['Cada salto de 10 en k agrega cada vez menos producto.']),
+    sp:XH('A dónde va la producción',['Una parte s se ahorra e invierte (i = s·y); el resto se consume (c = (1 − s)·y).'],C.green),
+    kss:S=>XH('Estado estacionario',['Donde s·f(k) = (δ + n)·k: el capital por trabajador deja de cambiar (k̇ = 0).',`k* = ${fmt(slK(S.s,S.A,S.d,S.n),1)} e y* = ${fmt(slF(S.A,slK(S.s,S.A,S.d,S.n)),2)}. Las flechas muestran que la economía siempre converge a k*.`],C.orange),
+    kt:S=>XH('La economía hoy',[`k = ${fmt(S.kt,1)}.`,'La barra muestra la diferencia entre lo que se invierte y lo que hace falta: verde, k crece; roja, k cae.'],'#2b3a67')}};
+Object.assign(MODS,{CREC,SOL});['CREC','SOL'].forEach(id=>MODS[id].id=id);
+
+
 /* ---------- vista analítica en los módulos que ya existían ---------- */
 const anSet=(id,arr)=>arr.forEach((L,k)=>{if(L&&MODS[id].steps[k])MODS[id].steps[k].an=L;});
 anSet('MKS',[null,['DA = C₀ − c·T₀ + I + G + c·Y = 20 − 0,5·20 + 40 + 30 + 0,5·Y = 80 + 0,5·Y'],['Y = DA ⇒ Y = 80 + 0,5·Y ⇒ Y* = 80/(1 − 0,5) = 160'],['ΔA = ΔG = 20 ⇒ DA = 100 + 0,5·Y'],
@@ -3834,11 +4016,12 @@ const REF={MK:'Mankiw, N. G. (2006). <i>Macroeconomía</i> (6.ª ed.). Antoni Bo
   DDIN:DFS+' Cap. 15, «La demanda de dinero», pp. 372–388; cap. 16, «Reserva Federal, dinero y crédito»; cap. 10, «Dinero, interés e ingreso», pp. 232–239.',
   DISLM:DFS+' Cap. 10, «Dinero, interés e ingreso», pp. 239–241, y cap. 11, «Política monetaria y fiscal», pp. 248–275.',
   DOADA:DFS+' Cap. 5, «Oferta y demanda agregadas», pp. 97–115; cap. 6, «Oferta agregada: salarios, precios y desempleo», pp. 118–141; cap. 10, «Dinero, interés e ingreso», pp. 241–245.',
-  DMF:DFS+' Cap. 12, «Vínculos internacionales», pp. 279–309.'};
-const BIB_U={intro:['MK'],med:['MK','BL','KR'],bien:['D9'],din:['DDIN'],islm:['DISLM'],oada:['DOADA'],phi:['DOADA'],mf:['DMF'],est:['DISLM']},BIB_ID={DIS:['D9','D10'],CONS:[]};
+  DMF:DFS+' Cap. 12, «Vínculos internacionales», pp. 279–309.',
+  DCREC:DFS+' Cap. 3, «Crecimiento y acumulación», pp. 53–70, y cap. 4, «Crecimiento y política», pp. 77–93.'};
+const BIB_U={intro:['MK'],med:['MK','BL','KR'],bien:['D9'],din:['DDIN'],islm:['DISLM'],oada:['DOADA'],phi:['DOADA'],mf:['DMF'],crec:['DCREC'],est:['DISLM']},BIB_ID={DIS:['D9','D10'],CONS:[]};
 function bibHTML(id){const L=(BIB_ID[id]||BIB_U[UNIT_OF(id)]||[]).map(k=>REF[k]);return L.length?`<div class="beat"><div><span class="tip bib"><b>Para leer más</b><br>${L.join('<br>')}</span></div></div>`:'';}
 // inicio: la bibliografía completa
-$('home').insertAdjacentHTML('beforeend',`<h2>Bibliografía</h2><div class="hbib"><p>${DFS} Caps. 5 y 6 (oferta y demanda agregadas), 9 (ingreso y gasto), 10 y 11 (IS-LM y políticas), 12 (vínculos internacionales), 15 y 16 (dinero).</p><p>${REF.MK}</p><p>${REF.BL}</p><p>${REF.KR}</p></div>`);
+$('home').insertAdjacentHTML('beforeend',`<h2>Bibliografía</h2><div class="hbib"><p>${DFS} Caps. 3 y 4 (crecimiento), 5 y 6 (oferta y demanda agregadas), 9 (ingreso y gasto), 10 y 11 (IS-LM y políticas), 12 (vínculos internacionales), 15 y 16 (dinero).</p><p>${REF.MK}</p><p>${REF.BL}</p><p>${REF.KR}</p></div>`);
 
 setMode(modeGet());
 // altura real del encabezado (puede ocupar uno o dos renglones) para que los gráficos entren en pantalla
