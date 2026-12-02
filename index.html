@@ -1702,7 +1702,11 @@ function buildPanel(){
         (ans==null?'':`<div class="${ans===q.ok?'okmsg':'badmsg'}"><b>${ans===q.ok?'✓ ¡Bien!':'✗ No es esa.'}</b> ${q.exp}</div>`);}
     else d.innerHTML=`${whoHTML(b.who)}`+b.txt.map(h=>`<div>${FR(h)}</div>`).join('')+anBox(b.an);
     tx.appendChild(d);}
-  tx.scrollTop=tx.scrollHeight;setTimeout(()=>{tx.scrollTop=tx.scrollHeight;},550);
+  // al empezar un paso, el texto arranca arriba; al avanzar, se ve la acción nueva desde su comienzo
+  const fitNew=()=>{if(!started){tx.scrollTop=0;return;}const b=[...tx.querySelectorAll('.beat.new')].pop();if(!b)return;
+    const r=tx.getBoundingClientRect(),q=b.getBoundingClientRect(),top=q.top-r.top+tx.scrollTop,bot=q.bottom-r.top+tx.scrollTop;
+    tx.scrollTop=Math.max(0,Math.min(top-8,bot-tx.clientHeight+8));};
+  fitNew();setTimeout(fitNew,550);
   if(started<S.beats.length){actBtn.className='';
     actBtn.innerHTML=`<span class="k">Acción ${started+1} de ${S.beats.length}</span>${S.beats[started].btn}`;}
   else if(step===NSTEP()){const nx=nextTopic(SID);actBtn.className='next';
