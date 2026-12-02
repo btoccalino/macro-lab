@@ -17,7 +17,7 @@ svg text{font-family:inherit}
 /* ---------- selector de escenario ---------- */
 .top{position:sticky;top:0;z-index:5;background:#fff;display:flex;align-items:center;gap:14px;padding:8px 20px;border-bottom:1px solid var(--line)}
 
-.brand{flex:none;font-size:22px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;display:flex;align-items:center}
+.brand{cursor:pointer;flex:none;font-size:22px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;display:flex;align-items:center}
 .brand span{background:var(--green);color:#fff;border-radius:7px;padding:1px 7px 2px;margin-left:3px;font-size:.82em;letter-spacing:.02em}
 .ibtn{flex:none;margin-left:auto;width:34px;height:34px;padding:0;border-radius:50%;font:italic 700 18px Georgia,"Times New Roman",serif;border:1.5px solid #cfd4dc;color:#4a5262;background:#fff;line-height:31px}
 .ibtn[aria-expanded="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -60,7 +60,8 @@ svg text{font-family:inherit}
 .idx{position:absolute;left:0;right:0;top:100%;z-index:55;background:#fff;border-bottom:1px solid #e4e7ec;box-shadow:0 18px 40px rgba(0,0,0,.13);max-height:calc(100vh - var(--top,56px));overflow:auto;animation:fin .18s ease-out}
 .idxin{max-width:1440px;margin:0 auto;padding:14px 20px 20px}
 .idxhd{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
-.idxhd b{font-size:15px}.idxhd span{font-size:13px;color:var(--muted)}
+.idxhd b{font-size:15px}
+.idxhome{margin-left:auto;font-size:13px;padding:5px 11px;border-radius:999px;background:#f2f4f7;border-color:transparent;font-weight:600}.idxhd span{font-size:13px;color:var(--muted)}
 .idxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .idxsec+.idxsec{margin-top:16px}
 .idxsh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 8px}
@@ -346,6 +347,31 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
 .vf.skip{border-color:#e6cf86;background:#fffbef}
 .chip.raz{background:#fff0e3;color:#b4470a}
 .chip.sim{background:#e8eefb;color:#1d3f9e}
+/* inicio */
+.home{max-width:1240px;margin:0 auto;padding:26px 24px 60px}
+.hero{padding:10px 0 20px;max-width:860px}
+.hero h1{font-size:38px;letter-spacing:-.025em;margin:0 0 10px}
+.hero p{font-size:17.5px;line-height:1.55;color:#3b4250;margin:0 0 18px}
+.hbtns{display:flex;flex-wrap:wrap;gap:10px}
+.hb{display:inline-block;padding:11px 18px;border-radius:12px;border:1.5px solid var(--ink);font-weight:700;font-size:15.5px;text-decoration:none;color:var(--ink);background:#fff;cursor:pointer}
+.hb.pri{background:var(--ink);color:#fff}
+.hb:hover{background:#f2f2f2}.hb.pri:hover{background:#333}
+.hhow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:8px 0 26px}
+.hhow>div{background:#f5f6f8;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.hhow b{font-size:15px}.hhow span{font-size:14px;color:#4a5262;line-height:1.45}
+.home h2{font-size:20px;margin:22px 0 10px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.hcard{border:1px solid #e4e7ec;border-radius:14px;padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.hcard h3{margin:0;font-size:17px}.hcard p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.4}
+a.hcard.hl{text-decoration:none;color:inherit}a.hcard.hl:hover{border-color:var(--ink)}
+.hg>span{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#6f7684;margin:4px 0 4px}
+.hg a{display:inline-block;margin:0 5px 5px 0;padding:4px 10px;border:1px solid #d5d9e0;border-radius:999px;font-size:13.5px;color:var(--ink);text-decoration:none;background:#fff}
+.hg a:hover{border-color:var(--ink)}
+@media (max-width:760px){.home{padding:16px 12px 40px}.hero h1{font-size:29px}.hero p{font-size:16px}}
+/* fracciones */
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;line-height:1.15;margin:0 .12em}
+.frac>span:first-child{border-bottom:1.3px solid currentColor;padding:0 .2em .05em}
+.frac>span:last-child{padding:.05em .2em 0}
 .fq{font:inherit;font-size:14.5px;padding:7px 12px;border:1px solid #cfd4dc;border-radius:10px;min-width:min(320px,100%);background:#fff}
 .fq:focus{outline:none;border-color:var(--ink)}
 .fgrp{margin:18px 0 8px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
@@ -443,12 +469,8 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
 </head>
 <body>
 <header class="top" id="top">
-  <div class="brand" title="Macroeconomía paso a paso">Macro<span>LAB</span></div>
-  <nav class="units" id="units">
-    <button data-p="p1">1er parcial<small>Medición · MKS · dinero</small></button>
-    <button data-p="p2">2do parcial<small>IS-LM · OA-DA · abierta</small></button>
-    <button data-p="est">Para estudiar<small>Fórmulas · preguntas</small></button>
-  </nav>
+  <div class="brand" id="brand" title="Ir al inicio" role="link" tabindex="0">Macro<span>LAB</span></div>
+  <nav class="units" id="units" hidden></nav>
   <button class="topic" id="topicBtn" aria-expanded="false" aria-controls="idx" title="Ver todos los temas"><span class="tl">Índice</span><span class="tu" id="topicUnit"></span><b id="topicName"></b><span class="car">▾</span></button>
   <div class="modesw" id="modesw" role="group" aria-label="Vista"><button data-m="c" title="El mecanismo en palabras"><span class="lf">Conceptual</span><span class="ls">Ideas</span></button><button data-m="a" title="Con ecuaciones y los números del ejemplo"><span class="lf">Analítico</span><span class="ls">Fórmulas</span></button></div>
   <button class="ibtn" id="ibtn" aria-label="Cómo se usa" title="Cómo se usa" aria-expanded="false">i</button>
@@ -464,20 +486,19 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
   </div>
   <div class="idx" id="idx" hidden>
    <div class="idxin">
-    <div class="idxsec"><div class="idxsh"><b>Primer parcial</b><span>más numérico: cuentas, multiplicadores, IS y LM por separado</span></div><div class="idxgrid">
+    <div class="idxhd"><b>Todos los temas</b><span>Elegí uno para abrirlo</span><button data-go="inicio" class="idxhome">← Inicio</button></div>
+    <div class="idxsec"><div class="idxsh"><b>Temas</b><span>en el orden en que se suelen ver en la cursada</span></div><div class="idxgrid">
       <div class="subs" id="sub-intro"><h3>Empezar<small>Para arrancar de cero</small></h3><div class="grp"><span>Introducción</span><div class="seg"><button data-s="INTRO">Qué estudia la macro</button></div></div></div>
       <div class="subs" id="sub-med"><h3>Medir la economía<small>PBI, precios y distribución</small></h3><div class="grp"><span>Producto</span><div class="seg"><button data-s="VAG">Valor agregado y 3 métodos</button><button data-s="PBI">PBI nominal y real</button></div></div><div class="grp"><span>Precios</span><div class="seg"><button data-s="IPC">Canasta e IPC</button></div></div><div class="grp"><span>Trabajo</span><div class="seg"><button data-s="TRAB">Tasas del mercado de trabajo</button></div></div><div class="grp"><span>Distribución</span><div class="seg"><button data-s="LOR">Curva de Lorenz y Gini</button></div></div></div>
       <div class="subs" id="sub-bien"><h3>Mercado de bienes<small>Modelo keynesiano simple e IS</small></h3><div class="grp"><span>Modelo keynesiano simple</span><div class="seg"><button data-s="MKS">Cruz keynesiana y multiplicador</button></div></div><div class="grp"><span>Hacia IS-LM</span><div class="seg"><button data-s="DIS">Derivar la IS</button></div></div></div>
       <div class="subs" id="sub-din"><h3>Dinero<small>Mercado de dinero y LM</small></h3><div class="grp"><span>Dinero y bancos</span><div class="seg"><button data-s="BANK">Multiplicador bancario</button><button data-s="TCD">Teoría cuantitativa</button></div></div><div class="grp"><span>Hacia IS-LM</span><div class="seg"><button data-s="DLM">Derivar la LM</button></div></div></div>
       <div class="subs" id="sub-cons"><h3>Consumo<small>Keynes, ciclo de vida, ingreso permanente</small></h3><div class="grp"><span>Teorías del consumo</span><div class="seg"><button data-s="CONS">Teorías del consumo y valor presente</button></div></div></div>
-    </div></div>
-    <div class="idxsec"><div class="idxsh"><b>Segundo parcial</b><span>más conceptual: mecanismos y gráficos</span></div><div class="idxgrid">
       <div class="subs" id="sub-islm"><h3>IS-LM<small>Precios fijos</small></h3><div class="grp"><span>Fiscal</span><div class="seg"><button data-s="FE">G↑ Expansiva</button><button data-s="FC">G↓ Contractiva</button></div></div><div class="grp"><span>Monetaria</span><div class="seg"><button data-s="ME">M↑ Expansiva</button><button data-s="MC">M↓ Contractiva</button></div></div><div class="grp"><span>Combinada</span><div class="seg"><button data-s="CEE">G↑ M↑</button><button data-s="CCC">G↓ M↓</button><button data-s="CEC">G↑ M↓</button><button data-s="CCE">G↓ M↑</button></div></div><div class="grp"><span>Casos extremos</span><div class="seg"><button data-s="XB0">b = 0</button><button data-s="XH0">h = 0</button><button data-s="XHI">h → ∞</button></div></div><div class="grp"><span>Herramientas</span><div class="seg"><button data-s="ACO">Acomodación monetaria</button><button data-s="PMX">Combinadas en casos extremos</button></div></div></div>
       <div class="subs" id="sub-oada"><h3>OA-DA<small>Precios flexibles</small></h3><div class="grp"><span>Construir el modelo</span><div class="seg"><button data-s="ODDA">Derivar la DA</button><button data-s="ODLAB">Mercado de trabajo y OA</button></div></div><div class="grp"><span>Políticas de demanda (con las 3 OA)</span><div class="seg"><button data-s="ODF">Fiscal G↑</button><button data-s="ODM">Monetaria M↑</button></div></div><div class="grp"><span>Dinámica y shocks</span><div class="seg"><button data-s="ODLP">Ajuste al largo plazo</button><button data-s="ODS">Shock de oferta</button></div></div></div>
       <div class="subs" id="sub-phi"><h3>Curva de Phillips<small>Inflación y desempleo</small></h3><div class="grp"><span>Corto y largo plazo</span><div class="seg"><button data-s="PHI">Curva de Phillips</button></div></div></div>
       <div class="subs" id="sub-mf"><h3>Economía abierta<small>Mundell-Fleming</small></h3><div class="grp"><span>Armar el modelo</span><div class="seg"><button data-s="MFI">IS-LM-BP</button></div></div><div class="grp"><span>Tipo de cambio flexible</span><div class="seg"><button data-s="MFFM">M↑</button><button data-s="MFFMC">M↓</button><button data-s="MFFG">G↑</button><button data-s="MFFNX">NX₀↑</button><button data-s="MFFIS">i*↑</button><button data-s="MFFTA">Aranceles↓</button></div></div><div class="grp"><span>Tipo de cambio fijo</span><div class="seg"><button data-s="MFXM">M↑</button><button data-s="MFXG">G↑</button><button data-s="MFXNX">NX₀↑</button><button data-s="MFXDEV">Devaluación</button><button data-s="MFXIS">i*↑</button><button data-s="MFXTA">Aranceles↓</button></div></div></div>
     </div></div>
-    <div class="idxsec"><div class="idxsh"><b>Para estudiar</b><span>repaso y práctica de las dos partes</span></div><div class="idxgrid">
+    <div class="idxsec"><div class="idxsh"><b>Para estudiar</b><span>repaso y práctica</span></div><div class="idxgrid">
       <div class="subs" id="sub-est"><h3>Repasar y practicar<small>Fórmulas, cuentas y preguntas</small></h3><div class="grp"><span>Repaso</span><div class="seg"><button data-go="form">Formulario</button></div></div><div class="grp"><span>Calcular</span><div class="seg"><button data-s="CALC">Calculadora IS-LM</button></div></div><div class="grp"><span>Practicar</span><div class="seg"><button data-go="vf">Preguntas y simulacro</button></div></div></div>
     </div></div>
    </div>
@@ -540,6 +561,27 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
     </div>
     <div class="mnav"><button id="mprev" title="Paso anterior (←)">◀</button><button id="mact"></button></div>
   </aside>
+</section>
+
+<section class="home" id="home" hidden>
+  <div class="hero">
+    <h1>Macroeconomía, paso a paso</h1>
+    <p>Cada tema es un gráfico que se arma de a poco, con la explicación al lado. Podés verlo en palabras o con las fórmulas y los números del ejemplo.</p>
+    <div class="hbtns"><a class="hb pri" href="#/intro/INTRO">Empezar desde cero →</a><button class="hb" id="hGoTemas">Ver todos los temas</button><a class="hb" href="#/vf">Practicar con preguntas</a></div>
+  </div>
+  <div class="hhow">
+    <div><b>Avanzá a tu ritmo</b><span>Cada acción se aplica cuando apretás el botón (o Enter). Podés volver un paso cuando quieras.</span></div>
+    <div><b>Tocá para entender</b><span>Tocá una curva o un punto para ver qué es, y el gráfico para ampliarlo.</span></div>
+    <div><b>Conceptual o analítico</b><span>Con el interruptor de arriba elegís ver el mecanismo en palabras o con ecuaciones.</span></div>
+  </div>
+  <h2 id="hTemas">Temas</h2>
+  <div class="hgrid" id="homeTopics"></div>
+  <h2>Para estudiar</h2>
+  <div class="hgrid">
+    <a class="hcard hl" href="#/form"><h3>Formulario</h3><p>Todas las fórmulas, con buscador y qué significa cada letra.</p></a>
+    <a class="hcard hl" href="#/est/CALC"><h3>Calculadora IS-LM</h3><p>Cargá los datos de un ejercicio y obtené el equilibrio y los multiplicadores.</p></a>
+    <a class="hcard hl" href="#/vf"><h3>Preguntas y simulacro</h3><p>Verdadero / Falso, preguntas para razonar y un simulacro de parcial.</p></a>
+  </div>
 </section>
 
 <section class="vfpage formpage" id="formp" hidden>
@@ -1526,7 +1568,7 @@ function buildFigure(){
 const flow=document.getElementById('flow');let chainEls=[];
 function buildChain(){flow.innerHTML='';
   chainEls=SCN.chain.map((c,k)=>{if(k)flow.insertAdjacentHTML('beforeend','<span class="ar">→</span>');
-    const s=document.createElement('span');s.className='p '+c[1];s.innerHTML=`<span class="cn">${c[0]}</span><span class="an">${chainAn(SCN,c)}</span>`;flow.appendChild(s);return s;});}
+    const s=document.createElement('span');s.className='p '+c[1];s.innerHTML=`<span class="cn">${c[0]}</span><span class="an">${FR(chainAn(SCN,c))}</span>`;flow.appendChild(s);return s;});}
 
 /* ---------- oscilaciones (último paso de los escenarios simples) ---------- */
 const ZR=0.4,ZN=8,ZM=1.0,ZL=0.9,ZH=2.2,ZT=ZL+ZN*ZM+ZH;
@@ -1569,14 +1611,14 @@ function setScenario(id){
   buildFigure();buildChain();buildZig();auto=false;goto(0);
 }
 // alternar entre la animación y la página de preguntas
-function showPage(p){   // 'app' (escenarios), 'mods' (módulos), 'vf' (preguntas) o 'form' (formulario)
-  const pages={app:document.querySelector('.app'),mods:$('mods'),vf:$('vf'),form:$('formp')};
+function showPage(p){   // 'app' (escenarios), 'mods' (módulos), 'vf' (preguntas), 'form' (formulario) o 'home' (inicio)
+  const pages={app:document.querySelector('.app'),mods:$('mods'),vf:$('vf'),form:$('formp'),home:$('home')};
   const was=Object.keys(pages).find(k=>!pages[k].hidden);
   for(const k in pages)pages[k].hidden=k!==p;
   if(p!=='app'){auto=false;if(typeof closeZoom==='function')closeZoom();}
   if(p!=='mods'&&typeof mUnzoom==='function')mUnzoom();
   if(was!==p&&typeof hideInfo==='function')hideInfo();
-  if(p==='vf'||p==='form')scrollTo(0,0);
+  if(p==='vf'||p==='form'||p==='home')scrollTo(0,0);
 }
 function showVF(on){showPage(on?'vf':'app');}
 /* ---------- navegación: unidad → escenario, con dirección propia (#/islm/FE, #/oada/ODF, #/vf) ---------- */
@@ -1587,7 +1629,7 @@ const lastP={p1:'#/intro/INTRO',p2:'#/islm/FE',est:'#/form'};
 const UNIT_OF=id=>MODS[id]?MODS[id].unit:id.startsWith('OD')?'oada':'islm';
 const lastIn={intro:'INTRO',cons:'CONS',med:'PBI',bien:'MKS',din:'DLM',islm:'FE',oada:'ODDA',phi:'PHI',mf:'MFI',est:'CALC'};
 // botón «Índice»: muestra el tema actual y abre la lista completa
-const UNAME={intro:'Empezar',cons:'Consumo',med:'Medir la economía',bien:'Mercado de bienes',din:'Dinero',islm:'IS-LM',oada:'OA-DA',phi:'Phillips',mf:'Economía abierta',est:'Para estudiar',vf:'Para estudiar',form:'Para estudiar'};
+const UNAME={inicio:'Inicio',intro:'Empezar',cons:'Consumo',med:'Medir la economía',bien:'Mercado de bienes',din:'Dinero',islm:'IS-LM',oada:'OA-DA',phi:'Phillips',mf:'Economía abierta',est:'Para estudiar',vf:'Para estudiar',form:'Para estudiar'};
 function setTopic(u,name){$('topicUnit').textContent=UNAME[u]+' ·';$('topicName').textContent=name;}
 function openIdx(){$('idx').hidden=false;document.body.classList.add('idxopen');$('topicBtn').setAttribute('aria-expanded','true');if(typeof fitTop==='function')fitTop();}
 function closeIdx(){$('idx').hidden=true;document.body.classList.remove('idxopen');$('topicBtn').setAttribute('aria-expanded','false');}
@@ -1602,8 +1644,9 @@ function selUnit(u){
   if(typeof fitTop==='function')fitTop();
 }
 function route(){
-  const h=location.hash.replace(/^#\/?/,'').split('/');let u=h[0]||'intro',id=h[1];
+  const h=location.hash.replace(/^#\/?/,'').split('/');let u=h[0]||'inicio',id=h[1];
   closeIdx();
+  if(u==='inicio'){selUnit('inicio');setTopic('inicio','Elegí un tema');[...$('top').querySelectorAll('button[data-s]')].forEach(b=>b.classList.remove('sel'));showPage('home');return;}
   if(u==='vf'||u==='form'){selUnit(u);setTopic(u,u==='vf'?'Preguntas y simulacro':'Formulario');lastP.est='#/'+u;
     [...$('top').querySelectorAll('button[data-s]')].forEach(b=>b.classList.remove('sel'));showPage(u==='vf'?'vf':'form');return;}
   if(id&&(SC[id]||MODS[id]))u=UNIT_OF(id);            // direcciones viejas (#/base/MKS, #/lab/PBI) siguen funcionando
@@ -1630,7 +1673,7 @@ function action(){
     if(b.zig){zrun=true;zt=0;gb++;}
     else{const moves=Object.keys(b.set).length>0;anim=true;u=0;dur=moves?(b.dur||3.2):0.5;}
     buildPanel();
-  }else goto(step===NSTEP()?0:step+1);
+  }else if(step===NSTEP())goTopic(nextTopic(SID));else goto(step+1);
 }
 // etiqueta de cada acción, con el color del mercado que actúa (bienes rojo, dinero verde)
 function whoHTML(w){const c=/^Mercado de bienes/.test(w)?MKT.goods:/^(Mercado de dinero|Mercado de activos|Banco Central)/.test(w)?MKT.money:'';
@@ -1640,7 +1683,7 @@ function buildPanel(){
   $('stepno').textContent=`Paso ${step} de ${NSTEP()}`;
   $('title').textContent=S.t;$('intro').textContent=S.intro;
   const tx=$('texts');tx.innerHTML='';
-  if(S.pre){const d=document.createElement('div');d.className='beat new';d.innerHTML=S.pre.map(h=>`<div>${h}</div>`).join('');tx.appendChild(d);}
+  if(S.pre){const d=document.createElement('div');d.className='beat new';d.innerHTML=S.pre.map(h=>`<div>${FR(h)}</div>`).join('');tx.appendChild(d);}
   if(step===0&&MODE==='a'&&SCN.an0){const d=document.createElement('div');d.className='beat';d.innerHTML=anBox(SCN.an0);tx.appendChild(d);}
   if(step===0){const d=document.createElement('div');d.className='beat';d.innerHTML='<div><span class="tip"><b>Sobre los números:</b> los valores y el tamaño de cada desplazamiento son un ejemplo elegido para que el gráfico se lea bien. Lo que vale en general es el <b>sentido</b> de los cambios (qué sube y qué baja) y el <b>orden</b> de los resultados. El orden en que reaccionan los mercados es una forma de contar el proceso: el modelo determina el equilibrio final.</span></div>';tx.appendChild(d);}   // aclaración: ejemplo, no regla
   for(let j=0;j<started;j++){const b=S.beats[j],d=document.createElement('div');
@@ -1649,13 +1692,15 @@ function buildPanel(){
       d.innerHTML=`${whoHTML(b.who)}<div class="q">${q.q}</div><div class="opts">`+
         q.opts.map((o,k)=>`<button class="opt${ans==null?'':(k===q.ok?' right':(k===ans?' wrong':''))}" data-key="${key}" data-k="${k}"${ans==null?'':' disabled'}>${o}</button>`).join('')+'</div>'+
         (ans==null?'':`<div class="${ans===q.ok?'okmsg':'badmsg'}"><b>${ans===q.ok?'✓ ¡Bien!':'✗ No es esa.'}</b> ${q.exp}</div>`);}
-    else d.innerHTML=`${whoHTML(b.who)}`+b.txt.map(h=>`<div>${h}</div>`).join('')+anBox(b.an);
+    else d.innerHTML=`${whoHTML(b.who)}`+b.txt.map(h=>`<div>${FR(h)}</div>`).join('')+anBox(b.an);
     tx.appendChild(d);}
   tx.scrollTop=tx.scrollHeight;setTimeout(()=>{tx.scrollTop=tx.scrollHeight;},550);
   if(started<S.beats.length){actBtn.className='';
     actBtn.innerHTML=`<span class="k">Acción ${started+1} de ${S.beats.length}</span>${S.beats[started].btn}`;}
-  else{actBtn.className=step===NSTEP()?'next end':'next';
-    actBtn.innerHTML=`<span class="k">${step===NSTEP()?'Fin':'Siguiente paso'}</span>${S.next}`;}
+  else if(step===NSTEP()){const nx=nextTopic(SID);actBtn.className='next';
+    actBtn.innerHTML=`<span class="k">Terminaste este tema · seguí con</span>${nx?topicName(nx):'Volver al inicio'}`;}
+  else{actBtn.className='next';
+    actBtn.innerHTML=`<span class="k">Siguiente paso</span>${S.next}`;}
   [...dotsEl.children].forEach((b,k)=>{b.classList.toggle('cur',k===step);b.classList.toggle('done',k<step);});
   syncZoom();
   chainEls.forEach((e,k)=>{const c=SCN.chain[k];e.classList.toggle('lit',step>c[2]||(step===c[2]&&started>c[3]));
@@ -1671,7 +1716,7 @@ $('bReset').onclick=()=>{auto=false;goto(0);};
 $('bPlay').onclick=()=>{auto=true;paused=false;autoHold=AUTOHOLD-0.4;};
 $('bPause').onclick=()=>{auto=false;paused=true;};
 document.addEventListener('keydown',e=>{
-  if(!$('vf').hidden||!$('formp').hidden)return;
+  if(!$('vf').hidden||!$('formp').hidden||!$('home').hidden)return;
   if(!$('mods').hidden){modKey(e);return;}
   if(e.key==='Escape'){if(!$('info').hidden)hideInfo();else closeZoom();return;}
   if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
@@ -2127,7 +2172,7 @@ function hideInfo(){$('info').hidden=true;if(PICK){PICK.classList.remove('pick')
 function showInfo(G,e){const x=explain(G);if(!x)return false;
   if(PICK)PICK.classList.remove('pick');PICK=G;G.classList.add('pick');
   $('infoT').innerHTML=x.t;$('infoT').style.color=x.c;
-  $('infoB').innerHTML=x.b.map(h=>`<div>${h}</div>`).join('')+(x.sub?`<div class="sub">${x.sub}</div>`:'');
+  $('infoB').innerHTML=x.b.map(h=>`<div>${FR(h)}</div>`).join('')+(x.sub?`<div class="sub">${x.sub}</div>`:'');
   const box=$('info');box.hidden=false;box.style.left=box.style.top='';
   if(ZOOM&&stageEl.classList.contains('zside')){const r=document.querySelector('.zfoot').getBoundingClientRect();box.style.left=r.left+'px';box.style.top=r.top+'px';}
   else if(innerWidth>760){const r=box.getBoundingClientRect();let L=e.clientX+16,T=e.clientY+16;
@@ -2399,7 +2444,7 @@ function vfCount(){const vis=vfVis(),tf=vis.filter(k=>!VF[k].open),op=vis.length
   $('vfSend').textContent=vfSent?'↺ Volver a intentar':'Enviar respuestas';$('vfSend').disabled=!vfSent&&!done.length;}
 function vfRender(){
   const box=$('vfList');box.innerHTML='';const vis=vfVis();
-  vis.forEach((k,n)=>{const v=VF[k],a=VA[k],c=document.createElement('div');
+  vis.forEach((k,n)=>{const v0=VF[k],v={...v0,q:FR(v0.q),j:FR(v0.j),a:FR(v0.a)},a=VA[k],c=document.createElement('div');
     const head=`<div class="vfh"><span class="num">${n+1}</span><span class="chip${v.t==='sim'?' sim':v.open?' raz':''}">${VFT[v.t]}</span></div><div class="vfq">${v.q}</div>`;
     if(v.open){c.className='vf open';
       c.innerHTML=head+(vfSent?`<div class="vfmine"><span>Tu respuesta</span>${vfHas(k)?vfEsc(a):'<i>(sin responder)</i>'}</div><div class="vfj"><b>Respuesta modelo:</b> ${v.a}</div>`
@@ -2470,8 +2515,8 @@ function mAxes(P,xl,yl){return `<line x1="${P.x0}" y1="${P.y0}" x2="${P.x1+16}" 
 const inP=(P,x,y)=>x>=P.X[0]-1e-9&&x<=P.X[1]+1e-9&&y>=P.Y[0]-1e-9&&y<=P.Y[1]+1e-9;
 const niceMax=x=>[100,150,200,250,300,400,500,600,800,1000,1200,1500,2000,2500,3000,4000,5000,6000,8000,10000].find(v=>v>=x)||Math.ceil(x/5000)*5000;
 const XH=(t,b,c)=>({t,b,c});
-const mStats=a=>`<div class="mstats">${a.map(o=>`<div class="st${o.hl?' hl':''}"><span class="sl">${o.l}</span><b class="sv">${o.v}</b>${o.s?`<span class="ss">${o.s}</span>`:''}</div>`).join('')}</div>`;
-const mNote=(h,c)=>`<div class="mnote ${c||''}">${h}</div>`;
+const mStats=a=>`<div class="mstats">${a.map(o=>`<div class="st${o.hl?' hl':''}"><span class="sl">${o.l}</span><b class="sv">${o.v}</b>${o.s?`<span class="ss">${FR(o.s)}</span>`:''}</div>`).join('')}</div>`;
+const mNote=(h,c)=>`<div class="mnote ${c||''}">${FR(h)}</div>`;
 
 /* --- motor --- */
 function modSet(o,instant){MFrom={...MSt};MTo={...MSt,...o};
@@ -2494,10 +2539,10 @@ function mGo(k,instant){if(typeof hideInfo==='function')hideInfo();
   $('mstepno').textContent=`Paso ${Mstep} de ${MOD.steps.length-1}`;
   [...$('mdots').children].forEach((b,j)=>b.className=j===Mstep?'cur':j<Mstep?'done':'');
   $('mtitle').textContent=s.t;
-  $('mtxt').innerHTML=`<div class="beat new">${s.txt.map(t=>`<div>${mTx(t)}</div>`).join('')}${anBox(s.an)}</div>`+(Mstep===0&&MOD.id!=='INTRO'?`<div class="beat"><div><span class="tip"><b>Sobre los números:</b> ${/^(PBI|IPC|LOR|VAG|TRAB|BANK|TCD|CONS)$/.test(MOD.id)?'son un ejemplo inventado para practicar. Cambialos para probar otros casos.':'son un ejemplo elegido para que el gráfico se lea bien. Lo que vale en general es el <b>sentido</b> de los cambios (qué sube, qué baja y qué curva se mueve).'}</span></div></div>`:'');
-  $('mact').innerHTML=last?'<span class="k">Terminaste el recorrido</span>Volver a empezar':`<span class="k">Siguiente paso</span>${MOD.steps[Mstep+1].t}`;
-  $('mact').classList.toggle('end',last);$('mprev').disabled=Mstep===0;$('mscroll').scrollTop=0;}
-function mNext(){mGo(Mstep===MOD.steps.length-1?0:Mstep+1);}
+  $('mtxt').innerHTML=`<div class="beat new">${s.txt.map(t=>`<div>${FR(mTx(t))}</div>`).join('')}${anBox(s.an)}</div>`+(Mstep===0&&MOD.id!=='INTRO'?`<div class="beat"><div><span class="tip"><b>Sobre los números:</b> ${/^(PBI|IPC|LOR|VAG|TRAB|BANK|TCD|CONS)$/.test(MOD.id)?'son un ejemplo inventado para practicar. Cambialos para probar otros casos.':'son un ejemplo elegido para que el gráfico se lea bien. Lo que vale en general es el <b>sentido</b> de los cambios (qué sube, qué baja y qué curva se mueve).'}</span></div></div>`:'');
+  $('mact').innerHTML=last?`<span class="k">Terminaste este tema · seguí con</span>${nextTopic(MOD.id)?topicName(nextTopic(MOD.id)):'Volver al inicio'}`:`<span class="k">Siguiente paso</span>${MOD.steps[Mstep+1].t}`;
+  $('mact').classList.toggle('end',false);$('mprev').disabled=Mstep===0;$('mscroll').scrollTop=0;}
+function mNext(){if(Mstep===MOD.steps.length-1)goTopic(nextTopic(MOD.id));else mGo(Mstep+1);}
 function buildCtrls(){const c=$('mctl');c.innerHTML='';
   if(MOD.ctrls){const g=document.createElement('div');g.className='msl';
     MOD.ctrls.forEach(o=>{const m=o.l.match(/^(.*?) \((.*)\)$/),sym=m?m[1]:o.l,desc=m?m[2]:'';
@@ -2531,7 +2576,7 @@ function mUnzoom(){$('mstage').classList.remove('mz');document.documentElement.s
 function mToggleZoom(){const on=!$('mstage').classList.contains('mz');$('mstage').classList.toggle('mz',on);document.documentElement.style.overflow=on?'hidden':'';}
 $('mzx').onclick=e=>{e.stopPropagation();hideInfo();mUnzoom();};
 function showInfoX(x,e){$('infoT').innerHTML=x.t;$('infoT').style.color=x.c||'';
-  $('infoB').innerHTML=x.b.map(h=>`<div>${h}</div>`).join('');
+  $('infoB').innerHTML=x.b.map(h=>`<div>${FR(h)}</div>`).join('');
   const box=$('info');box.hidden=false;box.style.left=box.style.top='';
   if(innerWidth>760){const r=box.getBoundingClientRect();let L=e.clientX+16,T=e.clientY+16;
     if(L+r.width>innerWidth-8)L=e.clientX-16-r.width;if(L<8)L=8;
@@ -3287,7 +3332,7 @@ const FORMS=[
   {n:'PBI y PNB',f:'PNB = PBI + rentas netas de factores del exterior',v:'Rentas netas: lo que cobran los residentes por factores en el exterior, menos lo que cobran los extranjeros por factores en el país',u:'El PBI mira dónde se produce; el PNB, de quién son los factores.'},
   {n:'PBI real',f:'PBI real_t = Σ p_base · q_t',v:'p_base precios del año base · q_t cantidades del año t',u:'Deja fijos los precios: solo cambia si cambian las cantidades.',go:'PBI'},
   {n:'Deflactor del PBI',f:'Deflactor_t = PBI nominal_t / PBI real_t × 100',u:'Mide cuánto subieron, en promedio, los precios de lo que se produce.',go:'PBI'},
-  {n:'Índice de precios al consumidor',f:'IPC_t = Σ p_t · q_base / Σ p_base · q_base × 100',v:'q_base: canasta fija del período base',u:'Sigue lo que cuesta una canasta fija de consumo.',go:'IPC'},
+  {n:'Índice de precios al consumidor',f:'IPC_t = (Σ p_t · q_base)/(Σ p_base · q_base) × 100',v:'q_base: canasta fija del período base',u:'Sigue lo que cuesta una canasta fija de consumo.',go:'IPC'},
   {n:'Tasa de inflación',f:'π = (IPC_t − IPC_t−1) / IPC_t−1 × 100',u:'Cuánto subió el nivel de precios entre dos períodos, en %.',go:'IPC'},
   {n:'Tasas del mercado de trabajo',f:'actividad = PEA / población · empleo = ocupados / población · desocupación = desocupados / PEA',v:'PEA (población económicamente activa) = ocupados + desocupados que buscan trabajo',u:'La desocupación se mide sobre la PEA, no sobre toda la población.',go:'TRAB'},
   {n:'Coeficiente de Gini',f:'Gini = A / (A + B)',v:'A: área entre la diagonal y la curva de Lorenz · B: área debajo de la curva',u:'0 = igualdad perfecta; 1 = desigualdad máxima.',go:'LOR'},
@@ -3332,7 +3377,7 @@ const fSub=t=>String(t).replace(/_([A-Za-z0-9]+(?:−1)?)/g,'<sub>$1</sub>');   
 function formRender(){const q=fNorm($('fq').value.trim());let html='',n=0;
   FORMS.forEach(gr=>{if(fTema!=='all'&&gr.g!==fTema)return;
     const its=gr.it.filter(o=>!q||fNorm([o.n,o.f,o.v,o.u,gr.g].join(' ')).includes(q));if(!its.length)return;n+=its.length;
-    html+=`<div class="fgrp">${gr.g}</div><div class="fgrid">`+its.map(o=>`<div class="fcard"><h3>${o.n}</h3><div class="ff">${fSub(o.f)}</div>${o.v?`<div class="fv">${fSub(o.v)}</div>`:''}${o.u?`<div class="fu">${o.u}</div>`:''}${o.go?`<button class="go" data-goto="${o.go}">Ver en el gráfico →</button>`:''}</div>`).join('')+'</div>';});
+    html+=`<div class="fgrp">${gr.g}</div><div class="fgrid">`+its.map(o=>`<div class="fcard"><h3>${o.n}</h3><div class="ff">${fSub(FR(o.f))}</div>${o.v?`<div class="fv">${fSub(FR(o.v))}</div>`:''}${o.u?`<div class="fu">${fSub(FR(o.u))}</div>`:''}${o.go?`<button class="go" data-goto="${o.go}">Ver en el gráfico →</button>`:''}</div>`).join('')+'</div>';});
   $('fList').innerHTML=html||'<p class="fnone">No hay fórmulas con esa búsqueda.</p>';}
 (function formInit(){const el=$('fTemas');el.innerHTML=['all',...FORMS.map(g=>g.g)].map(g=>`<button data-f="${g}" class="${g==='all'?'sel':''}">${g==='all'?'Todas':g}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;fTema=b.dataset.f;[...el.children].forEach(x=>x.classList.toggle('sel',x===b));formRender();};
@@ -3348,17 +3393,16 @@ function formRender(){const q=fNorm($('fq').value.trim());let html='',n=0;
    ========================================================= */
 let MODE='c';
 const MODE_DEF={p1:'a',p2:'c',est:'a'};
-const modeGet=p=>{try{return localStorage.getItem('macrolab.modo.'+p)||MODE_DEF[p];}catch(e){return MODE_DEF[p];}};
-const modeSave=(p,m)=>{try{localStorage.setItem('macrolab.modo.'+p,m);}catch(e){}};
+const modeGet=()=>{try{return localStorage.getItem('macrolab.modo')||'c';}catch(e){return 'c';}};
+const modeSave=m=>{try{localStorage.setItem('macrolab.modo',m);}catch(e){}};
 function setMode(m){MODE=m;document.body.classList.toggle('mode-a',m==='a');document.body.classList.toggle('mode-c',m!=='a');
   document.querySelectorAll('#modesw button').forEach(b=>b.classList.toggle('sel',b.dataset.m===m));
   if(SCN&&!document.querySelector('.app').hidden)buildPanel();
-  if(MOD&&!$('mods').hidden){const s=MOD.steps[Mstep],b=$('mtxt').querySelector('.beat.new');if(b)b.innerHTML=s.txt.map(t=>`<div>${mTx(t)}</div>`).join('')+anBox(s.an);}
+  if(MOD&&!$('mods').hidden){const s=MOD.steps[Mstep],b=$('mtxt').querySelector('.beat.new');if(b)b.innerHTML=s.txt.map(t=>`<div>${FR(mTx(t))}</div>`).join('')+anBox(s.an);}
   if(!$('info').hidden)hideInfo();}
-document.querySelectorAll('#modesw button').forEach(b=>b.onclick=()=>{const p=PART_OF(curUnit());modeSave(p,b.dataset.m);setMode(b.dataset.m);});
+document.querySelectorAll('#modesw button').forEach(b=>b.onclick=()=>{modeSave(b.dataset.m);setMode(b.dataset.m);});
 function curUnit(){const h=location.hash.replace(/^#\/?/,'').split('/');if(h[0]==='vf'||h[0]==='form')return h[0];const id=h[1];return id&&(SC[id]||MODS[id])?UNIT_OF(id):(UNITS.includes(h[0])?h[0]:'islm');}
-addEventListener('hashchange',()=>setMode(modeGet(PART_OF(curUnit()))));
-const anBox=L=>MODE==='a'&&L&&L.length?`<div class="anbox"><span>En fórmulas</span>${L.map(l=>`<div>${l}</div>`).join('')}</div>`:'';
+const anBox=L=>MODE==='a'&&L&&L.length?`<div class="anbox"><span>En fórmulas</span>${L.map(l=>`<div>${FR(l)}</div>`).join('')}</div>`:'';
 
 /* ---------- cadena causal en fórmulas ---------- */
 const CHAIN_AN={'M ↑':'Δ(M/P) > 0','M ↓':'Δ(M/P) < 0','G ↑':'ΔG > 0','G ↓':'ΔG < 0','M/P > L':'M/P > k·Y₀ − h·i₀','L > M/P':'k·Y₀ − h·i₀ > M/P',
@@ -3720,7 +3764,44 @@ anSet('MKS',[null,['DA = C₀ − c·T₀ + I + G + c·Y = 20 − 0,5·20 + 40 +
 anSet('DIS',[['Y₀ = α·(A₀ − b·i₀) = 2 × (100 − 4 × 10) = 120'],['ΔI = −b·Δi = −4 × (−5) = +20 ⇒ ΔY = α·ΔI = 40 ⇒ Y₁ = 160'],['IS: i = A₀/b − Y/(α·b) = 25 − Y/8'],['Con i = 13: Y = 2 × (100 − 52) = 96'],['ΔG = 20 ⇒ A₀ = 120 ⇒ IS: i = 30 − Y/8 (a la misma tasa, Y sube α·ΔG = 40)'],['Pendiente de la IS: −1/(α·b). Con b = 8: −1/16 (más plana que −1/8)']]);
 anSet('DLM',[['M/P = k·Y − h·i ⇒ 10 = 0,5 × 120 − 5·i₀ ⇒ i₀ = 10'],['Y₁ = 150 ⇒ i₁ = (k·Y₁ − M/P)/h = (75 − 10)/5 = 13'],['LM: i = (k/h)·Y − (M/P)/h = 0,1·Y − 2'],['Δ(M/P) = +20 ⇒ M/P = 30 ⇒ LM: i = 0,1·Y − 6 (para cada Y, la tasa baja 20/h = 4)'],['Pendiente de la LM: k/h. Con h = 15: 0,5/15 ≈ 0,033 (más plana que 0,1)']]);
 
-setMode(modeGet(PART_OF(curUnit())));
+/* ---------- fracciones: a/b ⇒ raya horizontal ---------- */
+function FR(html){if(html==null)return html;html=String(html);if(html.indexOf('/')<0)return html;
+  return html.split(/(<[^>]*>)/).map(seg=>seg.charAt(0)==='<'?seg:frText(seg)).join('');}
+function frText(t){if(t.indexOf('/')<0)return t;const FR_L=/[A-Za-zÁÉÍÓÚÑáéíóúñΑ-Ωα-ωΔΣ0-9₀-₉ᵉ*·,.'_\uE000-\uE0FF]+(?:−1)?$/,FR_R=/^[A-Za-zÁÉÍÓÚÑáéíóúñΑ-Ωα-ωΔΣ0-9₀-₉ᵉ*,.'\uE000-\uE0FF]+(?:_[A-Za-z0-9]+(?:−1)?)?(?:\^[A-Za-z0-9]+)?/;const store=[];let s=t,from=0,guard=0;
+  const wordy=x=>/[a-záéíóúñ]{4,}/i.test(x.replace(/_[A-Za-z0-9−]+/g,''));
+  const unwrap=x=>{if(x[0]!=='('||x[x.length-1]!==')')return x;let d=0;for(let i=0;i<x.length;i++){if(x[i]==='(')d++;else if(x[i]===')'){d--;if(d===0&&i<x.length-1)return x;}}return x.slice(1,-1);};
+  while(guard++<60){const k=s.indexOf('/',from);if(k<0)break;
+    let a=k-1,sp1=false;if(s[a]===' '){sp1=true;a--;}
+    let L0;
+    if(s[a]===')'){let d=0,j=a;for(;j>=0;j--){if(s[j]===')')d++;else if(s[j]==='('){d--;if(d===0)break;}}if(j<0){from=k+1;continue;}L0=j;const m=s.slice(0,L0).match(/[A-Za-zΑ-Ωα-ωΔ]+$/);if(m)L0-=m[0].length;}
+    else{const m=s.slice(0,a+1).match(FR_L);if(!m){from=k+1;continue;}L0=a+1-m[0].length;}
+    let b=k+1,sp2=false;if(s[b]===' '){sp2=true;b++;}
+    let R1;
+    if(s[b]==='('){let d=0,j=b;for(;j<s.length;j++){if(s[j]==='(')d++;else if(s[j]===')'){d--;if(d===0)break;}}if(j>=s.length){from=k+1;continue;}R1=j+1;const m=s.slice(R1).match(/^\^[A-Za-z0-9]+/);if(m)R1+=m[0].length;}
+    else{const m=s.slice(b).match(FR_R);if(!m){from=k+1;continue;}let r=m[0].replace(/[.,]+$/,'');if(!r){from=k+1;continue;}R1=b+r.length;}
+    const left=s.slice(L0,a+1),right=s.slice(b,R1);
+    const varName=/^[Mw][₀-₉]?$/.test(left)&&/^P[₀-₉]?$/.test(right);
+    if(!left||!right||varName||right[0]==='Σ'||((sp1||sp2)&&(wordy(left)||wordy(right)))){from=k+1;continue;}
+    const ph=String.fromCharCode(0xE000+store.length);store.push([unwrap(left),unwrap(right)]);s=s.slice(0,L0)+ph+s.slice(R1);from=L0;}
+  const ex=x=>x.replace(/[\uE000-\uE0FF]/g,c=>{const o=store[c.charCodeAt(0)-0xE000];return o?`<span class="frac"><span>${ex(o[0])}</span><span>${ex(o[1])}</span></span>`:c;});
+  return ex(s);}
+
+/* ---------- orden de temas (el del índice) y pasar al siguiente ---------- */
+const TOPIC_ORDER=()=>[...new Set([...document.querySelectorAll('#idx [data-s]')].map(b=>b.dataset.s))];
+function nextTopic(id){const L=TOPIC_ORDER(),k=L.indexOf(id);return k>=0&&k<L.length-1?L[k+1]:null;}
+const topicName=id=>(MODS[id]||SC[id]).name;
+function goTopic(id){location.hash=id?`#/${UNIT_OF(id)}/${id}`:'#/inicio';}
+
+/* ---------- inicio: tarjetas armadas desde el índice ---------- */
+(function buildHome(){
+  $('homeTopics').innerHTML=[...document.querySelectorAll('#idx .subs')].filter(c=>c.id!=='sub-est').map(c=>{const h=c.querySelector('h3');
+    const grs=[...c.querySelectorAll('.grp')].map(g=>`<div class="hg"><span>${g.querySelector('span').textContent}</span>${[...g.querySelectorAll('[data-s]')].map(b=>`<a href="#/${UNIT_OF(b.dataset.s)}/${b.dataset.s}">${b.textContent}</a>`).join('')}</div>`).join('');
+    return `<div class="hcard"><h3>${h.firstChild.textContent}</h3><p>${h.querySelector('small').textContent}</p>${grs}</div>`;}).join('');
+  $('hGoTemas').onclick=()=>$('hTemas').scrollIntoView({behavior:'smooth'});
+  const br=$('brand');br.onclick=()=>{location.hash='#/inicio';};br.onkeydown=e=>{if(e.key==='Enter'){location.hash='#/inicio';}};
+})();
+
+setMode(modeGet());
 // altura real del encabezado (puede ocupar uno o dos renglones) para que los gráficos entren en pantalla
 const fitTop=()=>document.documentElement.style.setProperty('--top',$('top').offsetHeight+'px');
 fitTop();addEventListener('resize',fitTop);
