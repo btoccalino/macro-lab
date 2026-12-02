@@ -50,7 +50,11 @@ svg text{font-family:inherit}
 .idxin{max-width:1440px;margin:0 auto;padding:14px 20px 20px}
 .idxhd{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
 .idxhd b{font-size:15px}.idxhd span{font-size:13px;color:var(--muted)}
-.idxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.idxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.idxsec+.idxsec{margin-top:16px}
+.idxsh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 8px}
+.idxsh b{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em}
+.idxsh span{font-size:12.5px;color:var(--muted)}
 .idx .subs{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:10px;padding:12px 14px 14px;border:1px solid #e6e9ee;border-radius:14px;width:auto;max-width:none;overflow:visible}
 .idx .subs.cur{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .idx h3{margin:0;font-size:16px;font-weight:800;display:flex;flex-direction:column;line-height:1.2}
@@ -330,6 +334,18 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
 .vfh .num{font-size:12px;font-weight:800;color:#8a919d;min-width:1.4em}
 .vf.skip{border-color:#e6cf86;background:#fffbef}
 .chip.raz{background:#fff0e3;color:#b4470a}
+.chip.sim{background:#e8eefb;color:#1d3f9e}
+.fq{font:inherit;font-size:14.5px;padding:7px 12px;border:1px solid #cfd4dc;border-radius:10px;min-width:min(320px,100%);background:#fff}
+.fq:focus{outline:none;border-color:var(--ink)}
+.fgrp{margin:18px 0 8px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.fcard{border:1px solid #e4e7ec;border-radius:14px;padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:7px}
+.fcard h3{margin:0;font-size:15.5px;line-height:1.3}
+.ff{font-size:17px;font-weight:600;line-height:1.45;background:#f5f6f8;border-radius:9px;padding:8px 12px;font-variant-numeric:tabular-nums}
+.fv{font-size:13.5px;color:#3b4250;line-height:1.45}
+.fu{font-size:13.5px;color:var(--muted);line-height:1.45}
+.fcard .go{align-self:flex-start;font-size:13px;padding:5px 11px;border-radius:999px;background:#fff;font-weight:600}
+.fnone{color:var(--muted);font-size:15px;margin:20px 0}
 .vfta{width:100%;font:inherit;font-size:14.5px;line-height:1.45;border:1px solid #d5d9e0;border-radius:10px;padding:8px 10px;resize:vertical;min-height:76px;background:#fafbfc}
 .vfta:focus{outline:none;border-color:var(--ink);background:#fff}
 .vfmine{font-size:14.5px;line-height:1.45;background:#f5f6f8;border-radius:8px;padding:8px 10px;white-space:pre-wrap}
@@ -415,12 +431,9 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
 <header class="top" id="top">
   <div class="brand" title="Macroeconomía paso a paso">Macro<span>LAB</span></div>
   <nav class="units" id="units">
-    <button data-u="base">Bases<small>MKS · IS · LM</small></button>
-    <button data-u="islm">IS-LM<small>Unidad 5 · precios fijos</small></button>
-    <button data-u="oada">OA-DA<small>Unidad 6 · precios flexibles</small></button>
-    <button data-u="mf">Mundell-Fleming<small>Economía abierta</small></button>
-    <button data-u="lab">Laboratorio<small>PBI · IPC · Lorenz</small></button>
-    <button data-u="vf">Preguntas<small>V/F y para razonar</small></button>
+    <button data-p="p1">1er parcial<small>Medición · MKS · dinero</small></button>
+    <button data-p="p2">2do parcial<small>IS-LM · OA-DA · abierta</small></button>
+    <button data-p="est">Para estudiar<small>Fórmulas · preguntas</small></button>
   </nav>
   <button class="topic" id="topicBtn" aria-expanded="false" aria-controls="idx" title="Ver todos los temas"><span class="tl">Índice</span><span class="tu" id="topicUnit"></span><b id="topicName"></b><span class="car">▾</span></button>
   <button class="ibtn" id="ibtn" aria-label="Cómo se usa" title="Cómo se usa" aria-expanded="false">i</button>
@@ -436,37 +449,20 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
   </div>
   <div class="idx" id="idx" hidden>
    <div class="idxin">
-    <div class="idxhd"><b>Todos los temas</b><span>Elegí uno para abrirlo</span></div>
-    <div class="idxgrid">
-    <div class="subs" id="sub-base"><h3>Bases<small>MKS · derivar IS y LM</small></h3>
-    <div class="grp"><span>Mercado de bienes</span><div class="seg"><button data-s="MKS">Modelo keynesiano simple</button><button data-s="DIS">Derivar la IS</button></div></div>
-    <div class="grp"><span>Mercado de dinero</span><div class="seg"><button data-s="DLM">Derivar la LM</button></div></div>
-    </div>
-    <div class="subs" id="sub-islm"><h3>IS-LM<small>Unidad 5 · precios fijos</small></h3>
-  <div class="grp"><span>Fiscal</span><div class="seg"><button data-s="FE">G↑ Expansiva</button><button data-s="FC">G↓ Contractiva</button></div></div>
-  <div class="grp"><span>Monetaria</span><div class="seg"><button data-s="ME">M↑ Expansiva</button><button data-s="MC">M↓ Contractiva</button></div></div>
-  <div class="grp"><span>Combinada</span><div class="seg"><button data-s="CEE">G↑ M↑</button><button data-s="CCC">G↓ M↓</button><button data-s="CEC">G↑ M↓</button><button data-s="CCE">G↓ M↑</button></div></div>
-  <div class="grp"><span>Herramientas</span><div class="seg"><button data-s="ACO">Acomodación monetaria</button><button data-s="PMX">Combinadas en casos extremos</button><button data-s="CALC">Calculadora IS-LM</button></div></div>
-  <div class="grp"><span>Casos extremos</span><div class="seg"><button data-s="XB0" title="IS vertical: la inversión no depende de i">b = 0</button><button data-s="XH0" title="LM vertical: caso clásico">h = 0</button><button data-s="XHI" title="LM horizontal: trampa de liquidez">h → ∞</button></div></div>
-    </div>
-    <div class="subs" id="sub-oada"><h3>OA-DA<small>Unidad 6 · precios flexibles</small></h3>
-    <div class="grp"><span>Construir el modelo</span><div class="seg"><button data-s="ODDA">Derivar la DA</button><button data-s="ODLAB">Mercado de trabajo y OA</button></div></div>
-    <div class="grp"><span>Políticas de demanda (con las 3 OA)</span><div class="seg"><button data-s="ODF">Fiscal G↑</button><button data-s="ODM">Monetaria M↑</button></div></div>
-    <div class="grp"><span>Dinámica y shocks</span><div class="seg"><button data-s="ODLP">Ajuste al largo plazo</button><button data-s="ODS">Shock de oferta</button></div></div>
-    <div class="grp"><span>Inflación y desempleo</span><div class="seg"><button data-s="PHI">Curva de Phillips</button></div></div>
-    </div>
-    <div class="subs" id="sub-mf"><h3>Mundell-Fleming<small>Economía abierta</small></h3>
-    <div class="grp"><span>Armar el modelo</span><div class="seg"><button data-s="MFI">IS-LM-BP</button></div></div>
-    <div class="grp"><span>Tipo de cambio flexible</span><div class="seg"><button data-s="MFFM">M↑</button><button data-s="MFFMC">M↓</button><button data-s="MFFG">G↑</button><button data-s="MFFNX">NX₀↑</button><button data-s="MFFIS">i*↑</button><button data-s="MFFTA">Aranceles↓</button></div></div>
-    <div class="grp"><span>Tipo de cambio fijo</span><div class="seg"><button data-s="MFXM">M↑</button><button data-s="MFXG">G↑</button><button data-s="MFXNX">NX₀↑</button><button data-s="MFXDEV">Devaluación</button><button data-s="MFXIS">i*↑</button><button data-s="MFXTA">Aranceles↓</button></div></div>
-    </div>
-    <div class="subs" id="sub-lab"><h3>Laboratorio<small>PBI · IPC · Lorenz</small></h3>
-    <div class="grp"><span>Medir la economía</span><div class="seg"><button data-s="PBI">PBI nominal y real</button><button data-s="IPC">Canasta e IPC</button></div></div>
-    <div class="grp"><span>Distribución del ingreso</span><div class="seg"><button data-s="LOR">Curva de Lorenz y Gini</button></div></div>
-    </div>
-    <div class="subs" id="sub-vf"><h3>Preguntas<small>Practicar</small></h3><div class="grp"><span>Práctica</span><div class="seg"><button data-go="vf">V/F y para razonar</button></div></div>
-    </div>
-    </div>
+    <div class="idxsec"><div class="idxsh"><b>Primer parcial</b><span>más numérico: cuentas, multiplicadores, IS y LM por separado</span></div><div class="idxgrid">
+      <div class="subs" id="sub-med"><h3>Medir la economía<small>PBI, precios y distribución</small></h3><div class="grp"><span>Producto</span><div class="seg"><button data-s="PBI">PBI nominal y real</button></div></div><div class="grp"><span>Precios</span><div class="seg"><button data-s="IPC">Canasta e IPC</button></div></div><div class="grp"><span>Distribución</span><div class="seg"><button data-s="LOR">Curva de Lorenz y Gini</button></div></div></div>
+      <div class="subs" id="sub-bien"><h3>Mercado de bienes<small>Modelo keynesiano simple e IS</small></h3><div class="grp"><span>Modelo keynesiano simple</span><div class="seg"><button data-s="MKS">Cruz keynesiana y multiplicador</button></div></div><div class="grp"><span>Hacia IS-LM</span><div class="seg"><button data-s="DIS">Derivar la IS</button></div></div></div>
+      <div class="subs" id="sub-din"><h3>Dinero<small>Mercado de dinero y LM</small></h3><div class="grp"><span>Hacia IS-LM</span><div class="seg"><button data-s="DLM">Derivar la LM</button></div></div></div>
+    </div></div>
+    <div class="idxsec"><div class="idxsh"><b>Segundo parcial</b><span>más conceptual: mecanismos y gráficos</span></div><div class="idxgrid">
+      <div class="subs" id="sub-islm"><h3>IS-LM<small>Precios fijos</small></h3><div class="grp"><span>Fiscal</span><div class="seg"><button data-s="FE">G↑ Expansiva</button><button data-s="FC">G↓ Contractiva</button></div></div><div class="grp"><span>Monetaria</span><div class="seg"><button data-s="ME">M↑ Expansiva</button><button data-s="MC">M↓ Contractiva</button></div></div><div class="grp"><span>Combinada</span><div class="seg"><button data-s="CEE">G↑ M↑</button><button data-s="CCC">G↓ M↓</button><button data-s="CEC">G↑ M↓</button><button data-s="CCE">G↓ M↑</button></div></div><div class="grp"><span>Casos extremos</span><div class="seg"><button data-s="XB0">b = 0</button><button data-s="XH0">h = 0</button><button data-s="XHI">h → ∞</button></div></div><div class="grp"><span>Herramientas</span><div class="seg"><button data-s="ACO">Acomodación monetaria</button><button data-s="PMX">Combinadas en casos extremos</button></div></div></div>
+      <div class="subs" id="sub-oada"><h3>OA-DA<small>Precios flexibles</small></h3><div class="grp"><span>Construir el modelo</span><div class="seg"><button data-s="ODDA">Derivar la DA</button><button data-s="ODLAB">Mercado de trabajo y OA</button></div></div><div class="grp"><span>Políticas de demanda (con las 3 OA)</span><div class="seg"><button data-s="ODF">Fiscal G↑</button><button data-s="ODM">Monetaria M↑</button></div></div><div class="grp"><span>Dinámica y shocks</span><div class="seg"><button data-s="ODLP">Ajuste al largo plazo</button><button data-s="ODS">Shock de oferta</button></div></div></div>
+      <div class="subs" id="sub-phi"><h3>Curva de Phillips<small>Inflación y desempleo</small></h3><div class="grp"><span>Corto y largo plazo</span><div class="seg"><button data-s="PHI">Curva de Phillips</button></div></div></div>
+      <div class="subs" id="sub-mf"><h3>Economía abierta<small>Mundell-Fleming</small></h3><div class="grp"><span>Armar el modelo</span><div class="seg"><button data-s="MFI">IS-LM-BP</button></div></div><div class="grp"><span>Tipo de cambio flexible</span><div class="seg"><button data-s="MFFM">M↑</button><button data-s="MFFMC">M↓</button><button data-s="MFFG">G↑</button><button data-s="MFFNX">NX₀↑</button><button data-s="MFFIS">i*↑</button><button data-s="MFFTA">Aranceles↓</button></div></div><div class="grp"><span>Tipo de cambio fijo</span><div class="seg"><button data-s="MFXM">M↑</button><button data-s="MFXG">G↑</button><button data-s="MFXNX">NX₀↑</button><button data-s="MFXDEV">Devaluación</button><button data-s="MFXIS">i*↑</button><button data-s="MFXTA">Aranceles↓</button></div></div></div>
+    </div></div>
+    <div class="idxsec"><div class="idxsh"><b>Para estudiar</b><span>repaso y práctica de las dos partes</span></div><div class="idxgrid">
+      <div class="subs" id="sub-est"><h3>Repasar y practicar<small>Fórmulas, cuentas y preguntas</small></h3><div class="grp"><span>Repaso</span><div class="seg"><button data-go="form">Formulario</button></div></div><div class="grp"><span>Calcular</span><div class="seg"><button data-s="CALC">Calculadora IS-LM</button></div></div><div class="grp"><span>Practicar</span><div class="seg"><button data-go="vf">Preguntas y simulacro</button></div></div></div>
+    </div></div>
    </div>
   </div>
 </header>
@@ -529,11 +525,20 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
   </aside>
 </section>
 
+<section class="vfpage formpage" id="formp" hidden>
+  <div class="vfhead"><div>
+    <h1>Formulario</h1>
+    <p class="intro">Las fórmulas de la materia, agrupadas por tema. Cada una dice qué es cada letra y cuándo se usa. Con «Ver en el gráfico» abrís el tema donde aparece.</p>
+  </div></div>
+  <div class="vffil"><input type="search" id="fq" class="fq" placeholder="Buscar: multiplicador, IPC, LM…" aria-label="Buscar fórmulas"><span>Tema</span><div class="seg" id="fTemas"></div></div>
+  <div id="fList"></div>
+</section>
+
 <section class="vfpage" id="vf" hidden>
   <div class="vfhead">
     <div>
       <h1>Preguntas</h1>
-      <p class="intro">Afirmaciones Verdadero / Falso y preguntas para razonar, agrupadas por tema. Antes de elegir, pensá la justificación: lo importante es poder explicar <b>por qué</b>. Respondé todas y al final apretá <b>Enviar respuestas</b>: ahí aparece la corrección con la explicación de cada una.</p>
+      <p class="intro">Afirmaciones Verdadero / Falso, preguntas para razonar y un simulacro de parcial, agrupados por tema. Antes de elegir, pensá la justificación: lo importante es poder explicar <b>por qué</b>. Respondé todas y al final apretá <b>Enviar respuestas</b>: ahí aparece la corrección con la explicación de cada una.</p>
     </div>
     <div class="vfscore" id="vfScore"></div>
   </div>
@@ -1546,47 +1551,54 @@ function setScenario(id){
   buildFigure();buildChain();buildZig();auto=false;goto(0);
 }
 // alternar entre la animación y la página de preguntas
-function showPage(p){   // 'app' (escenarios), 'mods' (módulos interactivos) o 'vf'
-  const was=$('mods').hidden?($('vf').hidden?'app':'vf'):'mods';
-  $('vf').hidden=p!=='vf';document.querySelector('.app').hidden=p!=='app';$('mods').hidden=p!=='mods';
+function showPage(p){   // 'app' (escenarios), 'mods' (módulos), 'vf' (preguntas) o 'form' (formulario)
+  const pages={app:document.querySelector('.app'),mods:$('mods'),vf:$('vf'),form:$('formp')};
+  const was=Object.keys(pages).find(k=>!pages[k].hidden);
+  for(const k in pages)pages[k].hidden=k!==p;
   if(p!=='app'){auto=false;if(typeof closeZoom==='function')closeZoom();}
   if(p!=='mods'&&typeof mUnzoom==='function')mUnzoom();
   if(was!==p&&typeof hideInfo==='function')hideInfo();
-  if(p==='vf'){document.title='MacroLAB';scrollTo(0,0);}
+  if(p==='vf'||p==='form')scrollTo(0,0);
 }
 function showVF(on){showPage(on?'vf':'app');}
 /* ---------- navegación: unidad → escenario, con dirección propia (#/islm/FE, #/oada/ODF, #/vf) ---------- */
-const UNITS=['base','islm','oada','mf','lab'];
+const UNITS=['med','bien','din','islm','oada','phi','mf','est'];
+const PARTS={p1:['med','bien','din'],p2:['islm','oada','phi','mf'],est:['est','vf','form']};
+const PART_OF=u=>Object.keys(PARTS).find(p=>PARTS[p].includes(u))||'p2';
+const lastP={p1:'#/bien/MKS',p2:'#/islm/FE',est:'#/form'};
 const UNIT_OF=id=>MODS[id]?MODS[id].unit:id.startsWith('OD')?'oada':'islm';
-const lastIn={base:'MKS',islm:'FE',oada:'ODDA',mf:'MFI',lab:'PBI'};
+const lastIn={med:'PBI',bien:'MKS',din:'DLM',islm:'FE',oada:'ODDA',phi:'PHI',mf:'MFI',est:'CALC'};
 // botón «Índice»: muestra el tema actual y abre la lista completa
-const UNAME={base:'Bases',islm:'IS-LM',oada:'OA-DA',mf:'Mundell-Fleming',lab:'Laboratorio',vf:'Preguntas'};
+const UNAME={med:'Medir la economía',bien:'Mercado de bienes',din:'Dinero',islm:'IS-LM',oada:'OA-DA',phi:'Phillips',mf:'Economía abierta',est:'Para estudiar',vf:'Para estudiar',form:'Para estudiar'};
 function setTopic(u,name){$('topicUnit').textContent=UNAME[u]+' ·';$('topicName').textContent=name;}
 function openIdx(){$('idx').hidden=false;document.body.classList.add('idxopen');$('topicBtn').setAttribute('aria-expanded','true');if(typeof fitTop==='function')fitTop();}
 function closeIdx(){$('idx').hidden=true;document.body.classList.remove('idxopen');$('topicBtn').setAttribute('aria-expanded','false');}
 $('topicBtn').onclick=e=>{e.stopPropagation();$('idx').hidden?openIdx():closeIdx();};
-document.querySelector('#idx [data-go="vf"]').onclick=()=>{location.hash='#/vf';closeIdx();};
+document.querySelectorAll('#idx [data-go]').forEach(b=>b.onclick=()=>{location.hash='#/'+b.dataset.go;closeIdx();});
 document.addEventListener('click',e=>{if(!$('idx').hidden&&!e.target.closest('#idx,#topicBtn'))closeIdx();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('idx').hidden){closeIdx();e.stopImmediatePropagation();}},true);
 function selUnit(u){
-  [...$('units').children].forEach(b=>b.classList.toggle('sel',b.dataset.u===u));
-  UNITS.concat('vf').forEach(x=>$('sub-'+x).classList.toggle('cur',u===x));
+  [...$('units').children].forEach(b=>b.classList.toggle('sel',b.dataset.p===PART_OF(u)));
+  document.querySelectorAll('#idx .subs').forEach(c=>c.classList.toggle('cur',c.id==='sub-'+(u==='vf'||u==='form'?'est':u)));
+  document.querySelectorAll('#idx [data-go]').forEach(b=>b.classList.toggle('sel',b.dataset.go===u));
   if(typeof fitTop==='function')fitTop();
 }
 function route(){
   const h=location.hash.replace(/^#\/?/,'').split('/');let u=h[0]||'islm',id=h[1];
   closeIdx();
-  if(u==='vf'){selUnit('vf');setTopic('vf','V/F y para razonar');showPage('vf');return;}
-  if(!UNITS.includes(u))u='islm';
+  if(u==='vf'||u==='form'){selUnit(u);setTopic(u,u==='vf'?'Preguntas y simulacro':'Formulario');lastP.est='#/'+u;
+    [...$('top').querySelectorAll('button[data-s]')].forEach(b=>b.classList.remove('sel'));showPage(u==='vf'?'vf':'form');return;}
+  if(id&&(SC[id]||MODS[id]))u=UNIT_OF(id);            // direcciones viejas (#/base/MKS, #/lab/PBI) siguen funcionando
+  if(!UNITS.includes(u))u={base:'bien',lab:'med'}[u]||'islm';
   if(!id||!(SC[id]||MODS[id])||UNIT_OF(id)!==u)id=lastIn[u];
-  lastIn[u]=id;selUnit(u);setTopic(u,(MODS[id]||SC[id]).name);
+  lastIn[u]=id;lastP[PART_OF(u)]=`#/${u}/${id}`;selUnit(u);setTopic(u,(MODS[id]||SC[id]).name);
   [...$('top').querySelectorAll('button[data-s]')].forEach(b=>b.classList.toggle('sel',b.dataset.s===id));
   if(MODS[id]){showPage('mods');if(!MOD||MOD.id!==id)loadMod(id);else document.title='MacroLAB';return;}
   showPage('app');
   if(id!==SID||!SCN)setScenario(id);else document.title='MacroLAB';
 }
 addEventListener('hashchange',route);
-[...$('units').children].forEach(b=>b.onclick=()=>{const u=b.dataset.u;location.hash=u==='vf'?'#/vf':`#/${u}/${lastIn[u]}`;});
+[...$('units').children].forEach(b=>b.onclick=()=>{location.hash=lastP[b.dataset.p];});
 [...$('top').querySelectorAll('button[data-s]')].forEach(b=>b.onclick=()=>{location.hash=`#/${UNIT_OF(b.dataset.s)}/${b.dataset.s}`;});
 
 function goto(k){if(typeof hideInfo==='function')hideInfo();step=Math.max(0,Math.min(NSTEP(),k));started=0;gb=SCN.B[step];anim=false;u=0;zt=0;zrun=false;autoHold=0;paused=false;buildPanel();
@@ -1640,7 +1652,7 @@ $('bReset').onclick=()=>{auto=false;goto(0);};
 $('bPlay').onclick=()=>{auto=true;paused=false;autoHold=AUTOHOLD-0.4;};
 $('bPause').onclick=()=>{auto=false;paused=true;};
 document.addEventListener('keydown',e=>{
-  if(!$('vf').hidden)return;
+  if(!$('vf').hidden||!$('formp').hidden)return;
   if(!$('mods').hidden){modKey(e);return;}
   if(e.key==='Escape'){if(!$('info').hidden)hideInfo();else closeZoom();return;}
   if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
@@ -2310,14 +2322,50 @@ VF.push(...[
   a:'<b>Por la tasa de interés</b> (economía cerrada): con LM vertical (h = 0) u OA clásica, la tasa sube hasta que la <b>inversión</b> cae lo mismo que subió G. <b>Por el tipo de cambio</b> (Mundell-Fleming con TC flexible): la tasa termina en i*, pero entran capitales, el peso se aprecia y las <b>exportaciones netas</b> caen lo mismo que subió G. En los dos hay crowding out total, pero lo que cae es distinto: I en uno, NX en el otro.'},
  {q:'Una política monetaria contractiva no cambia Y. Un alumno lo explica en una economía abierta y otro en una cerrada. ¿Qué mecanismos usan?',
   a:'<b>Abierta (Mundell-Fleming con TC fijo):</b> M ↓ sube i por encima de i*, entran capitales y el BC compra dólares para que el peso no se aprecie; al pagarlos emite pesos y M vuelve a su nivel. Y no cambia y el BC gana reservas. <b>Cerrada:</b> con b = 0 la tasa sube pero la inversión no reacciona; o con OA clásica P baja en la misma proporción que M, así que M/P no cambia (neutralidad).'},
- {q:'Un compañero dice: «con tipo de cambio flexible, una política monetaria contractiva no mueve Y, porque la tasa vuelve a i*». ¿Qué le contestás?',
-  a:'Que la tasa vuelve a i*, pero <b>Y no vuelve</b>. M ↓ corre la LM a la izquierda; con i &gt; i* entran capitales, el peso se aprecia, caen las NX y la IS se corre a la izquierda hasta llegar a i*. El final está donde la LM nueva corta la BP: con <b>menos Y</b>. Con TC flexible la política monetaria es muy efectiva; la que no mueve Y es la <b>fiscal</b>.'},
+ {q:'Un estudiante grafica una política monetaria contractiva con tipo de cambio flexible en Mundell-Fleming y concluye que Y no cambia. Otro llega al mismo resultado por un mecanismo totalmente distinto. ¿Cuáles pueden ser los dos mecanismos?',
+  a:'En el caso normal, Y <b>sí</b> cae: sube i, entran capitales, se aprecia el peso y caen las NX. Para que Y no cambie tiene que bloquearse algún paso. <b>Mecanismo 1, trampa de liquidez:</b> en el tramo horizontal de la LM la contracción no logra subir la tasa; sin cambio de i no entran capitales, e no se mueve, las NX no cambian e Y queda igual. Se corta en la tasa. <b>Mecanismo 2, el BC defiende el tipo de cambio</b> (flotación administrada o fijo de hecho): la suba de i atrae capitales y el BC compra dólares para que el peso no se aprecie; al pagarlos emite pesos y la LM vuelve a su lugar. Se corta en el tipo de cambio: la oferta monetaria pasa a depender de los flujos de capital.'},
  {q:'Después de un aumento de G, la tasa de interés no cambió. Dos alumnos lo explican de forma distinta. ¿Qué mecanismos pueden ser?',
   a:'<b>Acomodación monetaria:</b> el BC aumenta M justo lo necesario para que la LM se corra igual que la IS; Y sube con el multiplicador completo α·ΔG. <b>Trampa de liquidez:</b> la LM es horizontal y la tasa no sube aunque aumente la demanda de dinero. <b>Mundell-Fleming con perfecta movilidad:</b> en cualquier régimen la tasa termina en i* (con TC fijo además sube Y; con flexible, no).'},
  {q:'¿Se puede aumentar Y sin que suba la tasa de interés? ¿Qué costo tiene?',
   a:'<b>Sí.</b> Con una política fiscal expansiva <b>acomodada</b> por una monetaria expansiva: la LM se corre lo mismo que la IS, Δ(M/P) = α·k·ΔG. No hay crowding out y ΔY = α·ΔG. (También con una política monetaria expansiva sola, que baja la tasa.) El costo: la DA crece más, así que hay más presión sobre los precios; y si el gasto se financia con emisión, más riesgo de inflación.'}
 ].map(o=>({t:'raz',o:'R',open:true,...o})));
-const VFT={all:'Todas',raz:'Para razonar',comb:'Combinadas',ext:'Casos extremos',mec:'Mecanismo y curvas',oada:'OA-DA y Phillips',mf:'Mundell-Fleming'};
+VF.push(
+ {t:'ext',o:'S',ok:true,q:'En el modelo IS-LM, si la política monetaria es completamente ineficaz para modificar el producto, entonces la política fiscal es completamente eficaz (sin crowding out).',
+  j:'En IS-LM la monetaria es totalmente ineficaz en dos casos y en los dos la fiscal no tiene crowding out. Trampa de liquidez (LM horizontal): la tasa no baja con M y tampoco sube con G. b = 0 (IS vertical): la tasa cambia pero la inversión no responde, ni para subir ni para bajar. En los dos, ΔY = α·ΔG.'},
+ {t:'mf',o:'S',ok:true,q:'En Mundell-Fleming con perfecta movilidad de capitales y tipo de cambio flexible, una entrada masiva de capitales tiende a apreciar la moneda y a reducir las exportaciones netas.',
+  j:'Entran dólares y el BC no interviene: el tipo de cambio baja (apreciación). Los bienes locales se encarecen para el mundo: caen las exportaciones, suben las importaciones y bajan las NX, así que la IS se corre a la izquierda.'},
+ {t:'oada',o:'S',ok:true,q:'Una economía con inflación y desempleo crecientes al mismo tiempo no puede explicarse con un movimiento a lo largo de la curva de Phillips de corto plazo.',
+  j:'Sobre una misma curva de corto plazo, inflación y desempleo van en sentidos opuestos. Que suban los dos (estanflación) requiere que la curva se desplace hacia arriba, por un shock de oferta negativo o por más inflación esperada.'});
+/* ---------- simulacro de parcial: misma estructura que el parcial, con otros casos ---------- */
+VF.push(...[
+ {q:'<b>Punto 1 · IS-LM.</b> Un legislador afirma: «Aumentar el gasto público siempre aumenta el producto». i. Explicá con IS-LM el mecanismo por el cual un aumento de G aumenta Y.',
+  a:'G ↑ ⇒ sube la DA ⇒ la IS se corre a la derecha. Las empresas producen más (multiplicador) ⇒ sube Y. Con más Y sube la demanda de dinero (motivo transacción); con M/P fijo, la gente vende bonos, baja su precio y <b>sube la tasa</b>. La tasa más alta reduce la inversión (crowding out parcial), así que Y sube menos que α·ΔG.'},
+ {q:'<b>Punto 1 · IS-LM.</b> ii. ¿Es siempre así? Identificá un caso en el que Y no aumente y explicá qué bloquea el mecanismo.',
+  a:'No. Con <b>LM vertical (h = 0)</b> la demanda de dinero no depende de la tasa: para que la gente se conforme con la misma M/P, Y no puede cambiar. La tasa sube hasta que la inversión cae exactamente lo que subió G: <b>crowding out total</b>. (Fuera de IS-LM, con la OA vertical en el largo plazo, pasa lo mismo.)'},
+ {q:'<b>Punto 1 · IS-LM.</b> iii. ¿En qué casos la política fiscal tiene su máxima eficacia? ¿Qué podría hacer el Banco Central para ayudar?',
+  a:'Sin crowding out: <b>trampa de liquidez</b> (la tasa no sube) o <b>b = 0</b> (la inversión no reacciona a la tasa). En los dos ΔY = α·ΔG. El BC puede <b>acomodar</b>: emitir lo justo para que la tasa no suba, Δ(M/P) = α·k·ΔG.'},
+ {q:'<b>Punto 2 · OA-DA.</b> Una economía en pleno empleo aumenta la cantidad de dinero. Titular A: «La emisión reactivó la economía». Titular B: «La emisión solo trajo inflación». i. ¿Pueden ser correctos los dos?',
+  a:'Describen <b>plazos distintos</b>. A, en el corto o mediano plazo: con salarios nominales todavía fijos, la DA se corre a la derecha, sube P, cae el salario real y las empresas producen más (Y &gt; Ȳ). B, en el largo plazo: los salarios se ajustan, la OA de corto plazo sube y Y vuelve a Ȳ con un nivel de precios más alto. No pueden ser verdad en el mismo momento.'},
+ {q:'<b>Punto 2 · OA-DA.</b> ii. Describí el ajuste completo hasta el largo plazo. ¿Qué pasa con los salarios, con M/P y con la tasa de interés?',
+  a:'Impacto: M ↑ ⇒ DA a la derecha ⇒ Y ↑ y P ↑ sobre la OA de corto plazo. Con poco desempleo los trabajadores consiguen <b>salarios nominales más altos</b> ⇒ suben los costos ⇒ la OA de corto plazo sube ⇒ P sigue subiendo, M/P baja, la tasa sube y Y baja. Termina cuando Y = Ȳ. Como P subió en la misma proporción que M, <b>M/P y la tasa vuelven a su valor inicial</b>: el dinero es neutral en el largo plazo (a diferencia de una política fiscal, donde la tasa queda más alta).'},
+ {q:'<b>Punto 3 · Mundell-Fleming.</b> Una economía pequeña con tipo de cambio flexible y perfecta movilidad de capitales aumenta el gasto público. i. Paso a paso en IS-LM-BP: ¿logra aumentar el producto?',
+  a:'IS a la derecha ⇒ sube i por encima de i* ⇒ <b>entran capitales</b> ⇒ se ofrecen dólares y el peso se <b>aprecia</b> (e ↓) ⇒ los bienes locales se encarecen ⇒ caen las NX ⇒ la IS vuelve a la izquierda. Sigue hasta que i = i*. <b>Y no cambia</b>: la política fiscal es inefectiva con tipo de cambio flexible.'},
+ {q:'<b>Punto 3 · Mundell-Fleming.</b> ii. ¿Cambiaría el resultado con tipo de cambio fijo? iii. En el caso flexible, ¿qué pasó con la composición de la demanda?',
+  a:'ii. Sí. Con TC fijo, cuando entran capitales el BC compra los dólares para que el peso no se aprecie y emite pesos: M ↑ ⇒ LM a la derecha hasta i*. <b>Y sube con el multiplicador completo</b> y el BC gana reservas. iii. En el caso flexible, G subió y las <b>NX cayeron lo mismo</b>: como Y e i no cambian, C e I tampoco. Es un crowding out por el lado del comercio exterior.'},
+ {q:'<b>Punto 4 · Breves.</b> i. Dos economías aplican la misma política monetaria expansiva. En A el producto sube mucho; en B, casi nada. ¿Qué diferencia en las curvas IS y LM lo explica?',
+  a:'En B la tasa baja poco o la inversión casi no responde: <b>h alta</b> (LM plana; en el extremo, trampa de liquidez) o <b>b baja</b> (IS empinada; en el extremo, b = 0). En A pasa lo contrario: h baja (la tasa baja mucho) y b alta (la inversión responde mucho).'},
+ {q:'<b>Punto 4 · Breves.</b> ii. Con la OA vertical, ¿por qué una expansión monetaria no cambia la tasa de interés en el largo plazo y una fiscal sí?',
+  a:'Monetaria: P sube en la misma proporción que M, así que M/P vuelve a su valor y la LM a su lugar: la tasa no cambia. Fiscal: la DA sube por más gasto; P sube con M fijo, entonces M/P baja, la LM se corre a la izquierda y <b>la tasa sube</b> hasta que la inversión cae lo mismo que subió G.'},
+ {q:'<b>Punto 4 · Breves.</b> iii. ¿Por qué un shock de oferta negativo pone al gobierno ante un dilema y un shock de demanda negativo no? (sin fórmulas)',
+  a:'Con un shock de demanda, Y y P caen juntos: una política expansiva recupera los dos. Con un shock de oferta negativo, <b>Y cae y P sube</b>: si el gobierno expande para recuperar Y, los precios suben todavía más; si contrae para frenar los precios, Y cae todavía más. Cualquier camino tiene un costo.'}
+].map(o=>({t:'sim',o:'R',open:true,...o})),
+ {t:'sim',o:'R',ok:true,q:'<b>Punto 5 · V/F.</b> En IS-LM, si la política fiscal es completamente ineficaz para modificar el producto, la política monetaria es plenamente eficaz.',
+  j:'Verdadero. La fiscal no mueve Y cuando la LM es vertical (h = 0): ahí la monetaria tiene todo su efecto, ΔY = Δ(M/P)/k. (También con la IS horizontal, b → ∞, la fiscal no mueve Y y la monetaria sí.)'},
+ {t:'sim',o:'R',ok:true,q:'<b>Punto 5 · V/F.</b> Con tipo de cambio fijo y perfecta movilidad de capitales, una salida masiva de capitales obliga al Banco Central a vender reservas, y eso reduce la cantidad de dinero.',
+  j:'Verdadero. Para que el peso no se deprecie, el BC vende dólares; los pesos que recibe salen de circulación, así que M baja y la LM se corre a la izquierda.'},
+ {t:'sim',o:'R',ok:true,q:'<b>Punto 5 · V/F.</b> Una suba de la inflación esperada desplaza hacia arriba la curva de Phillips de corto plazo, pero no mueve la de largo plazo.',
+  j:'Verdadero. La de corto plazo depende de πᵉ: con más inflación esperada, hay más inflación para cada desempleo. La de largo plazo es vertical en u* y no depende de las expectativas.'});
+const VFT={all:'Todas',raz:'Para razonar',sim:'Simulacro de parcial',comb:'Combinadas',ext:'Casos extremos',mec:'Mecanismo y curvas',oada:'OA-DA y Phillips',mf:'Mundell-Fleming'};
 const VA={};let vfTema='all',vfOrig='all',vfOrder=VF.map((_,k)=>k);
 let vfSent=false;
 const vfVis=()=>vfOrder.filter(k=>vfTema==='all'||VF[k].t===vfTema);
@@ -2331,7 +2379,7 @@ function vfCount(){const vis=vfVis(),tf=vis.filter(k=>!VF[k].open),op=vis.length
 function vfRender(){
   const box=$('vfList');box.innerHTML='';const vis=vfVis();
   vis.forEach((k,n)=>{const v=VF[k],a=VA[k],c=document.createElement('div');
-    const head=`<div class="vfh"><span class="num">${n+1}</span><span class="chip${v.open?' raz':''}">${VFT[v.t]}</span></div><div class="vfq">${v.q}</div>`;
+    const head=`<div class="vfh"><span class="num">${n+1}</span><span class="chip${v.t==='sim'?' sim':v.open?' raz':''}">${VFT[v.t]}</span></div><div class="vfq">${v.q}</div>`;
     if(v.open){c.className='vf open';
       c.innerHTML=head+(vfSent?`<div class="vfmine"><span>Tu respuesta</span>${vfHas(k)?vfEsc(a):'<i>(sin responder)</i>'}</div><div class="vfj"><b>Respuesta modelo:</b> ${v.a}</div>`
         :`<textarea class="vfta" data-t="${k}" rows="3" placeholder="Escribí tu razonamiento. La respuesta modelo aparece al enviar.">${vfEsc(a||'')}</textarea>`);}
@@ -3203,6 +3251,69 @@ const CALC={unit:'islm',name:'Calculadora IS-LM',vb:N=>N?'0 0 640 600':'0 0 760 
     rg:XH('Renta-gasto',['Lo que daría el modelo simple con la tasa fija: Y₀ + α·ΔG.','La distancia hasta E₁ es el crowding out.'])}};
 
 Object.assign(MODS,{ACO,PMX,CALC});
+
+/* =========================================================
+   TEMAS POR PARCIAL y FORMULARIO
+   ========================================================= */
+// cada módulo va al tema donde se estudia (las rutas viejas se redirigen solas)
+[['PBI','med'],['IPC','med'],['LOR','med'],['MKS','bien'],['DIS','bien'],['DLM','din'],['PHI','phi'],['CALC','est'],['ACO','islm'],['PMX','islm']].forEach(([id,u])=>{if(MODS[id])MODS[id].unit=u;});
+
+const FORMS=[
+ {g:'Medir la economía',it:[
+  {n:'PBI por el método del gasto',f:'PBI = C + I + G + (X − M)',v:'C consumo · I inversión · G gasto público · X exportaciones · M importaciones',u:'Suma lo que se gasta en bienes y servicios finales producidos en el país.',go:'PBI'},
+  {n:'PBI por el valor agregado',f:'PBI = Σ VA = Σ (valor de la producción − consumo intermedio)',v:'VA: lo que agrega cada etapa o sector',u:'Evita contar dos veces los insumos: cada etapa suma solo lo que agrega.'},
+  {n:'PBI por el método del ingreso',f:'PBI = remuneración del trabajo + excedente bruto de explotación + impuestos indirectos netos de subsidios',u:'Suma lo que cobran los factores que participaron en la producción.'},
+  {n:'PBI y PNB',f:'PNB = PBI + rentas netas de factores del exterior',v:'Rentas netas: lo que cobran los residentes por factores en el exterior, menos lo que cobran los extranjeros por factores en el país',u:'El PBI mira dónde se produce; el PNB, de quién son los factores.'},
+  {n:'PBI real',f:'PBI real_t = Σ p_base · q_t',v:'p_base precios del año base · q_t cantidades del año t',u:'Deja fijos los precios: solo cambia si cambian las cantidades.',go:'PBI'},
+  {n:'Deflactor del PBI',f:'Deflactor_t = PBI nominal_t / PBI real_t × 100',u:'Mide cuánto subieron, en promedio, los precios de lo que se produce.',go:'PBI'},
+  {n:'Índice de precios al consumidor',f:'IPC_t = Σ p_t · q_base / Σ p_base · q_base × 100',v:'q_base: canasta fija del período base',u:'Sigue lo que cuesta una canasta fija de consumo.',go:'IPC'},
+  {n:'Tasa de inflación',f:'π = (IPC_t − IPC_t−1) / IPC_t−1 × 100',u:'Cuánto subió el nivel de precios entre dos períodos, en %.',go:'IPC'},
+  {n:'Tasas del mercado de trabajo',f:'actividad = PEA / población · empleo = ocupados / población · desocupación = desocupados / PEA',v:'PEA (población económicamente activa) = ocupados + desocupados que buscan trabajo',u:'La desocupación se mide sobre la PEA, no sobre toda la población.'},
+  {n:'Coeficiente de Gini',f:'Gini = A / (A + B)',v:'A: área entre la diagonal y la curva de Lorenz · B: área debajo de la curva',u:'0 = igualdad perfecta; 1 = desigualdad máxima.',go:'LOR'},
+  {n:'Las tres brechas',f:'I = S + (T − G) + (M − X)',v:'S ahorro privado · T − G ahorro público · M − X ahorro del resto del mundo',u:'La inversión se financia con ahorro privado, público o externo.'}]},
+ {g:'Mercado de bienes',it:[
+  {n:'Consumo',f:'C = C₀ + c · Yd, con Yd = Y − T₀ − t·Y + TR₀',v:'C₀ consumo autónomo · c propensión marginal a consumir (0 < c < 1) · Yd ingreso disponible · T₀ impuestos fijos · t alícuota · TR₀ transferencias',go:'MKS'},
+  {n:'Inversión',f:'I = I₀ − b · i',v:'I₀ inversión autónoma · b sensibilidad de la inversión a la tasa',u:'Con la tasa más alta se invierte menos.',go:'DIS'},
+  {n:'Demanda agregada',f:'DA = A₀ − b·i + c(1 − t)·Y, con A₀ = C₀ − c·T₀ + c·TR₀ + I₀ + G',v:'A₀ gasto autónomo: lo que no depende de Y ni de i',go:'MKS'},
+  {n:'Multiplicador',f:'α = 1 / (1 − c(1 − t))',u:'Cuánto cambia Y por cada peso de gasto autónomo, con la tasa fija.',go:'MKS'},
+  {n:'Equilibrio del mercado de bienes',f:'Y = DA  ⇒  Y = α · (A₀ − b·i)',u:'En el modelo keynesiano simple la tasa está fija, así que b·i es una constante.',go:'MKS'},
+  {n:'Multiplicadores de G, T y TR',f:'ΔY/ΔG = α · ΔY/ΔT₀ = −c·α · ΔY/ΔTR₀ = c·α',u:'Con t = 0, si G y T₀ suben lo mismo (presupuesto equilibrado), Y sube exactamente eso: el multiplicador es 1.',go:'MKS'},
+  {n:'Curva IS',f:'i = A₀/b − Y/(α·b)',u:'Pares (Y, i) que equilibran el mercado de bienes. Pendiente: −1/(α·b).',go:'DIS'}]},
+ {g:'Dinero',it:[
+  {n:'Oferta monetaria y multiplicador bancario',f:'M = mb · BM, con mb = (e + 1) / (e + r)',v:'BM base monetaria · e efectivo / depósitos · r encajes / depósitos',u:'Los bancos prestan parte de los depósitos y así multiplican la base.'},
+  {n:'Demanda de dinero',f:'L = k·Y − h·i',v:'k sensibilidad al ingreso (motivo transacción) · h sensibilidad a la tasa (motivo especulación)',go:'DLM'},
+  {n:'Curva LM',f:'M/P = k·Y − h·i  ⇒  i = (k/h)·Y − (M/P)/h',u:'Pares (Y, i) que equilibran el mercado de dinero. Pendiente: k/h.',go:'DLM'},
+  {n:'Teoría cuantitativa',f:'M · V = P · Y',v:'V velocidad de circulación del dinero',u:'Con V e Y fijos, si M sube, P sube en la misma proporción (neutralidad del dinero).'}]},
+ {g:'IS-LM',it:[
+  {n:'Equilibrio IS-LM',f:'Y = (h·α·A₀ + α·b·M/P) / (h + k·α·b)',u:'Sale de igualar la IS y la LM. La tasa se obtiene después con la LM.',go:'CALC'},
+  {n:'Multiplicadores en IS-LM',f:'fiscal = α·h / (h + k·α·b) · monetario = α·b / (h + k·α·b)',u:'El fiscal es menor que α por el crowding out.',go:'CALC'},
+  {n:'Crowding out',f:'crowding out = α·ΔG − ΔY, con ΔI = −b·Δi',u:'Lo que Y deja de subir porque la tasa sube y cae la inversión.',go:'FE'},
+  {n:'Acomodación monetaria',f:'Δ(M/P) = α · k · ΔG',u:'Emisión necesaria para que la tasa no cambie cuando sube G. Entonces ΔY = α·ΔG.',go:'ACO'}]},
+ {g:'OA-DA',it:[
+  {n:'Demanda de trabajo',f:'PMgL = w / P',v:'PMgL producto marginal del trabajo · w salario nominal · w/P salario real',u:'Las empresas contratan hasta que lo que produce el último trabajador iguala el salario real.',go:'ODLAB'},
+  {n:'Producción',f:'Y = F(K̄, L)  ·  largo plazo: Y = Ȳ',v:'K̄ capital fijo · Ȳ producto potencial (también Y* o Yp)',u:'En el largo plazo los salarios se ajustan y el producto vuelve a su potencial: la OA es vertical.',go:'ODLAB'},
+  {n:'Saldos reales',f:'M/P',u:'Si P sube con M fijo, M/P baja y la LM se corre a la izquierda: por eso la DA tiene pendiente negativa.',go:'ODDA'}]},
+ {g:'Curva de Phillips',it:[
+  {n:'Phillips con expectativas',f:'π = πᵉ − ε · (u − u*)',v:'πᵉ inflación esperada · u* desempleo natural · ε cuánto reacciona la inflación al desempleo',u:'Si u < u*, la inflación supera a la esperada. Un shock de oferta o más πᵉ desplazan la curva hacia arriba.',go:'PHI'},
+  {n:'Largo plazo',f:'π = πᵉ  ⇒  u = u*',u:'Sin sorpresas, el desempleo vuelve a u* con cualquier inflación: la CPLP es vertical.',go:'PHI'}]},
+ {g:'Economía abierta',it:[
+  {n:'Tipo de cambio real',f:'rer = e · P* / P',v:'e pesos por dólar · P* precios del resto del mundo · P precios locales',u:'Si rer sube, los bienes locales se abaratan para el mundo.'},
+  {n:'Exportaciones netas',f:'NX = NX₀ + x·rer − m·Y',v:'x sensibilidad al tipo de cambio real · m propensión a importar',u:'Suben con el tipo de cambio real y bajan con el ingreso (más importaciones).'},
+  {n:'Multiplicador en economía abierta',f:'α = 1 / (1 − c(1 − t) + m)',u:'Es menor que en economía cerrada: parte de cada ronda se gasta en importaciones.'},
+  {n:'BP con perfecta movilidad de capitales',f:'i = i*',u:'Si i ≠ i*, entran o salen capitales sin límite: el equilibrio final siempre está sobre la BP.',go:'MFI'}]}];
+let fTema='all';
+const fNorm=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const fSub=t=>String(t).replace(/_([A-Za-z0-9]+(?:−1)?)/g,'<sub>$1</sub>');   // p_base → p con subíndice
+function formRender(){const q=fNorm($('fq').value.trim());let html='',n=0;
+  FORMS.forEach(gr=>{if(fTema!=='all'&&gr.g!==fTema)return;
+    const its=gr.it.filter(o=>!q||fNorm([o.n,o.f,o.v,o.u,gr.g].join(' ')).includes(q));if(!its.length)return;n+=its.length;
+    html+=`<div class="fgrp">${gr.g}</div><div class="fgrid">`+its.map(o=>`<div class="fcard"><h3>${o.n}</h3><div class="ff">${fSub(o.f)}</div>${o.v?`<div class="fv">${fSub(o.v)}</div>`:''}${o.u?`<div class="fu">${o.u}</div>`:''}${o.go?`<button class="go" data-goto="${o.go}">Ver en el gráfico →</button>`:''}</div>`).join('')+'</div>';});
+  $('fList').innerHTML=html||'<p class="fnone">No hay fórmulas con esa búsqueda.</p>';}
+(function formInit(){const el=$('fTemas');el.innerHTML=['all',...FORMS.map(g=>g.g)].map(g=>`<button data-f="${g}" class="${g==='all'?'sel':''}">${g==='all'?'Todas':g}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;fTema=b.dataset.f;[...el.children].forEach(x=>x.classList.toggle('sel',x===b));formRender();};
+  $('fq').oninput=formRender;
+  $('fList').onclick=e=>{const b=e.target.closest('[data-goto]');if(!b)return;const id=b.dataset.goto;location.hash=`#/${UNIT_OF(id)}/${id}`;};
+  formRender();})();
 
 // altura real del encabezado (puede ocupar uno o dos renglones) para que los gráficos entren en pantalla
 const fitTop=()=>document.documentElement.style.setProperty('--top',$('top').offsetHeight+'px');
