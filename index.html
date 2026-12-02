@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MacroLAB</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231b1b1b'/><path d='M14 12v38h38' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/><path d='M19 18c6 14 14 22 29 26' fill='none' stroke='%23e0484f' stroke-width='5' stroke-linecap='round'/><path d='M19 44c9-3 19-11 28-27' fill='none' stroke='%2334c26a' stroke-width='5' stroke-linecap='round'/><circle cx='31.5' cy='35' r='4.5' fill='%23fff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
@@ -291,6 +292,14 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
 .vfb button.pick{background:var(--ink);color:#fff;border-color:var(--ink);opacity:1}
 .vfb .hint{font-size:12.5px;color:#8a919d;margin-left:4px}
 .vfb .res{font-size:14px;margin-left:4px}
+.vfh .num{font-size:12px;font-weight:800;color:#8a919d;min-width:1.4em}
+.vf.skip{border-color:#e6cf86;background:#fffbef}
+.vfbar{position:sticky;bottom:10px;z-index:4;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px;padding:10px 12px 10px 16px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid #e4e7ec;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.1)}
+.vfbt{margin-right:auto;font-size:14.5px;color:#3b4250}
+.vfbar button{font-size:14.5px;font-weight:700;padding:9px 16px;border-radius:10px}
+.vfbar button.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.vfbar button.pri:hover:not(:disabled){background:#333}
+@media (max-width:760px){.vfbar{padding:10px}.vfbt{flex-basis:100%;margin:0 0 2px}.vfbar button{flex:1;font-size:14px;padding:9px 10px}}
 .vf.ok .res{color:#0d5e27}.vf.bad .res{color:#8e1b1f}
 .vfj{font-size:14.5px;color:#3b4250;border-top:1px dashed #d5d9e0;padding-top:8px}
 @media (max-width:700px){.vfgrid{grid-template-columns:1fr}}
@@ -472,7 +481,7 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
   <div class="vfhead">
     <div>
       <h1>Preguntas Verdadero / Falso</h1>
-      <p class="intro">Afirmaciones para responder Verdadero o Falso, agrupadas por tema. Antes de elegir, pensá la justificación: lo importante es poder explicar <b>por qué</b>. Al responder aparece la explicación.</p>
+      <p class="intro">Afirmaciones para responder Verdadero o Falso, agrupadas por tema. Antes de elegir, pensá la justificación: lo importante es poder explicar <b>por qué</b>. Respondé todas y al final apretá <b>Enviar respuestas</b>: ahí aparece la corrección con la explicación de cada una.</p>
     </div>
     <div class="vfscore" id="vfScore"></div>
   </div>
@@ -481,6 +490,7 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
     <button id="vfShuffle">⤨ Mezclar</button><button id="vfReset">Borrar respuestas</button>
   </div>
   <div class="vfgrid" id="vfList"></div>
+  <div class="vfbar"><span class="vfbt" id="vfBarTxt"></span><button id="vfCopy" title="Copia las preguntas y tus respuestas como texto (por ejemplo, para pegárselas a una IA)">Copiar mis respuestas</button><button id="vfSend" class="pri">Enviar respuestas</button></div>
 </section>
 
 <script>
@@ -1475,7 +1485,7 @@ function setScenario(id){
   if(typeof closeZoom==='function'){closeZoom();hideInfo();}
   SID=id;SCN=SC[id];
   [...$('top').querySelectorAll('button[data-s]')].forEach(b=>b.classList.toggle('sel',b.dataset.s===id));
-  $('scn').textContent=SCN.name;document.title=SCN.name+' – MacroLAB';
+  $('scn').textContent=SCN.name;document.title='MacroLAB';
   document.querySelector('.stage').classList.toggle('od',SCN.kind==='OD');document.querySelector('.stage').classList.toggle('lab',!!SCN.labor);
   dotsEl.innerHTML='';
   SCN.steps.forEach((st,k)=>{const b=document.createElement('button');b.textContent=k;b.title=`Paso ${k}: ${st.t}`;
@@ -1490,7 +1500,7 @@ function showPage(p){   // 'app' (escenarios), 'mods' (módulos interactivos) o 
   if(p!=='app'){auto=false;if(typeof closeZoom==='function')closeZoom();}
   if(p!=='mods'&&typeof mUnzoom==='function')mUnzoom();
   if(was!==p&&typeof hideInfo==='function')hideInfo();
-  if(p==='vf'){document.title='Preguntas V/F – MacroLAB';scrollTo(0,0);}
+  if(p==='vf'){document.title='MacroLAB';scrollTo(0,0);}
 }
 function showVF(on){showPage(on?'vf':'app');}
 /* ---------- navegación: unidad → escenario, con dirección propia (#/islm/FE, #/oada/ODF, #/vf) ---------- */
@@ -1509,9 +1519,9 @@ function route(){
   if(!id||!(SC[id]||MODS[id])||UNIT_OF(id)!==u)id=lastIn[u];
   lastIn[u]=id;selUnit(u);
   [...$('top').querySelectorAll('button[data-s]')].forEach(b=>b.classList.toggle('sel',b.dataset.s===id));
-  if(MODS[id]){showPage('mods');if(!MOD||MOD.id!==id)loadMod(id);else document.title=MOD.name+' – MacroLAB';return;}
+  if(MODS[id]){showPage('mods');if(!MOD||MOD.id!==id)loadMod(id);else document.title='MacroLAB';return;}
   showPage('app');
-  if(id!==SID||!SCN)setScenario(id);else document.title=SCN.name+' – MacroLAB';
+  if(id!==SID||!SCN)setScenario(id);else document.title='MacroLAB';
 }
 addEventListener('hashchange',route);
 [...$('units').children].forEach(b=>b.onclick=()=>{const u=b.dataset.u;location.hash=u==='vf'?'#/vf':`#/${u}/${lastIn[u]}`;});
@@ -2215,26 +2225,50 @@ const VF=[
 ];
 const VFT={all:'Todas',comb:'Combinadas',ext:'Casos extremos',mec:'Mecanismo y curvas',oada:'OA-DA y Phillips',mf:'Mundell-Fleming'};
 const VA={};let vfTema='all',vfOrig='all',vfOrder=VF.map((_,k)=>k);
+let vfSent=false;
+const vfVis=()=>vfOrder.filter(k=>vfTema==='all'||VF[k].t===vfTema);
+const vfTF=v=>v?'Verdadero':'Falso';
 function vfRender(){
-  const box=$('vfList');box.innerHTML='';
-  const vis=vfOrder.filter(k=>(vfTema==='all'||VF[k].t===vfTema)&&(vfOrig==='all'||VF[k].o===vfOrig));
-  vis.forEach(k=>{const v=VF[k],a=VA[k],c=document.createElement('div');c.className='vf'+(a==null?'':(a===v.ok?' ok':' bad'));
-    c.innerHTML=`<div class="vfh"><span class="chip">${VFT[v.t]}</span></div>
+  const box=$('vfList');box.innerHTML='';const vis=vfVis();
+  vis.forEach((k,n)=>{const v=VF[k],a=VA[k],c=document.createElement('div');
+    c.className='vf'+(vfSent?(a==null?' skip':(a===v.ok?' ok':' bad')):'');
+    const res=vfSent?(a==null?`<span class="res">Sin responder · es <b>${vfTF(v.ok)}</b></span>`:`<span class="res">${a===v.ok?'✓ Bien':'✗ No'} · es <b>${vfTF(v.ok)}</b></span>`)
+      :(a==null?'<span class="hint">Pensá la justificación antes de elegir</span>':'<span class="hint">Podés cambiarla hasta enviar</span>');
+    c.innerHTML=`<div class="vfh"><span class="num">${n+1}</span><span class="chip">${VFT[v.t]}</span></div>
       <div class="vfq">${v.q}</div>
-      <div class="vfb"><button data-k="${k}" data-v="1"${a!=null?' disabled':''} class="${a===true?'pick':''}">Verdadero</button><button data-k="${k}" data-v="0"${a!=null?' disabled':''} class="${a===false?'pick':''}">Falso</button>
-      ${a==null?'<span class="hint">Pensá la justificación antes de elegir</span>':`<span class="res">${a===v.ok?'✓ Bien':'✗ No'} · es <b>${v.ok?'Verdadero':'Falso'}</b></span>`}</div>
-      ${a==null?'':`<div class="vfj">${v.j}</div>`}`;
+      <div class="vfb"><button data-k="${k}" data-v="1"${vfSent?' disabled':''} class="${a===true?'pick':''}">Verdadero</button><button data-k="${k}" data-v="0"${vfSent?' disabled':''} class="${a===false?'pick':''}">Falso</button>${res}</div>
+      ${vfSent?`<div class="vfj">${v.j}</div>`:''}`;
     box.appendChild(c);});
-  const done=vis.filter(k=>VA[k]!=null),good=done.filter(k=>VA[k]===VF[k].ok);
-  $('vfScore').textContent=`${done.length} de ${vis.length} respondidas · ${good.length} bien`;
+  const done=vis.filter(k=>VA[k]!=null),good=done.filter(k=>VA[k]===VF[k].ok),falt=vis.length-done.length;
+  const txt=vfSent?`Resultado: <b>${good.length} de ${vis.length}</b> bien${falt?` · ${falt} sin responder`:''}`:`Respondiste <b>${done.length} de ${vis.length}</b>`;
+  $('vfScore').innerHTML=txt;$('vfBarTxt').innerHTML=txt+(vfSent?'':' · la corrección aparece al enviar');
+  $('vfSend').textContent=vfSent?'↺ Volver a intentar':'Enviar respuestas';$('vfSend').disabled=!vfSent&&!done.length;
 }
+const vfPlain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim();};
+function vfText(){const vis=vfVis(),done=vis.filter(k=>VA[k]!=null),good=done.filter(k=>VA[k]===VF[k].ok);
+  const L=['MacroLAB · Preguntas Verdadero / Falso',`Tema: ${VFT[vfTema]} · Respondidas: ${done.length} de ${vis.length}`+(vfSent?` · Bien: ${good.length}`:''),
+    vfSent?'Ya envié mis respuestas. Abajo está cada afirmación con mi respuesta, la correcta y la justificación.':'Todavía no envié mis respuestas. Corregime cada una y explicame por qué es verdadera o falsa.',''];
+  vis.forEach((k,n)=>{const v=VF[k],a=VA[k];L.push(`${n+1}. [${VFT[v.t]}] ${vfPlain(v.q)}`);
+    L.push('   Mi respuesta: '+(a==null?'(sin responder)':vfTF(a))+(vfSent?` · Correcta: ${vfTF(v.ok)}${a==null?'':a===v.ok?' ✓':' ✗'}`:''));
+    if(vfSent)L.push('   Justificación: '+vfPlain(v.j));L.push('');});
+  return L.join('\n');}
+async function vfCopy(){const t=vfText(),b=$('vfCopy');let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true;}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy');}catch(_){}ta.remove();}
+  b.textContent=ok?'✓ Copiado':'No se pudo copiar';setTimeout(()=>{b.textContent='Copiar mis respuestas';},1800);}
 function vfInit(){
   const mk=(id,obj,cur,set)=>{const el=$(id);el.innerHTML=Object.entries(obj).map(([k,l])=>`<button data-f="${k}" class="${k===cur?'sel':''}">${l}</button>`).join('');
     el.onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.f);[...el.children].forEach(x=>x.classList.toggle('sel',x===b));vfRender();};};
   mk('vfTemas',VFT,'all',v=>vfTema=v);
-  $('vfList').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b||b.disabled)return;VA[+b.dataset.k]=b.dataset.v==='1';vfRender();};
+  $('vfList').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b||b.disabled||vfSent)return;const k=+b.dataset.k,v=b.dataset.v==='1';
+    if(VA[k]===v)delete VA[k];else VA[k]=v;vfRender();};   // tocar la misma otra vez la desmarca
   $('vfShuffle').onclick=()=>{for(let i=vfOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[vfOrder[i],vfOrder[j]]=[vfOrder[j],vfOrder[i]];}vfRender();};
-  $('vfReset').onclick=()=>{for(const k in VA)delete VA[k];vfOrder=VF.map((_,k)=>k);vfRender();};
+  $('vfReset').onclick=()=>{for(const k in VA)delete VA[k];vfSent=false;vfOrder=VF.map((_,k)=>k);vfRender();};
+  $('vfSend').onclick=()=>{
+    if(vfSent){for(const k in VA)delete VA[k];vfSent=false;vfRender();scrollTo({top:0,behavior:'smooth'});return;}
+    const falt=vfVis().filter(k=>VA[k]==null).length;
+    if(falt&&!confirm(`Te ${falt===1?'falta 1 afirmación':'faltan '+falt+' afirmaciones'} sin responder. ¿Enviar igual?`))return;
+    vfSent=true;vfRender();scrollTo({top:0,behavior:'smooth'});};
+  $('vfCopy').onclick=vfCopy;
   vfRender();
 }
 vfInit();
@@ -2315,7 +2349,7 @@ function syncCtrls(){if(!MOD)return;
     const out=$('mo_'+o.k);out.textContent=o.f?o.f(MSt):fmt(v,o.d||0)+(o.u||'');out.classList.toggle('chg',Math.abs(v-(MOD.init[o.k]??v))>1e-9);});
   $('mctl').querySelectorAll('input[type=number]').forEach(i=>{if(document.activeElement!==i)i.value=+(+MSt[i.dataset.k]).toFixed(+(i.dataset.d||2));});}
 function loadMod(id){MOD=MODS[id];MOD.id=id;MPICK=null;hideInfo();mUnzoom();
-  $('mscn').textContent=MOD.name;document.title=MOD.name+' – MacroLAB';
+  $('mscn').textContent=MOD.name;document.title='MacroLAB';
   applyVB();MS.setAttribute('aria-label',MOD.name);
   $('mdots').innerHTML='';MOD.steps.forEach((s,k)=>{const b=document.createElement('button');b.textContent=k;b.title=`Paso ${k}: ${s.t}`;b.onclick=()=>mGo(k);$('mdots').appendChild(b);});
   $('mplayt').textContent=(MOD.playT||'').replace(/^Jugá vos · /,'');document.querySelector('.mplay').hidden=!(MOD.ctrls||MOD.table||MOD.btns||MOD.read);buildCtrls();MSt={...MOD.init};mGo(0,true);}
@@ -2548,55 +2582,65 @@ const DLM={unit:'base',name:'Derivar la LM',vb:N=>N?'0 0 530 1110':'0 0 1060 560
 /* =========================================================
    4) CURVA DE PHILLIPS (π = πᵉ − β(u − uₙ) + shock), con uₙ = 6 % y β = 0,8
    ========================================================= */
-const UN=6,BET=.8,phPi=S=>S.pe-BET*(S.u-UN)+S.sh;
+// Curva de Phillips de corto plazo convexa: π = πᵉ + K·(1/u − 1/uₙ) + shock (con uₙ = 6 %, K = 19,2: con u = 4 %, π supera a πᵉ en 1,6 puntos)
+const UN=6,PK=19.2,phGap=u=>PK*(1/u-1/UN),phPi=S=>S.pe+phGap(S.u)+S.sh,phU=(pi,pe,sh)=>{const d=(pi-pe-sh)/PK+1/UN;return d>0?1/d:Infinity;};
 const PHI={unit:'oada',name:'Curva de Phillips',vb:N=>N?'0 0 640 660':'0 0 1000 640',
-  init:{pe:2,u:6,sh:0,pe0:2,sG0:0,sLR:0,marks:[]},
+  init:{pe:2,u:6,sh:0,pe0:2,sG0:0,sLR:1,marks:[]},
   draw(S){const N=MN(),P={x0:90,x1:N?600:930,y0:570,y1:60,X:[0,12],Y:[-2,14]};let s=mAxes(P,'u (%)','π (%)');
     for(let v=0;v<=12;v+=2)s+=`<line x1="${P.x0-6}" y1="${sy(P,v)}" x2="${P.x0}" y2="${sy(P,v)}" stroke="#1b1b1b"/>`+mT(P.x0-12,sy(P,v)+6,v,'small','end','#7a8291');
     for(let v=2;v<=12;v+=2)s+=`<line x1="${sx(P,v)}" y1="${P.y0}" x2="${sx(P,v)}" y2="${P.y0+6}" stroke="#1b1b1b"/>`;
     s+=`<line x1="${P.x0}" y1="${sy(P,0)}" x2="${P.x1}" y2="${sy(P,0)}" stroke="#c9ced6" stroke-dasharray="3 5"/>`;
     s+=mG('un',mT(sx(P,UN),P.y0+28,'uₙ = 6','small','middle',C.blue)+`<circle cx="${sx(P,UN)}" cy="${P.y0}" r="16" class="mhitc"/>`);
-    {const l=mLine(P,[UN,-2],[UN,14],C.purple,{w:3.2});s+=mG('lr',l.s+mT(sx(P,UN)+10,P.y1+16,N?'CP largo plazo':'Phillips de largo plazo','small','start',C.purple),S.sLR);}
-    const f=(pe,sh)=>[[0,pe+BET*UN+sh],[12,pe-BET*6+sh]];
-    if(S.sG0>.01&&Math.abs(S.pe-S.pe0+S.sh)>.05){const l=mLine(P,...f(S.pe0,0),C.blue,{dash:1});s+=mG('sr0',l.s+(l.a?mT(sx(P,l.a[0])+10,sy(P,l.a[1])+28,`antes: πᵉ = ${fmt(S.pe0,1)}`,'small','start',C.blue):''),S.sG0);}
-    {const l=mLine(P,...f(S.pe,S.sh),C.red,{w:3.4});s+=mG('sr',l.s+(l.e?mT(sx(P,l.e[0])-4,sy(P,l.e[1])-12,(N?'CP corto plazo':`Phillips de corto plazo (πᵉ = ${fmt(S.pe,1)}${Math.abs(S.sh)>.05?', con shock':''})`),'small','end',C.red):''));}
+    {const l=mLine(P,[UN,-2],[UN,14],C.purple,{w:3.4});s+=mG('lr',l.s+mT(sx(P,UN)+10,P.y1+16,'CPLP (vertical en uₙ)','small','start',C.purple),S.sLR);}
+    // curva de corto plazo: se muestrea entre la u donde π = 14 y u = 12
+    const curve=(pe,sh)=>{const u0=Math.max(.4,phU(14,pe,sh)),pts=[];for(let k=0;k<=80;k++){const u=u0+(12-u0)*k/80,p=pe+phGap(u)+sh;if(p>=-2)pts.push([u,p]);}return pts;};
+    const path=(pts,col,dash)=>{const d=mPath(P,pts);return `<path d="${d}" class="mcv" stroke="${col}" ${dash?'stroke-dasharray="9 7"':''} stroke-width="${dash?2.6:3.4}"/><path d="${d}" class="mhit"/>`;};
+    const moved=S.sG0>.01&&Math.abs(S.pe+S.sh-S.pe0)>.05;
+    if(moved){const pts=curve(S.pe0,0),e=pts[pts.length-1];s+=mG('sr0',path(pts,C.blue,1)+mT(sx(P,e[0])-4,sy(P,e[1])+26,N?'CPCP anterior':`CPCP anterior (πᵉ = ${fmt(S.pe0,1)} %)`,'small','end',C.blue),S.sG0);
+      // flechas horizontales punteadas: cuánto se corre la curva a la derecha (o izquierda)
+      let a='';[S.pe0+1.6,S.pe0+3.2].forEach(L=>{const u1=phU(L,S.pe0,0),u2=phU(L,S.pe,S.sh);
+        if(isFinite(u1)&&isFinite(u2)&&Math.abs(u2-u1)>.35&&L<=13.5&&u1>=.5&&u2<=11.8){const g=(u2>u1?1:-1)*.18;
+          a+=`<line x1="${sx(P,u1+g)}" y1="${sy(P,L)}" x2="${sx(P,u2-g)}" y2="${sy(P,L)}" stroke="#2b3a67" stroke-width="2.4" stroke-dasharray="3 6" stroke-linecap="round" marker-end="url(#mah)"/>`;}});
+      s+=mG('shift',a+`<rect x="${P.x0}" y="${sy(P,S.pe0+5.6)}" width="${P.x1-P.x0}" height="${sy(P,S.pe0+1)-sy(P,S.pe0+5.6)}" fill="transparent"/>`,S.sG0);}
+    {const pts=curve(S.pe,S.sh),e=pts[pts.length-1];s+=mG('sr',path(pts,C.red)+mT(sx(P,e[0])-4,sy(P,e[1])-12,N?'CPCP':`CPCP (πᵉ = ${fmt(S.pe,1)} %${Math.abs(S.sh)>.05?', con shock':''})`,'small','end',C.red));}
     (S.marks||[]).forEach((m,k)=>{s+=mG('mk'+k,mPt(sx(P,m.u),sy(P,m.p),'#555',1,5.5)+mT(sx(P,m.u)+(m.r?12:-12),sy(P,m.p)+(m.d||-10),m.l,'lab',m.r?'start':'end','#555'));});
     const pi=phPi(S);if(inP(P,S.u,pi))s+=mG('E',mDash(P.x0,sy(P,pi),sx(P,S.u),sy(P,pi),C.orange)+mDash(sx(P,S.u),sy(P,pi),sx(P,S.u),P.y0,C.orange)+mPt(sx(P,S.u),sy(P,pi),C.orange,0,8)
       +mT(sx(P,S.u)+14,sy(P,pi)-14,`π = ${fmt(pi,1)} %`,'lab','start',C.orange));
     return s;},
   read(S){const pi=phPi(S),gap=pi-S.pe;
-    return mStats([{l:'Esperada',v:fmt(S.pe,1)+' %',s:'πᵉ'},{l:'Desempleo',v:fmt(S.u,1)+' %',s:'u (uₙ = 6 %)'},{l:'Inflación',v:fmt(pi,1)+' %',s:'πᵉ − 0,8·(u − uₙ) + shock',hl:1}])
-      +mNote(Math.abs(gap)<.05?'π = πᵉ: nadie se equivoca y no hay motivo para cambiar las expectativas.':gap>0?'π &gt; πᵉ: la inflación sorprendió para arriba ⇒ el próximo período <b>πᵉ sube</b>.':'π &lt; πᵉ: la inflación sorprendió para abajo ⇒ el próximo período <b>πᵉ baja</b>.',Math.abs(gap)<.05?'g':'r');},
-  ctrls:[{k:'pe',l:'πᵉ (inflación esperada)',min:0,max:12,st:.1,d:1,u:' %'},{k:'u',l:'u (desempleo)',min:1,max:11,st:.1,d:1,u:' %'},{k:'sh',l:'Shock de oferta',min:-3,max:5,st:.1,d:1}],
+    return mStats([{l:'Esperada',v:fmt(S.pe,1)+' %',s:'πᵉ'},{l:'Desempleo',v:fmt(S.u,1)+' %',s:'u (uₙ = 6 %)'},{l:'Inflación',v:fmt(pi,1)+' %',s:'πᵉ + efecto de u + shock',hl:1}])
+      +mNote(Math.abs(gap)<.05?'π = πᵉ: nadie se equivoca y no hay motivo para cambiar las expectativas.':gap>0?'π &gt; πᵉ: la inflación sorprendió para arriba ⇒ el próximo período <b>πᵉ sube</b> y la CPCP se corre a la derecha.':'π &lt; πᵉ: la inflación sorprendió para abajo ⇒ el próximo período <b>πᵉ baja</b> y la CPCP se corre a la izquierda.',Math.abs(gap)<.05?'g':'r');},
+  ctrls:[{k:'pe',l:'πᵉ (inflación esperada)',min:0,max:10,st:.1,d:1,u:' %'},{k:'u',l:'u (desempleo)',min:2,max:11,st:.1,d:1,u:' %'},{k:'sh',l:'Shock de oferta',min:-3,max:5,st:.1,d:1}],
   btns:[{l:'⏭ Pasa un período (πᵉ ← π de hoy)',title:'Expectativas adaptativas: se espera la inflación que hubo',set:S=>({pe:+phPi(S).toFixed(2),pe0:S.pe,sG0:1})},
-    {l:'↺ Volver al inicio',set:{pe:2,u:6,sh:0,pe0:2,sG0:0,sLR:0,marks:[]}}],
+    {l:'↺ Volver al inicio',set:{pe:2,u:6,sh:0,pe0:2,sG0:0,sLR:1,marks:[]}}],
   playT:'Jugá vos · probá dejar u en 4 % y apretar «Pasa un período» varias veces',
   steps:[
    {t:'Un menú: inflación o desempleo',set:{},txt:['Históricamente se observó una relación: cuando el <b>desempleo era bajo, la inflación era alta</b>, y al revés.',
-     'Parecía un menú para el gobierno: <b>menos desempleo a cambio de más inflación</b>. Esa es la curva de Phillips de <b>corto plazo</b>.',
-     'En el ejemplo arrancamos en <b>A</b>: u = uₙ = 6 % (desempleo natural) y π = πᵉ = 2 %.']},
-   {t:'Política expansiva',set:{u:4,marks:[{u:6,p:2,l:'A',r:1}]},txt:['El gobierno expande la demanda (<b>G ↑ o M ↑</b>). Las empresas venden más, contratan y los precios suben más rápido.',
-     'Nos movemos <u>sobre</u> la curva: <b>u baja</b> y <b>π sube</b> (en el ejemplo, a 4 % y 3,6 %).',
+     'Parecía un menú para el gobierno: <b>menos desempleo a cambio de más inflación</b>. Esa es la curva de Phillips de <b>corto plazo</b> (<b class="red">CPCP</b>).',
+     'La <b class="purple">CPLP</b> (largo plazo) es vertical en la tasa natural de desempleo <b>uₙ</b>. En el ejemplo arrancamos en <b>A</b>: u = uₙ = 6 % y π = πᵉ = 2 %.']},
+   {t:'Política expansiva: de A a B',set:{u:4,marks:[{u:6,p:2,l:'A',r:1,d:28}]},txt:['El gobierno expande la demanda (<b>G ↑ o M ↑</b>). Las empresas venden más, contratan y los precios suben más rápido.',
+     'Nos movemos <u>sobre</u> la CPCP, de A a <b>B</b>: <b>u baja</b> y <b>π sube</b> (en el ejemplo, a 4 % y 3,6 %).',
      '<span class="tip">Es lo mismo que en OA-DA: la DA se corre a la derecha y P sube sobre la OA de corto plazo.</span>']},
-   {t:'Se ajustan las expectativas',set:{pe:3.6,pe0:2,sG0:1,marks:[{u:6,p:2,l:'A',r:1},{u:4,p:3.6,l:'B'}]},txt:['Los trabajadores notan que la inflación fue 3,6 % y no 2 %. Piden <b>salarios más altos</b>: ahora esperan <b>πᵉ = 3,6 %</b>.',
-     'La curva de corto plazo se <b>desplaza hacia arriba</b>. Para mantener u = 4 % ahora hace falta <b>π = 5,2 %</b>.']},
-   {t:'Si insisten, la inflación se acelera',set:{pe:5.2,pe0:3.6,marks:[{u:6,p:2,l:'A',r:1},{u:4,p:3.6,l:'B'},{u:4,p:5.2,l:'C'}]},txt:['Cada vez que las expectativas se ponen al día, la curva sube otra vez: 3,6 → 5,2 → 6,8 …',
-     'Mantener el desempleo <b>por debajo de uₙ</b> solo se puede con <b>inflación cada vez más alta</b> (aceleracionismo).']},
-   {t:'Largo plazo: la curva es vertical',set:{u:6,sLR:1,marks:[{u:6,p:2,l:'A',r:1},{u:4,p:3.6,l:'B'},{u:4,p:5.2,l:'C'}]},txt:['Cuando la política deja de empujar, el desempleo <b>vuelve a uₙ</b>, pero con más inflación que al principio.',
-     'En el largo plazo no hay menú: la curva de Phillips es <b class="purple">vertical en uₙ</b> (Friedman y Phelps).',
+   {t:'Se ajustan las expectativas: de B a C',set:{pe:3.6,pe0:2,sG0:1,u:6,marks:[{u:6,p:2,l:'A',r:1,d:28},{u:4,p:3.6,l:'B'},{u:6,p:3.6,l:'C',d:-14}]},txt:['Los trabajadores notan que la inflación fue 3,6 % y no 2 %: ahora esperan <b>πᵉ = 3,6 %</b> y piden salarios más altos.',
+     'La CPCP <b>se desplaza a la derecha</b> (las flechas punteadas). Con la misma inflación de B, el desempleo vuelve a <b>uₙ</b>: punto <b>C</b>, sobre la CPLP.',
+     'Resultado: el mismo desempleo que al principio, pero con <b>más inflación</b>.']},
+   {t:'Si insisten, la inflación se acelera',set:{u:4,marks:[{u:6,p:2,l:'A',r:1,d:28},{u:4,p:3.6,l:'B'},{u:6,p:3.6,l:'C',d:-14}]},txt:['Para bajar otra vez el desempleo a 4 % hay que moverse sobre la CPCP nueva: hace falta <b>π = 5,2 %</b>.',
+     'Y cuando las expectativas se pongan al día, la curva se va a correr de nuevo. Mantener u <b>por debajo de uₙ</b> solo se puede con <b>inflación cada vez más alta</b> (aceleracionismo).']},
+   {t:'Largo plazo: la CPLP es vertical',set:{pe:5.2,pe0:3.6,u:6,marks:[{u:6,p:2,l:'A',r:1,d:28},{u:4,p:3.6,l:'B'},{u:6,p:3.6,l:'C',d:-14},{u:4,p:5.2,l:'D'}]},txt:['Las expectativas se ajustan otra vez: la CPCP se corre a la derecha y el desempleo vuelve a <b>uₙ</b>, ahora con π = 5,2 %.',
+     'Los puntos A, C y este último están todos sobre la <b class="purple">CPLP</b>: en el largo plazo no hay menú, el desempleo vuelve a uₙ con cualquier inflación (Friedman y Phelps).',
      '<span class="tip">Es el espejo de la OA de largo plazo, vertical en Ȳ: a la larga la demanda solo mueve precios.</span>']},
-   {t:'Shock de oferta: estanflación',set:{pe:2,pe0:2,u:7,sh:3,sG0:1,marks:[{u:6,p:2,l:'A',r:1}]},txt:['Un <b>shock de oferta</b> (por ejemplo, sube el petróleo) encarece producir: la curva se <b>desplaza hacia arriba</b> sin que cambie la demanda.',
+   {t:'Shock de oferta: estanflación',set:{pe:2,pe0:2,u:7,sh:3,sG0:1,marks:[{u:6,p:2,l:'A',r:1,d:28}]},txt:['Un <b>shock de oferta</b> (por ejemplo, sube el petróleo) encarece producir: la CPCP se <b>desplaza a la derecha / hacia arriba</b> sin que cambie la demanda.',
      'Resultado: <b>más inflación y más desempleo a la vez</b>. Eso es la <b>estanflación</b>, el mismo caso que el shock de oferta de OA-DA.']},
-   {t:'Bajar la inflación cuesta',set:{pe:6,pe0:6,sh:0,u:9,sG0:0,marks:[{u:6,p:6,l:'A',r:1}]},txt:['Si la gente espera <b>πᵉ = 6 %</b>, para bajar la inflación hace falta un tiempo con <b>desempleo por encima de uₙ</b>.',
-     'Con u = 9 %, π baja a 3,6 %. Ese desempleo extra es el <b>costo de la desinflación</b> (tasa de sacrificio).',
-     'Si el Banco Central es <b>creíble</b>, πᵉ baja más rápido y el costo es menor.']}],
-  x:{sr:S=>XH('Curva de Phillips de corto plazo',[`π = πᵉ − 0,8·(u − uₙ)${Math.abs(S.sh)>.05?' + shock':''}, con πᵉ = ${fmt(S.pe,1)} %.`,'Pendiente negativa: con poco desempleo, los salarios y los precios suben más rápido.','Se desplaza hacia arriba si suben las expectativas o hay un shock de oferta.'],C.red),
-    sr0:S=>XH('Curva de corto plazo anterior',[`Con las expectativas anteriores (πᵉ = ${fmt(S.pe0,1)} %) y sin shock.`],C.blue),
-    lr:XH('Curva de Phillips de largo plazo',['Vertical en la tasa natural de desempleo uₙ.','Cuando las expectativas se ajustan (π = πᵉ), el desempleo vuelve a uₙ con cualquier inflación.'],C.purple),
+   {t:'Bajar la inflación cuesta',set:{pe:6,pe0:6,sh:0,u:9,sG0:0,marks:[{u:6,p:6,l:'A',r:1,d:28}]},txt:['Si la gente espera <b>πᵉ = 6 %</b>, para bajar la inflación hace falta un tiempo con <b>desempleo por encima de uₙ</b>.',
+     'En el ejemplo, con u = 9 % la inflación baja solo a 4,9 %: con desempleo alto la curva es más plana, así que bajar la inflación cuesta mucho desempleo (<b>tasa de sacrificio</b>).',
+     'Si el Banco Central es <b>creíble</b>, πᵉ baja más rápido, la curva se corre a la izquierda y el costo es menor.']}],
+  x:{sr:S=>XH('Curva de Phillips de corto plazo (CPCP)',[`Dibujada para πᵉ = ${fmt(S.pe,1)} %${Math.abs(S.sh)>.05?', con un shock de oferta':''}.`,'Pendiente negativa: con poco desempleo, los salarios y los precios suben más rápido.','Es convexa: con desempleo muy bajo, bajarlo un poco más cuesta mucha inflación; con desempleo alto, la inflación casi no baja.','Se corre a la derecha (hacia arriba) si suben las expectativas o hay un shock de oferta.'],C.red),
+    sr0:S=>XH('CPCP anterior',[`Con las expectativas anteriores (πᵉ = ${fmt(S.pe0,1)} %) y sin shock.`],C.blue),
+    shift:XH('Desplazamiento de la CPCP',['Las flechas punteadas muestran cuánto se corrió la curva de corto plazo.','Cada vez que suben las expectativas de inflación, la CPCP se corre a la derecha.'],'#2b3a67'),
+    lr:XH('Curva de Phillips de largo plazo (CPLP)',['Vertical en la tasa natural de desempleo uₙ.','Cuando las expectativas se ajustan (π = πᵉ), el desempleo vuelve a uₙ con cualquier inflación.'],C.purple),
     un:XH('Tasa natural de desempleo (uₙ)',['Es el desempleo que queda cuando la economía produce en Ȳ: friccional y estructural.','No depende de la inflación.'],C.blue),
     E:S=>XH('Situación actual',[`u = ${fmt(S.u,1)} % y π = ${fmt(phPi(S),1)} %.`,S.u<UN-.05?'u por debajo de uₙ ⇒ π mayor que lo esperado.':S.u>UN+.05?'u por encima de uₙ ⇒ π menor que lo esperado.':'u = uₙ ⇒ π = πᵉ (más el shock, si hay).'],C.orange),
-    mk0:XH('Punto marcado',['Un punto por el que ya pasó la economía en este recorrido.']),mk1:XH('Punto marcado',['Un punto por el que ya pasó la economía en este recorrido.']),
-    mk2:XH('Punto marcado',['Un punto por el que ya pasó la economía en este recorrido.'])}};
+    ...Object.fromEntries([0,1,2,3].map(k=>['mk'+k,XH('Punto marcado',['Un punto por el que ya pasó la economía en este recorrido.'])]))}};
 
 /* =========================================================
    5) PBI NOMINAL, REAL Y DEFLACTOR
