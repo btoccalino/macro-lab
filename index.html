@@ -15,19 +15,19 @@ html,body{margin:0;background:#fff;color:var(--ink);font-family:"Inter","Segoe U
 svg text{font-family:inherit}
 
 /* ---------- selector de escenario ---------- */
-.top{position:sticky;top:0;z-index:5;background:#fff;display:grid;grid-template-columns:minmax(130px,1fr) minmax(0,max-content) minmax(130px,1fr);align-items:center;gap:8px 16px;padding:8px 20px 10px;border-bottom:1px solid var(--line)}
-.top .mid{grid-column:2;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
-.brand{grid-column:1;grid-row:1;justify-self:start;font-size:24px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;display:flex;align-items:center}
+.top{position:sticky;top:0;z-index:5;background:#fff;display:flex;align-items:center;gap:14px;padding:8px 20px;border-bottom:1px solid var(--line)}
+
+.brand{flex:none;font-size:22px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;display:flex;align-items:center}
 .brand span{background:var(--green);color:#fff;border-radius:7px;padding:1px 7px 2px;margin-left:3px;font-size:.82em;letter-spacing:.02em}
-.ibtn{grid-column:3;grid-row:1;justify-self:end;width:34px;height:34px;padding:0;border-radius:50%;font:italic 700 18px Georgia,"Times New Roman",serif;border:1.5px solid #cfd4dc;color:#4a5262;background:#fff;line-height:31px}
+.ibtn{flex:none;margin-left:auto;width:34px;height:34px;padding:0;border-radius:50%;font:italic 700 18px Georgia,"Times New Roman",serif;border:1.5px solid #cfd4dc;color:#4a5262;background:#fff;line-height:31px}
 .ibtn[aria-expanded="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .ipop{position:absolute;right:16px;top:calc(100% - 4px);z-index:60;width:min(330px,calc(100vw - 24px));background:#fff;border:1px solid #d5d9e0;border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.16);padding:12px 16px;font-size:14.5px;line-height:1.5;animation:fin .2s ease-out}
 .ipop ul{margin:6px 0 8px;padding-left:18px;display:flex;flex-direction:column;gap:3px}
 .ipop kbd{font:600 12px Inter,system-ui,sans-serif;border:1px solid #cfd4dc;border-bottom-width:2px;border-radius:5px;padding:0 5px;background:#f7f8fa}
 .ipf{font-size:12.5px;color:var(--muted);border-top:1px dashed #d5d9e0;padding-top:6px}
-.units{display:flex;gap:4px;align-self:center;background:#f2f4f7;border-radius:12px;padding:4px}
-.units button{border:0;background:transparent;border-radius:9px;padding:6px 14px;font-size:15px;font-weight:800;text-align:left;line-height:1.15;white-space:nowrap}
-.units button small{display:block;font-size:10.5px;font-weight:600;color:#7a8291}
+.units{display:flex;gap:2px;background:#f2f4f7;border-radius:11px;padding:3px;flex:none}
+.units button{border:0;background:transparent;border-radius:8px;padding:6px 12px;font-size:14.5px;font-weight:800;text-align:left;line-height:1.15;white-space:nowrap}
+.units button small{display:none}
 .units button.sel{background:var(--ink);color:#fff}
 .units button.sel small{color:#cfd3da}
 .units button:hover:not(.sel){background:#e6e9ee}
@@ -36,6 +36,28 @@ svg text{font-family:inherit}
 .stage.od.lab .chain{height:15%;gap:.45em;font-size:1.8cqw}
 .stage.od.lab .chain .legend{display:none}
 .grp{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+/* botón «Índice» con el tema actual */
+.topic{display:flex;align-items:center;gap:8px;min-width:0;max-width:440px;border:1px solid #d5d9e0;border-radius:10px;padding:6px 10px 6px 12px;background:#fff;font-size:14.5px;text-align:left}
+.topic .tl{flex:none;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-right:8px;border-right:1px solid #e1e4ea}
+.topic .tu{display:none;flex:none;font-weight:700;color:var(--muted)}
+.topic b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.topic .car{flex:none;font-size:12px;color:#6f7684;transition:transform .2s}
+.topic[aria-expanded="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.topic[aria-expanded="true"] .car{transform:rotate(180deg)}
+/* índice desplegable (mientras está abierto, el encabezado queda por encima de todo) */
+.idxopen .top{z-index:80}
+.idx{position:absolute;left:0;right:0;top:100%;z-index:55;background:#fff;border-bottom:1px solid #e4e7ec;box-shadow:0 18px 40px rgba(0,0,0,.13);max-height:calc(100vh - var(--top,56px));overflow:auto;animation:fin .18s ease-out}
+.idxin{max-width:1440px;margin:0 auto;padding:14px 20px 20px}
+.idxhd{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.idxhd b{font-size:15px}.idxhd span{font-size:13px;color:var(--muted)}
+.idxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.idx .subs{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:10px;padding:12px 14px 14px;border:1px solid #e6e9ee;border-radius:14px;width:auto;max-width:none;overflow:visible}
+.idx .subs.cur{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.idx h3{margin:0;font-size:16px;font-weight:800;display:flex;flex-direction:column;line-height:1.2}
+.idx h3 small{font-size:11.5px;font-weight:600;color:#7a8291;margin-top:2px}
+.idx .grp{gap:5px}
+.idx .seg{display:flex;flex-wrap:wrap;gap:5px;border:0;border-radius:0;overflow:visible;background:transparent}
+.idx .seg button,.idx .seg button+button{border:1px solid #d5d9e0;border-radius:8px;font-size:13.5px;padding:5px 9px}
 .grp>span{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding-left:2px}
 .seg{display:inline-flex;border:1px solid #cfd4dc;border-radius:9px;overflow:hidden;background:#fff}
 .seg button{font-size:13.5px;font-weight:600;padding:6px 10px;border:0;border-radius:0;white-space:nowrap}
@@ -305,10 +327,11 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
 @media (max-width:700px){.vfgrid{grid-template-columns:1fr}}
 
 @media (max-width:1000px){
-  .top{position:static;grid-template-columns:auto 1fr auto;gap:8px 14px;padding:8px 12px 10px}
+  .top{gap:10px;padding:8px 12px}
   .brand{font-size:20px}
-  .top .mid{align-items:stretch}
-  .units{align-self:center}
+  .units{display:none}
+  .topic{flex:1;max-width:none}
+  .topic .tu{display:inline}
   .app{flex-direction:column;align-items:stretch}
   .stage{width:100%}
   .side{flex:none;height:auto;position:static;font-size:16px}
@@ -320,10 +343,12 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
 /* ---------- celular ---------- */
 @media (max-width:760px){
   .app{padding:8px 8px 96px;gap:12px}
-  .top{grid-template-columns:1fr auto;gap:8px}
-  .brand{font-size:20px;margin:0}
-  .top .mid{grid-column:1/-1;grid-row:2}
-  .ibtn{grid-column:2;width:32px;height:32px;line-height:29px}
+  .brand{font-size:19px;margin:0}
+  .topic .tl{display:none}
+  .topic{padding:6px 10px;font-size:14px}
+  .idxin{padding:12px 12px 16px}
+  .idxgrid{grid-template-columns:1fr}
+  .ibtn{width:32px;height:32px;line-height:29px}
   .ipop{right:8px}
   .mods{padding:8px 8px 40px;gap:12px}
   .mhint{display:block;font-size:12.5px;color:#6f7684;margin-top:6px;text-align:center}
@@ -371,7 +396,6 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
 <body>
 <header class="top" id="top">
   <div class="brand" title="Macroeconomía paso a paso">Macro<span>LAB</span></div>
-  <div class="mid">
   <nav class="units" id="units">
     <button data-u="base">Bases<small>MKS · IS · LM</small></button>
     <button data-u="islm">IS-LM<small>Unidad 5 · precios fijos</small></button>
@@ -380,32 +404,7 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
     <button data-u="lab">Laboratorio<small>PBI · IPC · Lorenz</small></button>
     <button data-u="vf">Preguntas V/F<small>Practicar</small></button>
   </nav>
-  <div class="subs" id="sub-base" hidden>
-    <div class="grp"><span>Mercado de bienes</span><div class="seg"><button data-s="MKS">Modelo keynesiano simple</button><button data-s="DIS">Derivar la IS</button></div></div>
-    <div class="grp"><span>Mercado de dinero</span><div class="seg"><button data-s="DLM">Derivar la LM</button></div></div>
-  </div>
-  <div class="subs" id="sub-islm">
-  <div class="grp"><span>Fiscal</span><div class="seg"><button data-s="FE">G↑ Expansiva</button><button data-s="FC">G↓ Contractiva</button></div></div>
-  <div class="grp"><span>Monetaria</span><div class="seg"><button data-s="ME">M↑ Expansiva</button><button data-s="MC">M↓ Contractiva</button></div></div>
-  <div class="grp"><span>Combinada</span><div class="seg"><button data-s="CEE">G↑ M↑</button><button data-s="CCC">G↓ M↓</button><button data-s="CEC">G↑ M↓</button><button data-s="CCE">G↓ M↑</button></div></div>
-  <div class="grp"><span>Casos extremos</span><div class="seg"><button data-s="XB0" title="IS vertical: la inversión no depende de i">b = 0</button><button data-s="XH0" title="LM vertical: caso clásico">h = 0</button><button data-s="XHI" title="LM horizontal: trampa de liquidez">h → ∞</button></div></div>
-  </div>
-  <div class="subs" id="sub-oada" hidden>
-    <div class="grp"><span>Construir el modelo</span><div class="seg"><button data-s="ODDA">Derivar la DA</button><button data-s="ODLAB">Mercado de trabajo y OA</button></div></div>
-    <div class="grp"><span>Políticas de demanda (con las 3 OA)</span><div class="seg"><button data-s="ODF">Fiscal G↑</button><button data-s="ODM">Monetaria M↑</button></div></div>
-    <div class="grp"><span>Dinámica y shocks</span><div class="seg"><button data-s="ODLP">Ajuste al largo plazo</button><button data-s="ODS">Shock de oferta</button></div></div>
-    <div class="grp"><span>Inflación y desempleo</span><div class="seg"><button data-s="PHI">Curva de Phillips</button></div></div>
-  </div>
-  <div class="subs" id="sub-mf" hidden>
-    <div class="grp"><span>Armar el modelo</span><div class="seg"><button data-s="MFI">IS-LM-BP</button></div></div>
-    <div class="grp"><span>Tipo de cambio flexible</span><div class="seg"><button data-s="MFFM">M↑</button><button data-s="MFFMC">M↓</button><button data-s="MFFG">G↑</button><button data-s="MFFNX">NX₀↑</button></div></div>
-    <div class="grp"><span>Tipo de cambio fijo</span><div class="seg"><button data-s="MFXM">M↑</button><button data-s="MFXG">G↑</button><button data-s="MFXNX">NX₀↑</button><button data-s="MFXDEV">Devaluación</button></div></div>
-  </div>
-  <div class="subs" id="sub-lab" hidden>
-    <div class="grp"><span>Medir la economía</span><div class="seg"><button data-s="PBI">PBI nominal y real</button><button data-s="IPC">Canasta e IPC</button></div></div>
-    <div class="grp"><span>Distribución del ingreso</span><div class="seg"><button data-s="LOR">Curva de Lorenz y Gini</button></div></div>
-  </div>
-  </div>
+  <button class="topic" id="topicBtn" aria-expanded="false" aria-controls="idx" title="Ver todos los temas"><span class="tl">Índice</span><span class="tu" id="topicUnit"></span><b id="topicName"></b><span class="car">▾</span></button>
   <button class="ibtn" id="ibtn" aria-label="Cómo se usa" title="Cómo se usa" aria-expanded="false">i</button>
   <div class="ipop" id="ipop" hidden>
     <b>Cómo se usa</b>
@@ -416,6 +415,40 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
       <li><kbd>Esc</kbd> cierra lo que esté abierto</li>
     </ul>
     <div class="ipf">Subíndices: ₀ inicio · ₁ pico · ₂ final</div>
+  </div>
+  <div class="idx" id="idx" hidden>
+   <div class="idxin">
+    <div class="idxhd"><b>Todos los temas</b><span>Elegí uno para abrirlo</span></div>
+    <div class="idxgrid">
+    <div class="subs" id="sub-base"><h3>Bases<small>MKS · derivar IS y LM</small></h3>
+    <div class="grp"><span>Mercado de bienes</span><div class="seg"><button data-s="MKS">Modelo keynesiano simple</button><button data-s="DIS">Derivar la IS</button></div></div>
+    <div class="grp"><span>Mercado de dinero</span><div class="seg"><button data-s="DLM">Derivar la LM</button></div></div>
+    </div>
+    <div class="subs" id="sub-islm"><h3>IS-LM<small>Unidad 5 · precios fijos</small></h3>
+  <div class="grp"><span>Fiscal</span><div class="seg"><button data-s="FE">G↑ Expansiva</button><button data-s="FC">G↓ Contractiva</button></div></div>
+  <div class="grp"><span>Monetaria</span><div class="seg"><button data-s="ME">M↑ Expansiva</button><button data-s="MC">M↓ Contractiva</button></div></div>
+  <div class="grp"><span>Combinada</span><div class="seg"><button data-s="CEE">G↑ M↑</button><button data-s="CCC">G↓ M↓</button><button data-s="CEC">G↑ M↓</button><button data-s="CCE">G↓ M↑</button></div></div>
+  <div class="grp"><span>Casos extremos</span><div class="seg"><button data-s="XB0" title="IS vertical: la inversión no depende de i">b = 0</button><button data-s="XH0" title="LM vertical: caso clásico">h = 0</button><button data-s="XHI" title="LM horizontal: trampa de liquidez">h → ∞</button></div></div>
+    </div>
+    <div class="subs" id="sub-oada"><h3>OA-DA<small>Unidad 6 · precios flexibles</small></h3>
+    <div class="grp"><span>Construir el modelo</span><div class="seg"><button data-s="ODDA">Derivar la DA</button><button data-s="ODLAB">Mercado de trabajo y OA</button></div></div>
+    <div class="grp"><span>Políticas de demanda (con las 3 OA)</span><div class="seg"><button data-s="ODF">Fiscal G↑</button><button data-s="ODM">Monetaria M↑</button></div></div>
+    <div class="grp"><span>Dinámica y shocks</span><div class="seg"><button data-s="ODLP">Ajuste al largo plazo</button><button data-s="ODS">Shock de oferta</button></div></div>
+    <div class="grp"><span>Inflación y desempleo</span><div class="seg"><button data-s="PHI">Curva de Phillips</button></div></div>
+    </div>
+    <div class="subs" id="sub-mf"><h3>Mundell-Fleming<small>Economía abierta</small></h3>
+    <div class="grp"><span>Armar el modelo</span><div class="seg"><button data-s="MFI">IS-LM-BP</button></div></div>
+    <div class="grp"><span>Tipo de cambio flexible</span><div class="seg"><button data-s="MFFM">M↑</button><button data-s="MFFMC">M↓</button><button data-s="MFFG">G↑</button><button data-s="MFFNX">NX₀↑</button></div></div>
+    <div class="grp"><span>Tipo de cambio fijo</span><div class="seg"><button data-s="MFXM">M↑</button><button data-s="MFXG">G↑</button><button data-s="MFXNX">NX₀↑</button><button data-s="MFXDEV">Devaluación</button></div></div>
+    </div>
+    <div class="subs" id="sub-lab"><h3>Laboratorio<small>PBI · IPC · Lorenz</small></h3>
+    <div class="grp"><span>Medir la economía</span><div class="seg"><button data-s="PBI">PBI nominal y real</button><button data-s="IPC">Canasta e IPC</button></div></div>
+    <div class="grp"><span>Distribución del ingreso</span><div class="seg"><button data-s="LOR">Curva de Lorenz y Gini</button></div></div>
+    </div>
+    <div class="subs" id="sub-vf"><h3>Preguntas V/F<small>Practicar</small></h3><div class="grp"><span>Práctica</span><div class="seg"><button data-go="vf">Verdadero / Falso</button></div></div>
+    </div>
+    </div>
+   </div>
   </div>
 </header>
 
@@ -1507,17 +1540,27 @@ function showVF(on){showPage(on?'vf':'app');}
 const UNITS=['base','islm','oada','mf','lab'];
 const UNIT_OF=id=>MODS[id]?MODS[id].unit:id.startsWith('OD')?'oada':'islm';
 const lastIn={base:'MKS',islm:'FE',oada:'ODDA',mf:'MFI',lab:'PBI'};
+// botón «Índice»: muestra el tema actual y abre la lista completa
+const UNAME={base:'Bases',islm:'IS-LM',oada:'OA-DA',mf:'Mundell-Fleming',lab:'Laboratorio',vf:'V/F'};
+function setTopic(u,name){$('topicUnit').textContent=UNAME[u]+' ·';$('topicName').textContent=name;}
+function openIdx(){$('idx').hidden=false;document.body.classList.add('idxopen');$('topicBtn').setAttribute('aria-expanded','true');if(typeof fitTop==='function')fitTop();}
+function closeIdx(){$('idx').hidden=true;document.body.classList.remove('idxopen');$('topicBtn').setAttribute('aria-expanded','false');}
+$('topicBtn').onclick=e=>{e.stopPropagation();$('idx').hidden?openIdx():closeIdx();};
+document.querySelector('#idx [data-go="vf"]').onclick=()=>{location.hash='#/vf';closeIdx();};
+document.addEventListener('click',e=>{if(!$('idx').hidden&&!e.target.closest('#idx,#topicBtn'))closeIdx();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('idx').hidden){closeIdx();e.stopImmediatePropagation();}},true);
 function selUnit(u){
   [...$('units').children].forEach(b=>b.classList.toggle('sel',b.dataset.u===u));
-  UNITS.forEach(x=>$('sub-'+x).hidden=u!==x);
+  UNITS.concat('vf').forEach(x=>$('sub-'+x).classList.toggle('cur',u===x));
   if(typeof fitTop==='function')fitTop();
 }
 function route(){
   const h=location.hash.replace(/^#\/?/,'').split('/');let u=h[0]||'islm',id=h[1];
-  if(u==='vf'){selUnit('vf');showPage('vf');return;}
+  closeIdx();
+  if(u==='vf'){selUnit('vf');setTopic('vf','Preguntas V/F');showPage('vf');return;}
   if(!UNITS.includes(u))u='islm';
   if(!id||!(SC[id]||MODS[id])||UNIT_OF(id)!==u)id=lastIn[u];
-  lastIn[u]=id;selUnit(u);
+  lastIn[u]=id;selUnit(u);setTopic(u,(MODS[id]||SC[id]).name);
   [...$('top').querySelectorAll('button[data-s]')].forEach(b=>b.classList.toggle('sel',b.dataset.s===id));
   if(MODS[id]){showPage('mods');if(!MOD||MOD.id!==id)loadMod(id);else document.title='MacroLAB';return;}
   showPage('app');
