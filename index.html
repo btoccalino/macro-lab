@@ -2258,7 +2258,7 @@ const VF=[
   j:'Con OA vertical el producto no puede subir: sube P, cae M/P, la LM se corre a la izquierda e i ↑ ⇒ I ↓ lo mismo que subió G. Solo suben P e i y cambia la composición de la DA.'},
  {t:'oada',o:'T',ok:true,
   q:'Si aumenta la inflación esperada, la Curva de Phillips de corto plazo se desplaza hacia arriba.',
-  j:'En la Phillips aumentada, π = πᵉ − ε(u − uₙ): si πᵉ sube, a cada desempleo le corresponde más inflación.'},
+  j:'En la Phillips aumentada, π = πᵉ − ε(u − u*): si πᵉ sube, a cada desempleo le corresponde más inflación.'},
  {t:'oada',o:'S',ok:true,
   q:'Si baja la inflación esperada, la Curva de Phillips de corto plazo se desplaza hacia abajo.',
   j:'Misma ecuación al revés: con πᵉ menor, a cada desempleo le corresponde menos inflación.'},
@@ -2295,7 +2295,7 @@ VF.push(...[
  {q:'¿Pueden ser ciertos los dos titulares a la vez? «Bajó la tasa de interés y subió la inversión» y «El producto no cambió».',
   a:'<b>Sí</b>, con una combinación de políticas: <b>G ↓ y M ↑</b> calibradas para que Y quede igual. La tasa baja y la inversión sube exactamente lo que cayó G (crowding in). Como Y y T no cambian, el consumo tampoco: solo cambia la <b>composición</b> de la demanda (más inversión privada, menos gasto público).'},
  {q:'¿Pueden ser ciertos los dos titulares a la vez? «Sube la inflación» y «Sube el desempleo».',
-  a:'<b>Sí</b>: es la <b>estanflación</b>. Pasa con un <b>shock de oferta negativo</b> (la OA de corto plazo sube; en Phillips, la PCCP se corre hacia arriba) o cuando suben las expectativas de inflación. Con un shock de demanda solo, <b>no</b>: la demanda mueve inflación y desempleo en sentidos opuestos, sobre la misma PCCP.'},
+  a:'<b>Sí</b>: es la <b>estanflación</b>. Pasa con un <b>shock de oferta negativo</b> (la OA de corto plazo sube; en Phillips, la CP se corre hacia arriba) o cuando suben las expectativas de inflación. Con un shock de demanda solo, <b>no</b>: la demanda mueve inflación y desempleo en sentidos opuestos, sobre la misma CP.'},
  {q:'En Mundell-Fleming, ¿pueden ser ciertos a la vez «El peso se apreció» y «Las reservas del Banco Central aumentaron»?',
   a:'<b>No</b>, en el modelo con un régimen puro. Con <b>tipo de cambio flexible</b> el BC no compra ni vende dólares: las reservas no cambian. Con <b>tipo de cambio fijo</b> el BC compra los dólares que sobran justamente para que el peso <b>no</b> se aprecie: suben las reservas pero e no cambia. Las dos cosas juntas requieren un régimen intermedio (flotación administrada), que el modelo no contempla.'},
  {q:'¿Puede cambiar la tasa de interés sin que cambie Y? Si se puede, ¿en qué casos?',
@@ -2684,9 +2684,9 @@ const DLM={unit:'base',name:'Derivar la LM',vb:N=>N?'0 0 530 1110':'0 0 1060 560
     lm0:XH('LM inicial (LM₀)',['La LM antes del cambio, para comparar.'],C.blue)}};
 
 /* =========================================================
-   4) CURVA DE PHILLIPS (π = πᵉ − β(u − uₙ) + shock), con uₙ = 6 % y β = 0,8
+   4) CURVA DE PHILLIPS (π = πᵉ − β(u − u*) + shock), con u* = 6 % y β = 0,8
    ========================================================= */
-// Curva de Phillips de corto plazo convexa: π = πᵉ + K·(1/u − 1/uₙ) + shock (con uₙ = 6 %, K = 19,2: con u = 4 %, π supera a πᵉ en 1,6 puntos)
+// Curva de Phillips de corto plazo convexa: π = πᵉ + K·(1/u − 1/u*) + shock (con u* = 6 %, K = 19,2: con u = 4 %, π supera a πᵉ en 1,6 puntos)
 const UN=6,PK=19.2,phGap=u=>PK*(1/u-1/UN),phPi=S=>S.pe+phGap(S.u)+S.sh,phU=(pi,pe,sh)=>{const d=(pi-pe-sh)/PK+1/UN;return d>0?1/d:Infinity;};
 const PHI={unit:'oada',name:'Curva de Phillips',vb:N=>N?'0 0 640 660':'0 0 1000 640',
   init:{pe:2,u:6,sh:0,pe0:2,sG0:0,sLR:1,marks:[]},
@@ -2694,56 +2694,56 @@ const PHI={unit:'oada',name:'Curva de Phillips',vb:N=>N?'0 0 640 660':'0 0 1000 
     for(let v=0;v<=12;v+=2)s+=`<line x1="${P.x0-6}" y1="${sy(P,v)}" x2="${P.x0}" y2="${sy(P,v)}" stroke="#1b1b1b"/>`+mT(P.x0-12,sy(P,v)+6,v,'small','end','#7a8291');
     for(let v=2;v<=12;v+=2)s+=`<line x1="${sx(P,v)}" y1="${P.y0}" x2="${sx(P,v)}" y2="${P.y0+6}" stroke="#1b1b1b"/>`;
     s+=`<line x1="${P.x0}" y1="${sy(P,0)}" x2="${P.x1}" y2="${sy(P,0)}" stroke="#c9ced6" stroke-dasharray="3 5"/>`;
-    s+=mG('un',mT(sx(P,UN),P.y0+28,'uₙ = 6','small','middle',C.blue)+`<circle cx="${sx(P,UN)}" cy="${P.y0}" r="16" class="mhitc"/>`);
-    {const l=mLine(P,[UN,-2],[UN,14],C.purple,{w:3.4});s+=mG('lr',l.s+mT(sx(P,UN)+10,P.y1+16,'PCLP (vertical en uₙ)','small','start',C.purple),S.sLR);}
+    s+=mG('un',mT(sx(P,UN),P.y0+28,'u* = 6','small','middle',C.blue)+`<circle cx="${sx(P,UN)}" cy="${P.y0}" r="16" class="mhitc"/>`);
+    {const l=mLine(P,[UN,-2],[UN,14],C.purple,{w:3.4});s+=mG('lr',l.s+mT(sx(P,UN)+10,P.y1+16,'CPLP (vertical en u*)','small','start',C.purple),S.sLR);}
     // curva de corto plazo: se muestrea entre la u donde π = 14 y u = 12
     const curve=(pe,sh)=>{const u0=Math.max(.4,phU(14,pe,sh)),pts=[];for(let k=0;k<=80;k++){const u=u0+(12-u0)*k/80,p=pe+phGap(u)+sh;if(p>=-2)pts.push([u,p]);}return pts;};
     const path=(pts,col,dash)=>{const d=mPath(P,pts);return `<path d="${d}" class="mcv" stroke="${col}" ${dash?'stroke-dasharray="9 7"':''} stroke-width="${dash?2.6:3.4}"/><path d="${d}" class="mhit"/>`;};
     const moved=S.sG0>.01&&Math.abs(S.pe+S.sh-S.pe0)>.05;
-    if(moved){const pts=curve(S.pe0,0),e=pts[pts.length-1];s+=mG('sr0',path(pts,C.blue,1)+mT(sx(P,e[0])-4,sy(P,e[1])+26,N?'PCCP anterior':`PCCP anterior (πᵉ = ${fmt(S.pe0,1)} %)`,'small','end',C.blue),S.sG0);
+    if(moved){const pts=curve(S.pe0,0),e=pts[pts.length-1];s+=mG('sr0',path(pts,C.blue,1)+mT(sx(P,e[0])-4,sy(P,e[1])+26,N?'CP anterior':`CP anterior (πᵉ = ${fmt(S.pe0,1)} %)`,'small','end',C.blue),S.sG0);
       // flechas horizontales punteadas: cuánto se corre la curva a la derecha (o izquierda)
       let a='';[S.pe0+1.6,S.pe0+3.2].forEach(L=>{const u1=phU(L,S.pe0,0),u2=phU(L,S.pe,S.sh);
         if(isFinite(u1)&&isFinite(u2)&&Math.abs(u2-u1)>.35&&L<=13.5&&u1>=.5&&u2<=11.8){const g=(u2>u1?1:-1)*.18;
           a+=`<line x1="${sx(P,u1+g)}" y1="${sy(P,L)}" x2="${sx(P,u2-g)}" y2="${sy(P,L)}" stroke="#2b3a67" stroke-width="2.4" stroke-dasharray="3 6" stroke-linecap="round" marker-end="url(#mah)"/>`;}});
       s+=mG('shift',a+`<rect x="${P.x0}" y="${sy(P,S.pe0+5.6)}" width="${P.x1-P.x0}" height="${sy(P,S.pe0+1)-sy(P,S.pe0+5.6)}" fill="transparent"/>`,S.sG0);}
-    {const pts=curve(S.pe,S.sh),e=pts[pts.length-1];s+=mG('sr',path(pts,C.red)+mT(sx(P,e[0])-4,sy(P,e[1])-12,N?'PCCP':`PCCP (πᵉ = ${fmt(S.pe,1)} %${Math.abs(S.sh)>.05?', con shock':''})`,'small','end',C.red));}
+    {const pts=curve(S.pe,S.sh),e=pts[pts.length-1];s+=mG('sr',path(pts,C.red)+mT(sx(P,e[0])-4,sy(P,e[1])-12,N?'CP':`CP (πᵉ = ${fmt(S.pe,1)} %${Math.abs(S.sh)>.05?', con shock':''})`,'small','end',C.red));}
     (S.marks||[]).forEach((m,k)=>{s+=mG('mk'+k,mPt(sx(P,m.u),sy(P,m.p),'#555',1,5.5)+mT(sx(P,m.u)+(m.r?12:-12),sy(P,m.p)+(m.d||-10),m.l,'lab',m.r?'start':'end','#555'));});
     const pi=phPi(S);if(inP(P,S.u,pi))s+=mG('E',mDash(P.x0,sy(P,pi),sx(P,S.u),sy(P,pi),C.orange)+mDash(sx(P,S.u),sy(P,pi),sx(P,S.u),P.y0,C.orange)+mPt(sx(P,S.u),sy(P,pi),C.orange,0,8)
       +mT(sx(P,S.u)+14,sy(P,pi)-14,`π = ${fmt(pi,1)} %`,'lab','start',C.orange));
     return s;},
   read(S){const pi=phPi(S),gap=pi-S.pe;
-    return mStats([{l:'Esperada',v:fmt(S.pe,1)+' %',s:'πᵉ'},{l:'Desempleo',v:fmt(S.u,1)+' %',s:'u (uₙ = 6 %)'},{l:'Inflación',v:fmt(pi,1)+' %',s:'πᵉ + efecto de u + shock',hl:1}])
-      +mNote(Math.abs(gap)<.05?'π = πᵉ: nadie se equivoca y no hay motivo para cambiar las expectativas.':gap>0?'π &gt; πᵉ: la inflación sorprendió para arriba ⇒ el próximo período <b>πᵉ sube</b> y la PCCP se corre a la derecha.':'π &lt; πᵉ: la inflación sorprendió para abajo ⇒ el próximo período <b>πᵉ baja</b> y la PCCP se corre a la izquierda.',Math.abs(gap)<.05?'g':'r');},
+    return mStats([{l:'Esperada',v:fmt(S.pe,1)+' %',s:'πᵉ'},{l:'Desempleo',v:fmt(S.u,1)+' %',s:'u (u* = 6 %)'},{l:'Inflación',v:fmt(pi,1)+' %',s:'πᵉ + efecto de u + shock',hl:1}])
+      +mNote(Math.abs(gap)<.05?'π = πᵉ: nadie se equivoca y no hay motivo para cambiar las expectativas.':gap>0?'π &gt; πᵉ: la inflación sorprendió para arriba ⇒ el próximo período <b>πᵉ sube</b> y la CP se corre a la derecha.':'π &lt; πᵉ: la inflación sorprendió para abajo ⇒ el próximo período <b>πᵉ baja</b> y la CP se corre a la izquierda.',Math.abs(gap)<.05?'g':'r');},
   ctrls:[{k:'pe',l:'πᵉ (inflación esperada)',min:0,max:10,st:.1,d:1,u:' %'},{k:'u',l:'u (desempleo)',min:2,max:11,st:.1,d:1,u:' %'},{k:'sh',l:'Shock de oferta',min:-3,max:5,st:.1,d:1}],
   btns:[{l:'⏭ Pasa un período (πᵉ ← π de hoy)',title:'Expectativas lentas: se espera la inflación que hubo',set:S=>({pe:+phPi(S).toFixed(2),pe0:S.pe,sG0:1})},
     {l:'↺ Volver al inicio',set:{pe:2,u:6,sh:0,pe0:2,sG0:0,sLR:1,marks:[]}}],
   playT:'Jugá vos · probá dejar u en 4 % y apretar «Pasa un período» varias veces',
   steps:[
    {t:'Un menú: inflación o desempleo',set:{},txt:['Históricamente se observó una relación: cuando el <b>desempleo era bajo, la inflación era alta</b>, y al revés.',
-     'Parecía un menú para el gobierno: <b>menos desempleo a cambio de más inflación</b>. Esa es la curva de Phillips de <b>corto plazo</b> (<b class="red">PCCP</b>).',
-     'La <b class="purple">PCLP</b> (largo plazo) es vertical en la tasa natural de desempleo <b>uₙ</b>. En el ejemplo arrancamos en <b>A</b>: u = uₙ = 6 % y π = πᵉ = 2 %.']},
+     'Parecía un menú para el gobierno: <b>menos desempleo a cambio de más inflación</b>. Esa es la curva de Phillips de <b>corto plazo</b> (<b class="red">CP</b>).',
+     'La <b class="purple">CPLP</b> (largo plazo) es vertical en la tasa natural de desempleo <b>u*</b>. En el ejemplo arrancamos en <b>A</b>: u = u* = 6 % y π = πᵉ = 2 %.']},
    {t:'Política expansiva: de A a B',set:{u:4,marks:[{u:6,p:2,l:'A',r:1,d:28}]},txt:['El gobierno expande la demanda (<b>G ↑ o M ↑</b>). Las empresas venden más, contratan y los precios suben más rápido.',
-     'Nos movemos <u>sobre</u> la PCCP, de A a <b>B</b>: <b>u baja</b> y <b>π sube</b> (en el ejemplo, a 4 % y 3,6 %).',
+     'Nos movemos <u>sobre</u> la CP, de A a <b>B</b>: <b>u baja</b> y <b>π sube</b> (en el ejemplo, a 4 % y 3,6 %).',
      '<span class="tip">Es lo mismo que en OA-DA: la DA se corre a la derecha y P sube sobre la OA de corto plazo.</span>']},
    {t:'Se ajustan las expectativas: de B a C',set:{pe:3.6,pe0:2,sG0:1,u:6,marks:[{u:6,p:2,l:'A',r:1,d:28},{u:4,p:3.6,l:'B'},{u:6,p:3.6,l:'C',d:-14}]},txt:['Los trabajadores notan que la inflación fue 3,6 % y no 2 %: ahora esperan <b>πᵉ = 3,6 %</b> y piden salarios más altos.',
-     'La PCCP <b>se desplaza a la derecha</b> (las flechas punteadas). Con la misma inflación de B, el desempleo vuelve a <b>uₙ</b>: punto <b>C</b>, sobre la PCLP.',
+     'La CP <b>se desplaza a la derecha</b> (las flechas punteadas). Con la misma inflación de B, el desempleo vuelve a <b>u*</b>: punto <b>C</b>, sobre la CPLP.',
      'Resultado: el mismo desempleo que al principio, pero con <b>más inflación</b>.']},
-   {t:'Si insisten, la inflación se acelera',set:{u:4,marks:[{u:6,p:2,l:'A',r:1,d:28},{u:4,p:3.6,l:'B'},{u:6,p:3.6,l:'C',d:-14}]},txt:['Para bajar otra vez el desempleo a 4 % hay que moverse sobre la PCCP nueva: hace falta <b>π = 5,2 %</b>.',
-     'Y cuando las expectativas se pongan al día, la curva se va a correr de nuevo. Mantener u <b>por debajo de uₙ</b> solo se puede con <b>inflación cada vez más alta</b> (aceleracionismo).']},
-   {t:'Largo plazo: la PCLP es vertical',set:{pe:5.2,pe0:3.6,u:6,marks:[{u:6,p:2,l:'A',r:1,d:28},{u:4,p:3.6,l:'B'},{u:6,p:3.6,l:'C',d:-14},{u:4,p:5.2,l:'D'}]},txt:['Las expectativas se ajustan otra vez: la PCCP se corre a la derecha y el desempleo vuelve a <b>uₙ</b>, ahora con π = 5,2 %.',
-     'Los puntos A, C y este último están todos sobre la <b class="purple">PCLP</b>: en el largo plazo no hay menú, el desempleo vuelve a uₙ con cualquier inflación (Friedman y Phelps).',
+   {t:'Si insisten, la inflación se acelera',set:{u:4,marks:[{u:6,p:2,l:'A',r:1,d:28},{u:4,p:3.6,l:'B'},{u:6,p:3.6,l:'C',d:-14}]},txt:['Para bajar otra vez el desempleo a 4 % hay que moverse sobre la CP nueva: hace falta <b>π = 5,2 %</b>.',
+     'Y cuando las expectativas se pongan al día, la curva se va a correr de nuevo. Mantener u <b>por debajo de u*</b> solo se puede con <b>inflación cada vez más alta</b> (aceleracionismo).']},
+   {t:'Largo plazo: la CPLP es vertical',set:{pe:5.2,pe0:3.6,u:6,marks:[{u:6,p:2,l:'A',r:1,d:28},{u:4,p:3.6,l:'B'},{u:6,p:3.6,l:'C',d:-14},{u:4,p:5.2,l:'D'}]},txt:['Las expectativas se ajustan otra vez: la CP se corre a la derecha y el desempleo vuelve a <b>u*</b>, ahora con π = 5,2 %.',
+     'Los puntos A, C y este último están todos sobre la <b class="purple">CPLP</b>: en el largo plazo no hay menú, el desempleo vuelve a u* con cualquier inflación (Friedman y Phelps).',
      '<span class="tip">Es el espejo de la OA de largo plazo, vertical en Ȳ: a la larga la demanda solo mueve precios.</span>']},
-   {t:'Shock de oferta: estanflación',set:{pe:2,pe0:2,u:7,sh:3,sG0:1,marks:[{u:6,p:2,l:'A',r:1,d:28}]},txt:['Un <b>shock de oferta</b> (por ejemplo, sube el petróleo) encarece producir: la PCCP se <b>desplaza a la derecha / hacia arriba</b> sin que cambie la demanda.',
+   {t:'Shock de oferta: estanflación',set:{pe:2,pe0:2,u:7,sh:3,sG0:1,marks:[{u:6,p:2,l:'A',r:1,d:28}]},txt:['Un <b>shock de oferta</b> (por ejemplo, sube el petróleo) encarece producir: la CP se <b>desplaza a la derecha / hacia arriba</b> sin que cambie la demanda.',
      'Resultado: <b>más inflación y más desempleo a la vez</b>. Eso es la <b>estanflación</b>, el mismo caso que el shock de oferta de OA-DA.']},
-   {t:'Bajar la inflación cuesta',set:{pe:6,pe0:6,sh:0,u:9,sG0:0,marks:[{u:6,p:6,l:'A',r:1,d:28}]},txt:['Si la gente espera <b>πᵉ = 6 %</b>, para bajar la inflación hace falta un tiempo con <b>desempleo por encima de uₙ</b>.',
+   {t:'Bajar la inflación cuesta',set:{pe:6,pe0:6,sh:0,u:9,sG0:0,marks:[{u:6,p:6,l:'A',r:1,d:28}]},txt:['Si la gente espera <b>πᵉ = 6 %</b>, para bajar la inflación hace falta un tiempo con <b>desempleo por encima de u*</b>.',
      'En el ejemplo, con u = 9 % la inflación baja solo a 4,9 %: con desempleo alto la curva es más plana, así que bajar la inflación cuesta mucho desempleo (<b>tasa de sacrificio</b>).',
      'Si el Banco Central es <b>creíble</b>, πᵉ baja más rápido, la curva se corre a la izquierda y el costo es menor.']}],
-  x:{sr:S=>XH('Curva de Phillips de corto plazo (PCCP)',[`Dibujada para πᵉ = ${fmt(S.pe,1)} %${Math.abs(S.sh)>.05?', con un shock de oferta':''}.`,'Pendiente negativa: con poco desempleo, los salarios y los precios suben más rápido.','Es convexa: con desempleo muy bajo, bajarlo un poco más cuesta mucha inflación; con desempleo alto, la inflación casi no baja.','Se corre a la derecha (hacia arriba) si suben las expectativas o hay un shock de oferta.'],C.red),
-    sr0:S=>XH('PCCP anterior',[`Con las expectativas anteriores (πᵉ = ${fmt(S.pe0,1)} %) y sin shock.`],C.blue),
-    shift:XH('Desplazamiento de la PCCP',['Las flechas punteadas muestran cuánto se corrió la curva de corto plazo.','Cada vez que suben las expectativas de inflación, la PCCP se corre a la derecha.'],'#2b3a67'),
-    lr:XH('Curva de Phillips de largo plazo (PCLP)',['Vertical en la tasa natural de desempleo uₙ.','Cuando las expectativas se ajustan (π = πᵉ), el desempleo vuelve a uₙ con cualquier inflación.'],C.purple),
-    un:XH('Tasa natural de desempleo (uₙ)',['Es el desempleo que queda cuando la economía produce en Ȳ: friccional y estructural.','No depende de la inflación.'],C.blue),
-    E:S=>XH('Situación actual',[`u = ${fmt(S.u,1)} % y π = ${fmt(phPi(S),1)} %.`,S.u<UN-.05?'u por debajo de uₙ ⇒ π mayor que lo esperado.':S.u>UN+.05?'u por encima de uₙ ⇒ π menor que lo esperado.':'u = uₙ ⇒ π = πᵉ (más el shock, si hay).'],C.orange),
+  x:{sr:S=>XH('Curva de Phillips de corto plazo (CP)',[`Dibujada para πᵉ = ${fmt(S.pe,1)} %${Math.abs(S.sh)>.05?', con un shock de oferta':''}.`,'Pendiente negativa: con poco desempleo, los salarios y los precios suben más rápido.','Es convexa: con desempleo muy bajo, bajarlo un poco más cuesta mucha inflación; con desempleo alto, la inflación casi no baja.','Se corre a la derecha (hacia arriba) si suben las expectativas o hay un shock de oferta.'],C.red),
+    sr0:S=>XH('CP anterior',[`Con las expectativas anteriores (πᵉ = ${fmt(S.pe0,1)} %) y sin shock.`],C.blue),
+    shift:XH('Desplazamiento de la CP',['Las flechas punteadas muestran cuánto se corrió la curva de corto plazo.','Cada vez que suben las expectativas de inflación, la CP se corre a la derecha.'],'#2b3a67'),
+    lr:XH('Curva de Phillips de largo plazo (CPLP)',['Vertical en la tasa natural de desempleo u*.','Cuando las expectativas se ajustan (π = πᵉ), el desempleo vuelve a u* con cualquier inflación.'],C.purple),
+    un:XH('Tasa natural de desempleo (u*)',['Es el desempleo que queda cuando la economía produce en Ȳ: friccional y estructural.','No depende de la inflación.'],C.blue),
+    E:S=>XH('Situación actual',[`u = ${fmt(S.u,1)} % y π = ${fmt(phPi(S),1)} %.`,S.u<UN-.05?'u por debajo de u* ⇒ π mayor que lo esperado.':S.u>UN+.05?'u por encima de u* ⇒ π menor que lo esperado.':'u = u* ⇒ π = πᵉ (más el shock, si hay).'],C.orange),
     ...Object.fromEntries([0,1,2,3].map(k=>['mk'+k,XH('Punto marcado',['Un punto por el que ya pasó la economía en este recorrido.'])]))}};
 
 /* =========================================================
