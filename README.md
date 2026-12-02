@@ -8,4 +8,4 @@ Animaciones interactivas para estudiar Macroeconomía, ordenadas como la cursada
 
 **Verla online:** https://btoccalino.github.io/is-lm-paso-a-paso/
 
-Cada paso avanza recién cuando apretás el botón de la acción. Tocando un gráfico se amplía y tocando una curva o un punto se explica qué es. Es un único archivo (`index.html`).
+Cada paso avanza recién cuando apretás el botón de la acción. Con el interruptor Conceptual / Analítico ves el mismo paso explicado en palabras o con ecuaciones y los números del ejemplo. Tocando un gráfico se amplía y tocando una curva o un punto se explica qué es. Es un único archivo (`index.html`).

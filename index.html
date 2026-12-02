@@ -36,6 +36,17 @@ svg text{font-family:inherit}
 .stage.od.lab .chain{height:15%;gap:.45em;font-size:1.8cqw}
 .stage.od.lab .chain .legend{display:none}
 .grp{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+/* interruptor conceptual / analítico */
+.modesw{display:inline-flex;flex:none;border:1px solid #d5d9e0;border-radius:10px;overflow:hidden;background:#fff}
+.modesw button{border:0;border-radius:0;font-size:13.5px;font-weight:700;padding:6px 11px;background:#fff;color:#4a5262}
+.modesw button+button{border-left:1px solid #d5d9e0}
+.modesw button.sel{background:var(--ink);color:#fff}
+.modesw .ls{display:none}
+.mode-c .an{display:none!important}
+.mode-a .cn{display:none!important}
+.anbox{margin-top:5px;background:#f2f5fb;border-radius:8px;padding:7px 10px;font-size:.93em;line-height:1.5;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;gap:3px;color:#1b1b1b}
+.anbox>span{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#4a5a86}
+.mode-a .chain .flow{font-size:.84em}
 /* botón «Índice» con el tema actual */
 .topic{display:flex;align-items:center;gap:8px;min-width:0;max-width:440px;border:1px solid #d5d9e0;border-radius:10px;padding:6px 10px 6px 12px;background:#fff;font-size:14.5px;text-align:left}
 .topic .tl{flex:none;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-right:8px;border-right:1px solid #e1e4ea}
@@ -383,6 +394,9 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
   .idxin{padding:12px 12px 16px}
   .idxgrid{grid-template-columns:1fr}
   .ibtn{width:32px;height:32px;line-height:29px}
+  .modesw .lf{display:none}
+  .modesw .ls{display:inline}
+  .modesw button{padding:6px 8px;font-size:12.5px}
   .ipop{right:8px}
   .mods{padding:8px 8px 40px;gap:12px}
   .mhint{display:block;font-size:12.5px;color:#6f7684;margin-top:6px;text-align:center}
@@ -436,6 +450,7 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
     <button data-p="est">Para estudiar<small>Fórmulas · preguntas</small></button>
   </nav>
   <button class="topic" id="topicBtn" aria-expanded="false" aria-controls="idx" title="Ver todos los temas"><span class="tl">Índice</span><span class="tu" id="topicUnit"></span><b id="topicName"></b><span class="car">▾</span></button>
+  <div class="modesw" id="modesw" role="group" aria-label="Vista"><button data-m="c" title="El mecanismo en palabras"><span class="lf">Conceptual</span><span class="ls">Ideas</span></button><button data-m="a" title="Con ecuaciones y los números del ejemplo"><span class="lf">Analítico</span><span class="ls">Fórmulas</span></button></div>
   <button class="ibtn" id="ibtn" aria-label="Cómo se usa" title="Cómo se usa" aria-expanded="false">i</button>
   <div class="ipop" id="ipop" hidden>
     <b>Cómo se usa</b>
@@ -872,7 +887,7 @@ function mkFiscal(s){
            tbl(['','Y','i','I','C','Curvas'],[['G '+up(s),up(s),up(s),`<td class="s red">${up(-s)} ${CO}</td>`,up(s),'IS '+(X?'→':'←')]])]},
      {btn:`Medir el ${CO}`,who:CO,set:{},
       txt:[X?'<span class="box red">Crowding out = Y₁ − Y₂: el producto que se pierde porque la suba de i reduce la inversión.</span>':'<span class="box red">Crowding in = Y₂ − Y₁: el producto que se recupera porque la baja de i aumenta la inversión.</span>',
-           '<span class="note">Fórmulas (no hacen falta para graficar): renta-gasto ΔY = α·ΔG; IS-LM ΔY = ΔG · αh / (kαb + h), que es menor.</span>',
+           '<span class="note an">Fórmulas (no hacen falta para graficar): renta-gasto ΔY = α·ΔG; IS-LM ΔY = ΔG · αh / (kαb + h), que es menor.</span>',
            `La cadena: G ${up(s)} ⇒ DA ${up(s)} ⇒ Y ${up(s)} ⇒ L ${up(s)} ⇒ i ${up(s)} ⇒ <b class="red">I ${up(-s)}</b> ⇒ DA ${up(-s)} ⇒ Y ${up(-s)}`,
            X?'<span class="tip">El crowding out se mide como la distancia entre el pico Y₁ (lo que daría renta-gasto con la tasa fija) y el final Y₂.</span>':'<span class="tip">El crowding in se mide como la distancia entre el pico Y₁ (lo que daría renta-gasto con la tasa fija) y el final Y₂.</span>',
            EXAM]}],
@@ -1498,7 +1513,8 @@ function buildFigure(){
   // puntos
   sc.pts.forEach((d,k)=>{const g=item('pt'+k,d.g,[d.tag]);g.d=d;const P=GR[d.g];
     g.c=el('circle',{cx:sx(P,d.x),cy:sy(P,d.y),r:d.r||6.5,fill:d.hol?'#fff':C[d.col],stroke:C[d.col],'stroke-width':2.6},g);el('circle',{cx:sx(P,d.x),cy:sy(P,d.y),r:17,class:'hitc'},g);
-    if(d.lab)txt(g,sx(P,d.x)+d.lp[0],sy(P,d.y)+d.lp[1],d.lab,(d.sm?'small':'lab')+' halo',d.lp[2],C[d.col]);});
+    if(d.lab)txt(g,sx(P,d.x)+d.lp[0],sy(P,d.y)+d.lp[1],d.lab,(d.sm?'small':'lab')+' halo',d.lp[2],C[d.col]);
+    if(d.lab&&/^(IL|OI|OP)$/.test(d.g)&&![...svg.querySelectorAll('text.an')].some(t=>t.textContent===`(${fmt(d.x,1)} ; ${fmt(d.y,d.g==='OP'?2:1)})`))txt(g,sx(P,d.x)+d.lp[0],sy(P,d.y)+d.lp[1]+(d.lp[1]<0?-24:20),`(${fmt(d.x,1)} ; ${fmt(d.y,d.g==='OP'?2:1)})`,'small halo an',d.lp[2],C[d.col]);});
   // anillos: dónde está la economía ahora
   ['MK','MM','IL'].forEach(gr=>{const g=item('cur'+gr,gr,['ring']);g.c=el('circle',{r:12,fill:'rgba(27,27,27,.07)',stroke:C.ink,'stroke-width':2.6},g);});
   zoomIcons();
@@ -1508,7 +1524,7 @@ function buildFigure(){
 const flow=document.getElementById('flow');let chainEls=[];
 function buildChain(){flow.innerHTML='';
   chainEls=SCN.chain.map((c,k)=>{if(k)flow.insertAdjacentHTML('beforeend','<span class="ar">→</span>');
-    const s=document.createElement('span');s.className='p '+c[1];s.textContent=c[0];flow.appendChild(s);return s;});}
+    const s=document.createElement('span');s.className='p '+c[1];s.innerHTML=`<span class="cn">${c[0]}</span><span class="an">${chainAn(SCN,c)}</span>`;flow.appendChild(s);return s;});}
 
 /* ---------- oscilaciones (último paso de los escenarios simples) ---------- */
 const ZR=0.4,ZN=8,ZM=1.0,ZL=0.9,ZH=2.2,ZT=ZL+ZN*ZM+ZH;
@@ -1623,6 +1639,7 @@ function buildPanel(){
   $('title').textContent=S.t;$('intro').textContent=S.intro;
   const tx=$('texts');tx.innerHTML='';
   if(S.pre){const d=document.createElement('div');d.className='beat new';d.innerHTML=S.pre.map(h=>`<div>${h}</div>`).join('');tx.appendChild(d);}
+  if(step===0&&MODE==='a'&&SCN.an0){const d=document.createElement('div');d.className='beat';d.innerHTML=anBox(SCN.an0);tx.appendChild(d);}
   if(step===0){const d=document.createElement('div');d.className='beat';d.innerHTML='<div><span class="tip"><b>Sobre los números:</b> los valores y el tamaño de cada desplazamiento son un ejemplo elegido para que el gráfico se lea bien. Lo que vale en general es el <b>sentido</b> de los cambios (qué sube y qué baja) y el <b>orden</b> de los resultados. El orden en que reaccionan los mercados es una forma de contar el proceso: el modelo determina el equilibrio final.</span></div>';tx.appendChild(d);}   // aclaración: ejemplo, no regla
   for(let j=0;j<started;j++){const b=S.beats[j],d=document.createElement('div');
     d.className='beat'+(j===started-1?' new':'');
@@ -1630,7 +1647,7 @@ function buildPanel(){
       d.innerHTML=`${whoHTML(b.who)}<div class="q">${q.q}</div><div class="opts">`+
         q.opts.map((o,k)=>`<button class="opt${ans==null?'':(k===q.ok?' right':(k===ans?' wrong':''))}" data-key="${key}" data-k="${k}"${ans==null?'':' disabled'}>${o}</button>`).join('')+'</div>'+
         (ans==null?'':`<div class="${ans===q.ok?'okmsg':'badmsg'}"><b>${ans===q.ok?'✓ ¡Bien!':'✗ No es esa.'}</b> ${q.exp}</div>`);}
-    else d.innerHTML=`${whoHTML(b.who)}`+b.txt.map(h=>`<div>${h}</div>`).join('');
+    else d.innerHTML=`${whoHTML(b.who)}`+b.txt.map(h=>`<div>${h}</div>`).join('')+anBox(b.an);
     tx.appendChild(d);}
   tx.scrollTop=tx.scrollHeight;setTimeout(()=>{tx.scrollTop=tx.scrollHeight;},550);
   if(started<S.beats.length){actBtn.className='';
@@ -1870,7 +1887,8 @@ function buildOD(){
   }
   sc.pts.forEach((d,k)=>{const g=item('pt'+k,d.g,[d.tag]);g.d=d;const P=GR[d.g];
     g.c=el('circle',{cx:sx(P,d.x),cy:sy(P,d.y),r:d.r||6.5,fill:d.hol?'#fff':C[d.col],stroke:C[d.col],'stroke-width':2.6},g);el('circle',{cx:sx(P,d.x),cy:sy(P,d.y),r:17,class:'hitc'},g);
-    if(d.lab)txt(g,sx(P,d.x)+d.lp[0],sy(P,d.y)+d.lp[1],d.lab,(d.sm?'small':'lab')+' halo',d.lp[2],C[d.col]);});
+    if(d.lab)txt(g,sx(P,d.x)+d.lp[0],sy(P,d.y)+d.lp[1],d.lab,(d.sm?'small':'lab')+' halo',d.lp[2],C[d.col]);
+    if(d.lab&&/^(IL|OI|OP)$/.test(d.g)&&![...svg.querySelectorAll('text.an')].some(t=>t.textContent===`(${fmt(d.x,1)} ; ${fmt(d.y,d.g==='OP'?2:1)})`))txt(g,sx(P,d.x)+d.lp[0],sy(P,d.y)+d.lp[1]+(d.lp[1]<0?-24:20),`(${fmt(d.x,1)} ; ${fmt(d.y,d.g==='OP'?2:1)})`,'small halo an',d.lp[2],C[d.col]);});
   ['OM','OI','OP'].concat(sc.labor?['OL']:[]).forEach(gr=>{const g=item('cur'+gr,gr,['ring']);g.c=el('circle',{r:12,fill:'rgba(27,27,27,.07)',stroke:C.ink,'stroke-width':2.6},g);});
   if(sc.hideTop){el('rect',{x:4,y:4,width:1042,height:494,rx:16,fill:'#fff','fill-opacity':.55,class:'veil'});
     txt(svg,525,262,'En este escenario no se usan el mercado de dinero ni IS-LM','lab','middle','#8a919d');}
@@ -2006,7 +2024,8 @@ $('zclose').onclick=closeZoom;
 function labOf(G){for(const t of G.querySelectorAll('text'))if(t.textContent.trim()&&!t.classList.contains('zl'))return t.textContent.trim();return '';}
 const SUBS='Subíndices: ₀ = situación inicial · ₁ = punto intermedio (el pico o el corto plazo) · ₂ = equilibrio final.';
 const GNAME={MK:'mercado de bienes',MM:'mercado de dinero',IL:'IS-LM',OM:'mercado de dinero',OI:'IS-LM',OP:'OA-DA',OL:'mercado de trabajo'};
-function explain(G){
+function explain(G){const x=explain0(G);if(x&&MODE==='a'){const e=anEq(G);if(e)x.b=x.b.concat([`<span class="tip"><b>En fórmulas:</b> ${e}</span>`]);}return x;}
+function explain0(G){
   const n=G.nm,sc=SCN,od=sc.kind==='OD',lab=labOf(G);
   const base=n==='ax45'?'ax':/^cur(MK|MM|IL|OM|OI|OP|OL)$/.test(n)?'ring':n.replace(/\d+$/,'');
   const col=(G.ln&&G.ln.getAttribute&&G.ln.getAttribute('stroke'))||(G.c&&G.c.getAttribute('stroke'))||C.ink;
@@ -3315,6 +3334,141 @@ function formRender(){const q=fNorm($('fq').value.trim());let html='',n=0;
   $('fList').onclick=e=>{const b=e.target.closest('[data-goto]');if(!b)return;const id=b.dataset.goto;location.hash=`#/${UNIT_OF(id)}/${id}`;};
   formRender();})();
 
+/* =========================================================
+   VISTA CONCEPTUAL / ANALÍTICA
+   Conceptual: el mecanismo en palabras. Analítica: el mismo paso con ecuaciones y los números del ejemplo.
+   Las cuentas salen de los mismos valores que usa el gráfico, así que no pueden contradecirlo.
+   Notación de la materia: M/P = k·Y − h·i (el modelo interno usa L = L₀ + k·Y − h·i; por eso M/P = m − L₀).
+   ========================================================= */
+let MODE='c';
+const MODE_DEF={p1:'a',p2:'c',est:'a'};
+const modeGet=p=>{try{return localStorage.getItem('macrolab.modo.'+p)||MODE_DEF[p];}catch(e){return MODE_DEF[p];}};
+const modeSave=(p,m)=>{try{localStorage.setItem('macrolab.modo.'+p,m);}catch(e){}};
+function setMode(m){MODE=m;document.body.classList.toggle('mode-a',m==='a');document.body.classList.toggle('mode-c',m!=='a');
+  document.querySelectorAll('#modesw button').forEach(b=>b.classList.toggle('sel',b.dataset.m===m));
+  if(SCN&&!document.querySelector('.app').hidden)buildPanel();
+  if(!$('info').hidden)hideInfo();}
+document.querySelectorAll('#modesw button').forEach(b=>b.onclick=()=>{const p=PART_OF(curUnit());modeSave(p,b.dataset.m);setMode(b.dataset.m);});
+function curUnit(){const h=location.hash.replace(/^#\/?/,'').split('/');if(h[0]==='vf'||h[0]==='form')return h[0];const id=h[1];return id&&(SC[id]||MODS[id])?UNIT_OF(id):(UNITS.includes(h[0])?h[0]:'islm');}
+addEventListener('hashchange',()=>setMode(modeGet(PART_OF(curUnit()))));
+const anBox=L=>MODE==='a'&&L&&L.length?`<div class="anbox"><span>En fórmulas</span>${L.map(l=>`<div>${l}</div>`).join('')}</div>`:'';
+
+/* ---------- cadena causal en fórmulas ---------- */
+const CHAIN_AN={'M ↑':'Δ(M/P) > 0','M ↓':'Δ(M/P) < 0','G ↑':'ΔG > 0','G ↓':'ΔG < 0','M/P > L':'M/P > k·Y₀ − h·i₀','L > M/P':'k·Y₀ − h·i₀ > M/P',
+  'i ↓ (i₁ pico)':'i₁ = (k·Y₀ − M/P)/h','i ↑ (i₁ pico)':'i₁ = (k·Y₀ − M/P)/h','I ↑':'ΔI = −b·Δi','I ↓':'ΔI = −b·Δi','Y ↑':'ΔY = α·ΔI','Y ↓':'ΔY = α·ΔI',
+  'L ↑':'ΔL = k·ΔY','L ↓':'ΔL = k·ΔY','i ↑ parcial (i₂)':'i₂ = (k·Y₂ − M/P)/h','i ↓ parcial (i₂)':'i₂ = (k·Y₂ − M/P)/h',
+  'Y ↑ (Y₁ pico)':'ΔY = α·ΔG','Y ↓ (Y₁ pico)':'ΔY = α·ΔG','i ↑':'Δi = k·ΔY/h','i ↓':'Δi = k·ΔY/h','I ↓ crowding out':'ΔI = −b·Δi (crowding out)','I ↑ crowding in':'ΔI = −b·Δi (crowding in)',
+  'Y ↓ (Y₂)':'ΔY = α·ΔI','Y ↑ (Y₂)':'ΔY = α·ΔI','IS →':'IS: +α·ΔG','IS ←':'IS: α·ΔG < 0','LM →':'LM: +Δ(M/P)/k','LM ←':'LM: Δ(M/P)/k < 0',
+  'caso fácil: i = i₀':'Δ(M/P) = α·k·ΔG ⇒ Δi = 0','caso fácil: Y = Y₀':'α·ΔG = −Δ(M/P)/k ⇒ ΔY = 0',
+  'Y ↑ sin crowding out':'ΔY = α·ΔG','i ↓ pero Y no cambia':'Δi < 0, ΔY = 0','Y no cambia':'ΔY = 0, Δi = ΔG/b','Y ↑ plenamente':'ΔY = Δ(M/P)/k','nada cambia':'ΔY = 0, Δi = 0',
+  'M/P ↓':'M/P ↓ (P ↑, M fijo)','M/P ↑':'M/P ↑ (P ↓, M fijo)'};
+function chainAn(S,c){const t=c[0];
+  if(S.kind==='F'&&/^DA [↑↓]$/.test(t))return c[2]===1?'ΔDA = ΔG':'ΔDA = −b·Δi';
+  if(S.kind==='M'&&/^DA [↑↓]$/.test(t))return 'ΔDA = −b·Δi';
+  return CHAIN_AN[t]||t;}
+
+/* ---------- ecuaciones de cada paso, con los números del escenario ---------- */
+(function addAnalytic(){
+  const f1=v=>fmt(v,1),f2=v=>fmt(v,2),sg=v=>sgn(v,1),sg2=v=>sgn(v,2);
+  for(const id in SC){const S=SC[id],k=S.kind,p=S.prm||NORMAL,al=1/(1-p.c),mp=m=>m-p.L0,s0={...S.KF[0]};let st={...s0};
+    if(k!=='OD'){const vert=p.b===0,hz=p.h===0;
+      S.an0=[vert?`IS: con b = 0, Y = α·A₀ = ${f1(al)} × ${f1(p.A)} = ${f1(al*p.A)} (vertical)`:`IS: Y = α·(A₀ − b·i) = ${f1(al)}·(${f1(p.A)} − ${f1(p.b)}·i)`,
+        hz?`LM: con h = 0, M/P = k·Y ⇒ Y = ${f1(mp(s0.m))}/${f2(p.k)} = ${f1(mp(s0.m)/p.k)} (vertical)`:`LM: M/P = k·Y − h·i ⇒ ${f1(mp(s0.m))} = ${f2(p.k)}·Y − ${f1(p.h)}·i`+(p.imin!=null?` (con piso i ≥ ${f1(p.imin)}: trampa de liquidez)`:''),
+        `α = 1/(1 − c) = 1/(1 − ${f2(p.c)}) = ${f1(al)} · E₀: Y₀ = ${f1(s0.Y)}, i₀ = ${f1(s0.i)}`,
+        '<span class="note">Valores del ejemplo. En la materia M/P = k·Y − h·i; acá M/P vale '+f1(mp(s0.m))+' al inicio.</span>'];}
+    else S.an0=['DA: para cada P, el Y de equilibrio de IS-LM. Si P ↑, M/P ↓, la LM se corre a la izquierda, i ↑, I ↓ e Y ↓.',
+      'OA de corto plazo (intermedia): P = w·(1 + β·(Y − Ȳ)), con w = 1 + πᵉ y β = 0,015 en el ejemplo. Largo plazo: Y = Ȳ = 120.'];
+    S.steps.forEach((step,si)=>(step.beats||[]).forEach((b,bi)=>{const prev={...st};Object.assign(st,b.set||{});const key=si+'.'+bi,L=[];
+      const dG=st.g-s0.g,dM=(st.m??st.lm??s0.m)-s0.m;
+      if(k==='F'){
+        if(key==='1.0')L.push(`ΔA₀ = ΔG = ${sg(dG)} ⇒ a la tasa i₀, DA = A₀ + ΔG − b·i₀ + c·Y`);
+        if(key==='1.1')L.push(`Con la tasa fija: ΔY = α·ΔG = ${f1(al)} × ${sg(dG)} = ${sg(al*dG)} ⇒ Y₁ = ${f1(st.Y)}`);
+        if(key==='2.0')L.push(`ΔL = k·ΔY = ${f2(p.k)} × ${sg(st.lY-s0.lY)} = ${sg(p.k*(st.lY-s0.lY))}`);
+        if(key==='2.2')L.push(`i₁ = (k·Y₁ − M/P)/h = (${f2(p.k)} × ${f1(st.lY)} − ${f1(mp(st.lm))})/${f1(p.h)} = ${f2(st.i)}`);
+        if(key==='3.0')L.push(`ΔI = −b·(i₂ − i₀) = −${f1(p.b)} × ${sg(st.di-s0.i)} = ${sg(-p.b*(st.di-s0.i))}`,'<span class="note">Como en el gráfico, se usa directamente la tasa final i₂.</span>');
+        if(key==='3.1')L.push(`ΔY = α·ΔI = ${f1(al)} × ${sg(-p.b*(st.di-s0.i))} = ${sg(st.Y-prev.Y)} ⇒ Y₂ = ${f1(st.Y)}`);
+        if(key==='4.0')L.push(`ΔL = k·(Y₂ − Y₁) = ${f2(p.k)} × ${sg(st.lY-prev.lY)} = ${sg(p.k*(st.lY-prev.lY))}`);
+        if(key==='4.2')L.push(`i₂ = (k·Y₂ − M/P)/h = (${f2(p.k)} × ${f1(st.lY)} − ${f1(mp(st.lm))})/${f1(p.h)} = ${f2(st.i)}`);
+        if(key==='5.0'){const fm=al*p.h/(p.h+p.k*al*p.b);L.push(`E₂ = (Y₂ ; i₂) = (${f1(st.Y)} ; ${f2(st.i)})`,`Multiplicador fiscal en IS-LM: αh/(h + kαb) = ${f2(fm)} ⇒ ΔY = ${f2(fm)} × ${sg(dG)} = ${sg(fm*dG)}`);}
+        if(key==='5.1')L.push(`Crowding ${dG>0?'out':'in'} = |α·ΔG − ΔY| = |${sg(al*dG)} − (${sg(st.Y-s0.Y)})| = ${f1(Math.abs(al*dG-(st.Y-s0.Y)))}`,`ΔI = −b·Δi = −${f1(p.b)} × ${sg2(st.i-s0.i)} = ${sg(-p.b*(st.i-s0.i))}`);}
+      if(k==='M'){
+        if(key==='1.0')L.push(`Δ(M/P) = ${sg(dM)}: M/P pasa de ${f1(mp(s0.m))} a ${f1(mp(st.m))}`);
+        if(key==='1.1'){const Ld=p.k*s0.Y-p.h*s0.i;L.push(`A la tasa i₀: L = k·Y₀ − h·i₀ = ${f2(p.k)} × ${f1(s0.Y)} − ${f1(p.h)} × ${f1(s0.i)} = ${f1(Ld)} ${mp(st.m)>Ld?'<':'>'} M/P = ${f1(mp(st.m))}`);}
+        if(key==='2.2')L.push(`Con Y₀ fijo: i₁ = (k·Y₀ − M/P)/h = (${f1(p.k*s0.Y)} − ${f1(mp(st.lm))})/${f1(p.h)} = ${f2(st.i)}`);
+        if(key==='3.0')L.push(`ΔI = −b·(i₂ − i₀) = −${f1(p.b)} × ${sg(st.di-s0.i)} = ${sg(-p.b*(st.di-s0.i))}`,'<span class="note">Como en el gráfico, se usa directamente la tasa final i₂.</span>');
+        if(key==='3.1')L.push(`ΔY = α·ΔI = ${f1(al)} × ${sg(-p.b*(st.di-s0.i))} = ${sg(st.Y-s0.Y)} ⇒ Y₂ = ${f1(st.Y)}`);
+        if(key==='4.0')L.push(`ΔL = k·ΔY = ${f2(p.k)} × ${sg(st.lY-s0.lY)} = ${sg(p.k*(st.lY-s0.lY))}`);
+        if(key==='4.2')L.push(`i₂ = (k·Y₂ − M/P)/h = (${f1(p.k*st.lY)} − ${f1(mp(st.lm))})/${f1(p.h)} = ${f2(st.i)}`);
+        if(key==='5.0'){const mm=al*p.b/(p.h+p.k*al*p.b);L.push(`E₂ = (Y₂ ; i₂) = (${f1(st.Y)} ; ${f2(st.i)})`,`Multiplicador monetario: αb/(h + kαb) = ${f2(mm)} ⇒ ΔY = ${f2(mm)} × ${sg(dM)} = ${sg(mm*dM)}`);}}
+      if(k==='C'){
+        if(key==='1.0')L.push(`IS: Y = α·(A₀ + ΔG − b·i) ⇒ para cada tasa se corre α·ΔG = ${f1(al)} × ${sg(dG)} = ${sg(al*dG)}`);
+        if(key==='2.0')L.push(`LM: Y = (M/P + h·i)/k ⇒ para cada tasa se corre Δ(M/P)/k = ${sg(dM)}/${f2(p.k)} = ${sg(dM/p.k)}`);
+        if(si===3||si===4)L.push(`Con ΔG = ${sg(dG)} y Δ(M/P) = ${sg(dM)}: Y = ${f1(st.Y)}, i = ${f2(st.i)}`);
+        if(key==='3.0')L.push(Math.abs(st.i-s0.i)<.01?`Caso fácil: la tasa no cambia porque Δ(M/P) = α·k·ΔG = ${f1(al)} × ${f2(p.k)} × ${sg(dG)} = ${sg(al*p.k*dG)}`:`Caso fácil: Y no cambia porque las dos curvas se corren lo mismo en sentido contrario (α·ΔG = −Δ(M/P)/k)`);
+        if(key==='5.0'){const dY=st.Y-s0.Y,di=st.i-s0.i;L.push(`ΔY = ${sg(dY)} · Δi = ${sg2(di)} · ΔI = −b·Δi = ${sg(-p.b*di)} · ΔC = c·ΔY = ${sg(p.c*dY)}`);}}
+      if(k==='X'){
+        if(b.set&&'Y' in b.set&&'i' in b.set&&!('g' in b.set)){
+          if(p.b===0&&key==='1.1')L.push(`b = 0 ⇒ IS vertical: Y = α·(A₀ + ΔG) = ${f1(al)} × ${f1(p.A+dG)} = ${f1(st.Y)}`,`La tasa sale de la LM: i = (k·Y − M/P)/h = (${f1(p.k*st.Y)} − ${f1(mp(st.m))})/${f1(p.h)} = ${f2(st.i)}`);
+          else if(p.b===0)L.push(`La IS sigue vertical en Y = ${f1(st.Y)}; la tasa baja: i = (k·Y − M/P)/h = (${f1(p.k*st.Y)} − ${f1(mp(st.m))})/${f1(p.h)} = ${f2(st.i)}`);
+          else if(p.h===0)L.push(`h = 0 ⇒ LM vertical: Y = (M/P)/k = ${f1(mp(st.m))}/${f2(p.k)} = ${f1(st.Y)}`,`La tasa sale de la IS: i = (A₀ + ΔG − Y/α)/b = (${f1(p.A+dG)} − ${f1(st.Y/al)})/${f1(p.b)} = ${f2(st.i)}`);
+          else if(p.imin!=null)L.push(st.Y!==s0.Y?`LM horizontal en i_min = ${f1(p.imin)}: Y = α·(A₀ + ΔG − b·i_min) = ${f1(al)} × ${f1(p.A+dG-p.b*p.imin)} = ${f1(st.Y)}`:`Más M solo alarga el tramo horizontal: i sigue en ${f1(st.i)} e Y en ${f1(st.Y)}`);}
+        if(b.set&&'g' in b.set&&b.set.g!==0)L.push(`ΔG = ${sg(dG)} ⇒ la IS se corre α·ΔG = ${sg(al*dG)}`);
+        if(b.set&&'m' in b.set&&!('g' in b.set))L.push(`Δ(M/P) = ${sg(dM)} ⇒ M/P = ${f1(mp(st.m))}`);}
+      if(k==='OD'){
+        if(b.set&&'P' in b.set&&!('Y' in b.set))L.push(`P: ${f2(prev.P)} → ${f2(st.P)} ⇒ M/P cae un ${f1((1-prev.P/st.P)*100)} %`);
+        if(b.set&&'wd' in b.set&&b.set.wd>0)L.push(`w/P = (w/P)* + ${f2(b.set.wd)} ⇒ Ls > Ld: hay desempleo`);
+        if(b.set&&'g' in b.set&&!('Y' in b.set)&&b.set.g)L.push(`ΔG = ${sg(b.set.g)} ⇒ la IS se corre y con ella la DA`);
+        if(b.set&&'M' in b.set&&!('Y' in b.set))L.push(`M: ${f1(s0.M)} → ${f1(st.M)} (${sgn((st.M/s0.M-1)*100,0)} %) ⇒ la LM se corre y con ella la DA`);
+        if(b.set&&'pe' in b.set&&!('Y' in b.set))L.push(`w = 1 + πᵉ: ${f2(1+prev.pe)} → ${f2(1+st.pe)} ⇒ la OA de corto plazo se corre`);
+        if(b.set&&'Y' in b.set&&'P' in b.set){L.push(`Y = ${f1(st.Y)} · P = ${f2(st.P)}`+(st.i!=null?` · i = ${f2(st.i)}`:''));
+          if(Math.abs(st.Y-YP)<.01&&st.P>1.01&&st.M)L.push(`P/P₀ = ${f2(st.P/s0.P)} y M/M₀ = ${f2(st.M/s0.M)}`+(Math.abs(st.P/s0.P-st.M/s0.M)<.01?': M/P no cambia (neutralidad)':': M/P baja y la tasa sube'));
+          if(id==='ODLAB'&&key==='3.0')L.push(`Con w fijo: w/P = 1/${f2(st.P)} = ${f2(1/st.P)} < 1 ⇒ las empresas contratan más`);}}
+      b.an=L;}));}
+})();
+
+/* ---------- ecuación de cada curva al tocarla ---------- */
+function anEq(G){const nm=G.nm||'',od=SCN&&SCN.kind==='OD',p=(SCN&&SCN.prm)||NORMAL;
+  if(/^is/.test(nm))return p.b===0?'IS: Y = α·A₀ (b = 0: no depende de i)':'IS: Y = α·(A₀ − b·i) ⇔ i = A₀/b − Y/(α·b) · en el ejemplo α = 2 y b = 4';
+  if(/^lm/.test(nm))return p.h===0?'LM: M/P = k·Y (h = 0: no depende de i)':'LM: M/P = k·Y − h·i ⇔ i = (k/h)·Y − (M/P)/h · en el ejemplo k = 0,5 y h = 5';
+  if(/^da/.test(nm))return od?'DA: Y de equilibrio de IS-LM para cada P (más P ⇒ menos M/P ⇒ menos Y)':'DA = A₀ − b·i + c·Y · en el ejemplo c = 0,5';
+  if(/^ms/.test(nm))return 'Oferta real de dinero: M/P (no depende de i)';
+  if(/^l\d?$/.test(nm))return 'Demanda de dinero: L = k·Y − h·i';
+  if(/^ax/.test(nm))return 'Recta de 45°: DA = Y';
+  if(nm==='oaI')return 'OA de corto plazo: P = w·(1 + β·(Y − Ȳ)), con β = 0,015 en el ejemplo';
+  if(nm==='oaK')return 'OA keynesiana: P = P₀ (horizontal)';
+  if(nm==='oaC')return 'OA de largo plazo: Y = Ȳ';
+  if(nm==='ld')return 'Ld: PMgL = w/P';
+  if(nm==='ls')return 'Ls: crece con el salario real w/P';
+  return '';}
+
+/* segunda pasada: acciones que todavía no tienen su versión en fórmulas */
+(function addAnalytic2(){const f1=v=>fmt(v,1),f2=v=>fmt(v,2),sg=v=>sgn(v,1),sg2=v=>sgn(v,2);
+  const pick=(S,si,bi)=>{const st={...S.KF[0]};for(let a=0;a<S.steps.length;a++)(S.steps[a].beats||[]).forEach((b,j)=>{if(a<si||(a===si&&j<=bi))Object.assign(st,b.set||{});});return st;};
+  for(const id in SC){const S=SC[id],k=S.kind,p=S.prm||NORMAL,al=1/(1-p.c),s0=S.KF[0],fin=S.KF[S.KF.length-1];
+    S.steps.forEach((step,si)=>(step.beats||[]).forEach((b,bi)=>{if(b.quiz||(b.an&&b.an.length))return;const L=[],t=b.btn||'';
+      if(/bonos/.test(t))L.push('Bono que paga 100 al vencer: i = (100 − P_B)/P_B ⇒ P_B ↑ ⇔ i ↓ (precio y tasa van al revés)');
+      else if(/oscilaciones/i.test(t))L.push('Cada ronda el desvío se multiplica por un número menor que 1: las rondas se achican y el proceso converge a E₂.');
+      else if(/^Volver al equilibrio inicial/.test(t))L.push(`De nuevo en E₀: Y = ${f1(s0.Y)}, i = ${f1(s0.i)}`);
+      else if(/Comparar oferta/.test(t)){}
+      else if(k==='M'||k==='F'){const dY=fin.Y-s0.Y,di=fin.i-s0.i;L.push(`ΔY = ${sg(dY)} · Δi = ${sg2(di)} · ΔI = −b·Δi = ${sg(-p.b*di)} · ΔC = c·ΔY = ${sg(p.c*dY)}`);}
+      else if(k==='X'){const al_=f1(al);
+        L.push(p.b===0?`Fiscal: ΔY = α·ΔG (multiplicador completo, ${al_}) · Monetaria: ΔY = 0, solo baja i`:p.h===0?`Fiscal: ΔY = 0, solo sube i (crowding out total) · Monetaria: ΔY = Δ(M/P)/k`:`Fiscal: ΔY = α·ΔG (sin crowding out) · Monetaria: ΔY = 0 y Δi = 0`);}
+      else if(k==='OD'){
+        if(id==='ODDA'&&si===2&&bi===0){const B=pick(S,1,1);L.push(`A = (${f1(s0.Y)} ; ${f2(s0.P)}) y B = (${f1(B.Y)} ; ${f2(B.P)}) son puntos de la DA: más P, menos Y`);}
+        if(id==='ODDA'&&si===2&&bi===1)L.push(`De nuevo P = ${f2(s0.P)}: Y = ${f1(s0.Y)}`);
+        if(id==='ODDA'&&si===3)L.push('La DA se corre con G, T, TR (por la IS) y con M (por la LM). Si cambia P, es un movimiento sobre la DA.');
+        if(id==='ODLAB'&&si===1)L.push('w/P baja hasta (w/P)* ⇒ Ld = Ls ⇒ L = L̄');
+        if(id==='ODLAB'&&si===2)L.push(`Ȳ = F(K̄, L̄) = ${f1(YP)}: la OA de largo plazo es vertical en Ȳ`);
+        if(id==='ODLAB'&&si===3&&bi===1){const st=pick(S,3,1);L.push(`w sube a ${f2(1+st.pe)} (lo mismo que P) ⇒ w/P = 1 ⇒ L = L̄ ⇒ Y = Ȳ = ${f1(st.Y)}`);}
+        if((id==='ODF'||id==='ODM')&&si===2){const B=pick(S,1,1);L.push(`OA horizontal: P = ${f2(s0.P)} ⇒ el equilibrio es B: Y = ${f1(B.Y)}`);}
+        if((id==='ODF'||id==='ODM')&&si===5){const B=pick(S,1,1),I=pick(S,3,0),Cc=pick(S,4,1);
+          L.push(`Keynesiana: Y = ${f1(B.Y)}, P = ${f2(B.P)} · Intermedia: Y = ${f1(I.Y)}, P = ${f2(I.P)} · Clásica: Y = ${f1(Cc.Y)}, P = ${f2(Cc.P)}`,`ΔI en la clásica = −b·Δi = −${f1(p.b)} × ${sg2(Cc.i-s0.i)} = ${sg(-p.b*(Cc.i-s0.i))}`);}
+        if(id==='ODLP'&&si===2&&bi===0)L.push(`Con Y > Ȳ el desempleo está por debajo de u*: los salarios nominales suben`);
+        if(id==='ODLP'&&si===3){const dG=fin.g-s0.g,di=fin.i-s0.i;L.push(`Largo plazo: Y = ${f1(fin.Y)}, P = ${f2(fin.P)}, i = ${f2(fin.i)}`,`ΔI = −b·Δi = −${f1(p.b)} × ${sg2(di)} = ${sg(-p.b*di)} = −ΔG: crowding out total`);}}
+      if(L.length)b.an=L;}));}
+})();
+
+setMode(modeGet(PART_OF(curUnit())));
 // altura real del encabezado (puede ocupar uno o dos renglones) para que los gráficos entren en pantalla
 const fitTop=()=>document.documentElement.style.setProperty('--top',$('top').offsetHeight+'px');
 fitTop();addEventListener('resize',fitTop);
