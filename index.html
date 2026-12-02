@@ -465,9 +465,11 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
   <div class="idx" id="idx" hidden>
    <div class="idxin">
     <div class="idxsec"><div class="idxsh"><b>Primer parcial</b><span>más numérico: cuentas, multiplicadores, IS y LM por separado</span></div><div class="idxgrid">
-      <div class="subs" id="sub-med"><h3>Medir la economía<small>PBI, precios y distribución</small></h3><div class="grp"><span>Producto</span><div class="seg"><button data-s="PBI">PBI nominal y real</button></div></div><div class="grp"><span>Precios</span><div class="seg"><button data-s="IPC">Canasta e IPC</button></div></div><div class="grp"><span>Distribución</span><div class="seg"><button data-s="LOR">Curva de Lorenz y Gini</button></div></div></div>
+      <div class="subs" id="sub-intro"><h3>Empezar<small>Para arrancar de cero</small></h3><div class="grp"><span>Introducción</span><div class="seg"><button data-s="INTRO">Qué estudia la macro</button></div></div></div>
+      <div class="subs" id="sub-med"><h3>Medir la economía<small>PBI, precios y distribución</small></h3><div class="grp"><span>Producto</span><div class="seg"><button data-s="VAG">Valor agregado y 3 métodos</button><button data-s="PBI">PBI nominal y real</button></div></div><div class="grp"><span>Precios</span><div class="seg"><button data-s="IPC">Canasta e IPC</button></div></div><div class="grp"><span>Trabajo</span><div class="seg"><button data-s="TRAB">Tasas del mercado de trabajo</button></div></div><div class="grp"><span>Distribución</span><div class="seg"><button data-s="LOR">Curva de Lorenz y Gini</button></div></div></div>
       <div class="subs" id="sub-bien"><h3>Mercado de bienes<small>Modelo keynesiano simple e IS</small></h3><div class="grp"><span>Modelo keynesiano simple</span><div class="seg"><button data-s="MKS">Cruz keynesiana y multiplicador</button></div></div><div class="grp"><span>Hacia IS-LM</span><div class="seg"><button data-s="DIS">Derivar la IS</button></div></div></div>
-      <div class="subs" id="sub-din"><h3>Dinero<small>Mercado de dinero y LM</small></h3><div class="grp"><span>Hacia IS-LM</span><div class="seg"><button data-s="DLM">Derivar la LM</button></div></div></div>
+      <div class="subs" id="sub-din"><h3>Dinero<small>Mercado de dinero y LM</small></h3><div class="grp"><span>Dinero y bancos</span><div class="seg"><button data-s="BANK">Multiplicador bancario</button><button data-s="TCD">Teoría cuantitativa</button></div></div><div class="grp"><span>Hacia IS-LM</span><div class="seg"><button data-s="DLM">Derivar la LM</button></div></div></div>
+      <div class="subs" id="sub-cons"><h3>Consumo<small>Keynes, ciclo de vida, ingreso permanente</small></h3><div class="grp"><span>Teorías del consumo</span><div class="seg"><button data-s="CONS">Teorías del consumo y valor presente</button></div></div></div>
     </div></div>
     <div class="idxsec"><div class="idxsh"><b>Segundo parcial</b><span>más conceptual: mecanismos y gráficos</span></div><div class="idxgrid">
       <div class="subs" id="sub-islm"><h3>IS-LM<small>Precios fijos</small></h3><div class="grp"><span>Fiscal</span><div class="seg"><button data-s="FE">G↑ Expansiva</button><button data-s="FC">G↓ Contractiva</button></div></div><div class="grp"><span>Monetaria</span><div class="seg"><button data-s="ME">M↑ Expansiva</button><button data-s="MC">M↓ Contractiva</button></div></div><div class="grp"><span>Combinada</span><div class="seg"><button data-s="CEE">G↑ M↑</button><button data-s="CCC">G↓ M↓</button><button data-s="CEC">G↑ M↓</button><button data-s="CCE">G↓ M↑</button></div></div><div class="grp"><span>Casos extremos</span><div class="seg"><button data-s="XB0">b = 0</button><button data-s="XH0">h = 0</button><button data-s="XHI">h → ∞</button></div></div><div class="grp"><span>Herramientas</span><div class="seg"><button data-s="ACO">Acomodación monetaria</button><button data-s="PMX">Combinadas en casos extremos</button></div></div></div>
@@ -1578,14 +1580,14 @@ function showPage(p){   // 'app' (escenarios), 'mods' (módulos), 'vf' (pregunta
 }
 function showVF(on){showPage(on?'vf':'app');}
 /* ---------- navegación: unidad → escenario, con dirección propia (#/islm/FE, #/oada/ODF, #/vf) ---------- */
-const UNITS=['med','bien','din','islm','oada','phi','mf','est'];
-const PARTS={p1:['med','bien','din'],p2:['islm','oada','phi','mf'],est:['est','vf','form']};
+const UNITS=['intro','med','bien','din','cons','islm','oada','phi','mf','est'];
+const PARTS={p1:['intro','med','bien','din','cons'],p2:['islm','oada','phi','mf'],est:['est','vf','form']};
 const PART_OF=u=>Object.keys(PARTS).find(p=>PARTS[p].includes(u))||'p2';
-const lastP={p1:'#/bien/MKS',p2:'#/islm/FE',est:'#/form'};
+const lastP={p1:'#/intro/INTRO',p2:'#/islm/FE',est:'#/form'};
 const UNIT_OF=id=>MODS[id]?MODS[id].unit:id.startsWith('OD')?'oada':'islm';
-const lastIn={med:'PBI',bien:'MKS',din:'DLM',islm:'FE',oada:'ODDA',phi:'PHI',mf:'MFI',est:'CALC'};
+const lastIn={intro:'INTRO',cons:'CONS',med:'PBI',bien:'MKS',din:'DLM',islm:'FE',oada:'ODDA',phi:'PHI',mf:'MFI',est:'CALC'};
 // botón «Índice»: muestra el tema actual y abre la lista completa
-const UNAME={med:'Medir la economía',bien:'Mercado de bienes',din:'Dinero',islm:'IS-LM',oada:'OA-DA',phi:'Phillips',mf:'Economía abierta',est:'Para estudiar',vf:'Para estudiar',form:'Para estudiar'};
+const UNAME={intro:'Empezar',cons:'Consumo',med:'Medir la economía',bien:'Mercado de bienes',din:'Dinero',islm:'IS-LM',oada:'OA-DA',phi:'Phillips',mf:'Economía abierta',est:'Para estudiar',vf:'Para estudiar',form:'Para estudiar'};
 function setTopic(u,name){$('topicUnit').textContent=UNAME[u]+' ·';$('topicName').textContent=name;}
 function openIdx(){$('idx').hidden=false;document.body.classList.add('idxopen');$('topicBtn').setAttribute('aria-expanded','true');if(typeof fitTop==='function')fitTop();}
 function closeIdx(){$('idx').hidden=true;document.body.classList.remove('idxopen');$('topicBtn').setAttribute('aria-expanded','false');}
@@ -1600,7 +1602,7 @@ function selUnit(u){
   if(typeof fitTop==='function')fitTop();
 }
 function route(){
-  const h=location.hash.replace(/^#\/?/,'').split('/');let u=h[0]||'islm',id=h[1];
+  const h=location.hash.replace(/^#\/?/,'').split('/');let u=h[0]||'intro',id=h[1];
   closeIdx();
   if(u==='vf'||u==='form'){selUnit(u);setTopic(u,u==='vf'?'Preguntas y simulacro':'Formulario');lastP.est='#/'+u;
     [...$('top').querySelectorAll('button[data-s]')].forEach(b=>b.classList.remove('sel'));showPage(u==='vf'?'vf':'form');return;}
@@ -2492,7 +2494,7 @@ function mGo(k,instant){if(typeof hideInfo==='function')hideInfo();
   $('mstepno').textContent=`Paso ${Mstep} de ${MOD.steps.length-1}`;
   [...$('mdots').children].forEach((b,j)=>b.className=j===Mstep?'cur':j<Mstep?'done':'');
   $('mtitle').textContent=s.t;
-  $('mtxt').innerHTML=`<div class="beat new">${s.txt.map(t=>`<div>${t}</div>`).join('')}</div>`+(Mstep===0?`<div class="beat"><div><span class="tip"><b>Sobre los números:</b> ${MOD.unit==='lab'?'son un ejemplo inventado para practicar. Cambialos para probar otros casos.':'son un ejemplo elegido para que el gráfico se lea bien. Lo que vale en general es el <b>sentido</b> de los cambios (qué sube, qué baja y qué curva se mueve).'}</span></div></div>`:'');
+  $('mtxt').innerHTML=`<div class="beat new">${s.txt.map(t=>`<div>${mTx(t)}</div>`).join('')}${anBox(s.an)}</div>`+(Mstep===0&&MOD.id!=='INTRO'?`<div class="beat"><div><span class="tip"><b>Sobre los números:</b> ${/^(PBI|IPC|LOR|VAG|TRAB|BANK|TCD|CONS)$/.test(MOD.id)?'son un ejemplo inventado para practicar. Cambialos para probar otros casos.':'son un ejemplo elegido para que el gráfico se lea bien. Lo que vale en general es el <b>sentido</b> de los cambios (qué sube, qué baja y qué curva se mueve).'}</span></div></div>`:'');
   $('mact').innerHTML=last?'<span class="k">Terminaste el recorrido</span>Volver a empezar':`<span class="k">Siguiente paso</span>${MOD.steps[Mstep+1].t}`;
   $('mact').classList.toggle('end',last);$('mprev').disabled=Mstep===0;$('mscroll').scrollTop=0;}
 function mNext(){mGo(Mstep===MOD.steps.length-1?0:Mstep+1);}
@@ -3280,16 +3282,16 @@ Object.assign(MODS,{ACO,PMX,CALC});
 const FORMS=[
  {g:'Medir la economía',it:[
   {n:'PBI por el método del gasto',f:'PBI = C + I + G + (X − M)',v:'C consumo · I inversión · G gasto público · X exportaciones · M importaciones',u:'Suma lo que se gasta en bienes y servicios finales producidos en el país.',go:'PBI'},
-  {n:'PBI por el valor agregado',f:'PBI = Σ VA = Σ (valor de la producción − consumo intermedio)',v:'VA: lo que agrega cada etapa o sector',u:'Evita contar dos veces los insumos: cada etapa suma solo lo que agrega.'},
+  {n:'PBI por el valor agregado',f:'PBI = Σ VA = Σ (valor de la producción − consumo intermedio)',v:'VA: lo que agrega cada etapa o sector',u:'Evita contar dos veces los insumos: cada etapa suma solo lo que agrega.',go:'VAG'},
   {n:'PBI por el método del ingreso',f:'PBI = remuneración del trabajo + excedente bruto de explotación + impuestos indirectos netos de subsidios',u:'Suma lo que cobran los factores que participaron en la producción.'},
   {n:'PBI y PNB',f:'PNB = PBI + rentas netas de factores del exterior',v:'Rentas netas: lo que cobran los residentes por factores en el exterior, menos lo que cobran los extranjeros por factores en el país',u:'El PBI mira dónde se produce; el PNB, de quién son los factores.'},
   {n:'PBI real',f:'PBI real_t = Σ p_base · q_t',v:'p_base precios del año base · q_t cantidades del año t',u:'Deja fijos los precios: solo cambia si cambian las cantidades.',go:'PBI'},
   {n:'Deflactor del PBI',f:'Deflactor_t = PBI nominal_t / PBI real_t × 100',u:'Mide cuánto subieron, en promedio, los precios de lo que se produce.',go:'PBI'},
   {n:'Índice de precios al consumidor',f:'IPC_t = Σ p_t · q_base / Σ p_base · q_base × 100',v:'q_base: canasta fija del período base',u:'Sigue lo que cuesta una canasta fija de consumo.',go:'IPC'},
   {n:'Tasa de inflación',f:'π = (IPC_t − IPC_t−1) / IPC_t−1 × 100',u:'Cuánto subió el nivel de precios entre dos períodos, en %.',go:'IPC'},
-  {n:'Tasas del mercado de trabajo',f:'actividad = PEA / población · empleo = ocupados / población · desocupación = desocupados / PEA',v:'PEA (población económicamente activa) = ocupados + desocupados que buscan trabajo',u:'La desocupación se mide sobre la PEA, no sobre toda la población.'},
+  {n:'Tasas del mercado de trabajo',f:'actividad = PEA / población · empleo = ocupados / población · desocupación = desocupados / PEA',v:'PEA (población económicamente activa) = ocupados + desocupados que buscan trabajo',u:'La desocupación se mide sobre la PEA, no sobre toda la población.',go:'TRAB'},
   {n:'Coeficiente de Gini',f:'Gini = A / (A + B)',v:'A: área entre la diagonal y la curva de Lorenz · B: área debajo de la curva',u:'0 = igualdad perfecta; 1 = desigualdad máxima.',go:'LOR'},
-  {n:'Las tres brechas',f:'I = S + (T − G) + (M − X)',v:'S ahorro privado · T − G ahorro público · M − X ahorro del resto del mundo',u:'La inversión se financia con ahorro privado, público o externo.'}]},
+  {n:'Las tres brechas',f:'I = S + (T − G) + (M − X)',v:'S ahorro privado · T − G ahorro público · M − X ahorro del resto del mundo',u:'La inversión se financia con ahorro privado, público o externo.',go:'INTRO'}]},
  {g:'Mercado de bienes',it:[
   {n:'Consumo',f:'C = C₀ + c · Yd, con Yd = Y − T₀ − t·Y + TR₀',v:'C₀ consumo autónomo · c propensión marginal a consumir (0 < c < 1) · Yd ingreso disponible · T₀ impuestos fijos · t alícuota · TR₀ transferencias',go:'MKS'},
   {n:'Inversión',f:'I = I₀ − b · i',v:'I₀ inversión autónoma · b sensibilidad de la inversión a la tasa',u:'Con la tasa más alta se invierte menos.',go:'DIS'},
@@ -3298,11 +3300,15 @@ const FORMS=[
   {n:'Equilibrio del mercado de bienes',f:'Y = DA  ⇒  Y = α · (A₀ − b·i)',u:'En el modelo keynesiano simple la tasa está fija, así que b·i es una constante.',go:'MKS'},
   {n:'Multiplicadores de G, T y TR',f:'ΔY/ΔG = α · ΔY/ΔT₀ = −c·α · ΔY/ΔTR₀ = c·α',u:'Con t = 0, si G y T₀ suben lo mismo (presupuesto equilibrado), Y sube exactamente eso: el multiplicador es 1.',go:'MKS'},
   {n:'Curva IS',f:'i = A₀/b − Y/(α·b)',u:'Pares (Y, i) que equilibran el mercado de bienes. Pendiente: −1/(α·b).',go:'DIS'}]},
+ {g:'Consumo',it:[
+  {n:'Consumo keynesiano',f:'C = C₀ + c · Y',v:'c propensión marginal a consumir (0 < c < 1)',u:'El consumo depende del ingreso de hoy.',go:'CONS'},
+  {n:'Ciclo de vida',f:'C = (riqueza + ingresos de toda la vida) / años de vida',u:'Se ahorra mientras se trabaja y se desahorra en la jubilación: el consumo queda parejo.',go:'CONS'},
+  {n:'Valor presente',f:'VP = Σ Y_t / (1 + i)^t',u:'Un peso dentro de t años vale 1/(1 + i)^t hoy.',go:'CONS'}]},
  {g:'Dinero',it:[
-  {n:'Oferta monetaria y multiplicador bancario',f:'M = mb · BM, con mb = (e + 1) / (e + r)',v:'BM base monetaria · e efectivo / depósitos · r encajes / depósitos',u:'Los bancos prestan parte de los depósitos y así multiplican la base.'},
+  {n:'Oferta monetaria y multiplicador bancario',f:'M = mb · BM, con mb = (e + 1) / (e + r)',v:'BM base monetaria · e efectivo / depósitos · r encajes / depósitos',u:'Los bancos prestan parte de los depósitos y así multiplican la base.',go:'BANK'},
   {n:'Demanda de dinero',f:'L = k·Y − h·i',v:'k sensibilidad al ingreso (motivo transacción) · h sensibilidad a la tasa (motivo especulación)',go:'DLM'},
   {n:'Curva LM',f:'M/P = k·Y − h·i  ⇒  i = (k/h)·Y − (M/P)/h',u:'Pares (Y, i) que equilibran el mercado de dinero. Pendiente: k/h.',go:'DLM'},
-  {n:'Teoría cuantitativa',f:'M · V = P · Y',v:'V velocidad de circulación del dinero',u:'Con V e Y fijos, si M sube, P sube en la misma proporción (neutralidad del dinero).'}]},
+  {n:'Teoría cuantitativa',f:'M · V = P · Y',v:'V velocidad de circulación del dinero',u:'Con V e Y fijos, si M sube, P sube en la misma proporción (neutralidad del dinero).',go:'TCD'}]},
  {g:'IS-LM',it:[
   {n:'Equilibrio IS-LM',f:'Y = (h·α·A₀ + α·b·M/P) / (h + k·α·b)',u:'Sale de igualar la IS y la LM. La tasa se obtiene después con la LM.',go:'CALC'},
   {n:'Multiplicadores en IS-LM',f:'fiscal = α·h / (h + k·α·b) · monetario = α·b / (h + k·α·b)',u:'El fiscal es menor que α por el crowding out.',go:'CALC'},
@@ -3347,6 +3353,7 @@ const modeSave=(p,m)=>{try{localStorage.setItem('macrolab.modo.'+p,m);}catch(e){
 function setMode(m){MODE=m;document.body.classList.toggle('mode-a',m==='a');document.body.classList.toggle('mode-c',m!=='a');
   document.querySelectorAll('#modesw button').forEach(b=>b.classList.toggle('sel',b.dataset.m===m));
   if(SCN&&!document.querySelector('.app').hidden)buildPanel();
+  if(MOD&&!$('mods').hidden){const s=MOD.steps[Mstep],b=$('mtxt').querySelector('.beat.new');if(b)b.innerHTML=s.txt.map(t=>`<div>${mTx(t)}</div>`).join('')+anBox(s.an);}
   if(!$('info').hidden)hideInfo();}
 document.querySelectorAll('#modesw button').forEach(b=>b.onclick=()=>{const p=PART_OF(curUnit());modeSave(p,b.dataset.m);setMode(b.dataset.m);});
 function curUnit(){const h=location.hash.replace(/^#\/?/,'').split('/');if(h[0]==='vf'||h[0]==='form')return h[0];const id=h[1];return id&&(SC[id]||MODS[id])?UNIT_OF(id):(UNITS.includes(h[0])?h[0]:'islm');}
@@ -3467,6 +3474,251 @@ function anEq(G){const nm=G.nm||'',od=SCN&&SCN.kind==='OD',p=(SCN&&SCN.prm)||NOR
         if(id==='ODLP'&&si===3){const dG=fin.g-s0.g,di=fin.i-s0.i;L.push(`Largo plazo: Y = ${f1(fin.Y)}, P = ${f2(fin.P)}, i = ${f2(fin.i)}`,`ΔI = −b·Δi = −${f1(p.b)} × ${sg2(di)} = ${sg(-p.b*di)} = −ΔG: crowding out total`);}}
       if(L.length)b.an=L;}));}
 })();
+
+/* =========================================================
+   PRIMER PARCIAL: introducción, medición, dinero y bancos, consumo
+   Textos con dos versiones {c: conceptual, a: analítica}; s.an = bloque «En fórmulas» (solo en la vista analítica)
+   ========================================================= */
+const mTx=t=>t&&typeof t==='object'?(MODE==='a'?t.a:t.c):t;
+const arrowP=(d,col,w)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w||3}" marker-end="url(#mah)"/><path d="${d}" class="mhit"/>`;
+const boxS=(x,y,w,h,t,sub,col)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#fff" stroke="${col}" stroke-width="2.4"/>`+mT(x+w/2,y+h/2+(sub?-2:7),t,'lab','middle',col).replace(' halo','')+(sub?mT(x+w/2,y+h/2+22,sub,'small','middle','#6f7684').replace(' halo',''):'');
+
+/* ---------- 1) Qué estudia la macro: flujo circular ---------- */
+const INTRO={unit:'intro',name:'Qué estudia la macroeconomía',vb:N=>N?'0 0 1000 640':'0 0 1000 620',
+  init:{f1:0,f2:0,f3:0,f4:0},
+  draw(S){let s='';const B='#1d3f9e',G2=C.green,O=C.orange,P2=C.purple;
+    s+=mG('fam',boxS(40,250,230,110,'Familias','trabajan y consumen',B));
+    s+=mG('emp',boxS(730,250,230,110,'Empresas','producen, invierten',B));
+    s+=mG('fin',boxS(390,270,220,70,'Mercado financiero','bancos y bonos','#5b6475'),S.f2);
+    s+=mG('est',boxS(390,40,220,90,'Estado','cobra T, gasta G',O),S.f3);
+    s+=mG('rdm',boxS(390,490,220,90,'Resto del mundo','',P2),S.f4);
+    s+=mG('gC',arrowP('M 270 270 C 420 200, 580 200, 728 270',B)+mT(500,214,'Gasto en consumo (C)','small','middle',B),S.f1);
+    s+=mG('gY',arrowP('M 730 345 C 580 420, 420 420, 272 345',G2)+mT(500,422,'Ingresos: salarios y ganancias (Y)','small','middle',G2),S.f1);
+    s+=mG('gS',arrowP('M 270 318 L 388 312','#5b6475',2.6)+mT(330,300,'S','small','middle','#5b6475'),S.f2);
+    s+=mG('gI',arrowP('M 610 312 L 728 318','#5b6475',2.6)+mT(668,300,'I','small','middle','#5b6475'),S.f2);
+    s+=mG('gT',arrowP('M 150 248 C 160 120, 260 90, 388 88',O,2.6)+mT(200,150,'Impuestos (T)','small','start',O),S.f3);
+    s+=mG('gG',arrowP('M 612 88 C 740 90, 840 120, 850 248',O,2.6)+mT(800,150,'Gasto público (G)','small','end',O),S.f3);
+    s+=mG('gX',arrowP('M 612 520 C 760 520, 880 470, 890 362',P2,2.6)+mT(900,470,'Exportaciones (X)','small','end',P2),S.f4);
+    s+=mG('gM',arrowP('M 760 362 C 740 440, 700 480, 612 500',P2,2.6)+mT(640,455,'Importaciones (M)','small','end',P2),S.f4);
+    return s;},
+  steps:[
+   {t:'La macroeconomía mira el total',set:{},txt:['La microeconomía estudia un mercado (el del pan, el de autos). La <b>macroeconomía</b> mira la economía entera: cuánto se produce en total, el nivel general de precios, el desempleo, la tasa de interés, el tipo de cambio.',
+     'Preguntas típicas: ¿por qué hay recesiones? ¿qué causa la inflación? ¿qué pueden hacer el gobierno y el Banco Central?']},
+   {t:'El flujo circular',set:{f1:1},txt:['Las familias compran bienes a las empresas (<b class="b">gasto</b>) y las empresas les pagan a las familias por su trabajo y su capital (<b class="g">ingreso</b>).',
+     {c:'Para la economía entera, <b>lo que se produce, lo que se gasta y lo que se cobra es lo mismo</b>: son tres formas de medir el PBI.',a:'Producción = gasto = ingreso. En la economía más simple (sin ahorro, sin Estado, cerrada): <b>Y = C</b>.'}]},
+   {t:'Ahorro e inversión',set:{f2:1},txt:['No todo el ingreso se gasta: las familias <b>ahorran</b> (S) y ese ahorro, a través de bancos y bonos, financia la <b>inversión</b> de las empresas (I). Ahí aparece la tasa de interés.',
+     {c:'Lo que las familias no gastan vuelve al circuito como inversión.',a:'Y = C + S (uso del ingreso) y Y = C + I (gasto) ⇒ <b>S = I</b>.'}]},
+   {t:'El Estado',set:{f3:1},txt:['El Estado cobra <b>impuestos</b> (T) y <b>gasta</b> (G). Si gasta más de lo que recauda, tiene déficit y lo financia con deuda o emisión.',
+     {c:'El ahorro de las familias ahora también puede financiar al Estado.',a:'Y = C + I + G y Y = C + S + T ⇒ <b>I = S + (T − G)</b>.'}]},
+   {t:'El resto del mundo',set:{f4:1},txt:['Le vendemos al exterior (<b>exportaciones</b>, X) y le compramos (<b>importaciones</b>, M).',
+     {c:'Con exportaciones e importaciones el circuito queda completo: así se arma el PBI por el lado del gasto.',a:'<b>Y = C + I + G + (X − M)</b> ⇒ <b>I = S + (T − G) + (M − X)</b>: las tres brechas (ahorro privado, público y externo).'}]},
+   {t:'Las variables que vamos a seguir',set:{},txt:['<b>Y</b>: producto (PBI) · <b>P</b> y <b>π</b>: nivel de precios e inflación · <b>u</b>: desempleo · <b>i</b>: tasa de interés · <b>e</b>: tipo de cambio.',
+     'Cada modelo de la materia explica cómo se mueven algunas de estas variables cuando cambia algo (una política, un shock).']},
+   {t:'Corto y largo plazo',set:{},txt:['En el <b>corto plazo</b> los precios y los salarios tardan en ajustarse: la demanda puede mover el producto (modelo keynesiano, IS-LM, OA de corto plazo).',
+     'En el <b>largo plazo</b> se ajustan y el producto vuelve a su potencial <b>Ȳ</b> (también Y* o Yp): la demanda solo mueve precios (OA vertical, curva de Phillips de largo plazo).']},
+   {t:'Cómo leer los gráficos',set:{},txt:['<b>Movimiento sobre una curva</b>: cambia una variable de los ejes. <b>Desplazamiento</b>: cambia algo que no está en los ejes.',
+     '<b>Subíndices</b>: ₀ inicio · ₁ punto intermedio o pico · ₂ final.','Tocá cualquier curva o punto para ver qué es. Con el interruptor <b>Conceptual / Analítico</b> ves cada paso en palabras o con ecuaciones.',
+     'Seguí con <a href="#/med/VAG">Valor agregado y los tres métodos</a> o con el <a href="#/bien/MKS">modelo keynesiano simple</a>.']}],
+  x:{fam:XH('Familias',['Consumen, trabajan y ahorran. Son dueñas de los factores de producción (trabajo y capital).'],'#1d3f9e'),
+    emp:XH('Empresas',['Contratan trabajo y capital, producen bienes y servicios e invierten.'],'#1d3f9e'),
+    fin:XH('Mercado financiero',['Junta el ahorro (S) y lo presta para la inversión (I). Ahí se determina la tasa de interés.']),
+    est:XH('Estado',['Cobra impuestos (T), gasta (G) y hace transferencias (TR). Si G + TR > T tiene déficit.'],C.orange),
+    rdm:XH('Resto del mundo',['Nos compra exportaciones (X) y nos vende importaciones (M).'],C.purple),
+    gC:XH('Gasto en consumo (C)',['Lo que las familias gastan en bienes y servicios.'],'#1d3f9e'),gY:XH('Ingreso (Y)',['Salarios y ganancias que pagan las empresas. Para la economía entera, ingreso = producción = gasto.'],C.green),
+    gS:XH('Ahorro (S)',['La parte del ingreso que no se consume ni se paga en impuestos.']),gI:XH('Inversión (I)',['Gasto de las empresas en máquinas, edificios y stocks. Se financia con ahorro.']),
+    gT:XH('Impuestos (T)',['Lo que el Estado cobra. Reducen el ingreso disponible de las familias.'],C.orange),gG:XH('Gasto público (G)',['Compras de bienes y servicios del Estado. Es parte de la demanda agregada.'],C.orange),
+    gX:XH('Exportaciones (X)',['Bienes producidos acá que compra el resto del mundo. Suman a la demanda.'],C.purple),gM:XH('Importaciones (M)',['Bienes producidos afuera que compramos. Restan de la demanda de producción local.'],C.purple)}};
+
+/* ---------- 2) Valor agregado y los tres métodos del PBI ---------- */
+const VA_BASE={pT:100,pH:180,pP:300,wT:60,wH:50,wP:90};
+const VAG={unit:'med',name:'Valor agregado y los tres métodos',vb:N=>N?'0 0 700 1060':'0 0 1000 620',
+  init:{...VA_BASE,sSum:0,sVA:0,sG:0,sI:0},
+  draw(S){const N=MN(),st=[{n:'Trigo',v:S.pT,ins:0,w:S.wT},{n:'Harina',v:S.pH,ins:S.pT,w:S.wH},{n:'Pan',v:S.pP,ins:S.pH,w:S.wP}];
+    const ventas=S.pT+S.pH+S.pP,va=st.map(x=>x.v-x.ins),VA=va.reduce((a,b)=>a+b,0),sal=S.wT+S.wH+S.wP,gan=VA-sal;
+    const M=niceMax(Math.max(ventas*(S.sSum>.01?1:0),S.pP,S.pH,S.pT)*1.12),P={x0:90,x1:N?640:520,y0:540,y1:70,X:[0,1],Y:[0,M]};
+    let s=`<line x1="${P.x0}" y1="${P.y0}" x2="${P.x1}" y2="${P.y0}" class="max"/>`+mT(P.x0,P.y1-26,'Cada etapa: lo que vende','ttl','start','#5b6475');
+    for(let k=0;k<=4;k++){const v=M*k/4;s+=`<line x1="${P.x0}" y1="${sy(P,v)}" x2="${P.x1}" y2="${sy(P,v)}" stroke="#eceef2"/>`+mT(P.x0-10,sy(P,v)+6,'$'+fmt(v),'small','end','#7a8291');}
+    const bw=(P.x1-P.x0)/3-40;
+    st.forEach((e,k)=>{const x=P.x0+20+k*((P.x1-P.x0)/3),yI=sy(P,e.ins),yW=sy(P,e.ins+e.w),yV=sy(P,e.v);
+      let h=`<rect x="${x}" y="${yI}" width="${bw}" height="${P.y0-yI}" fill="#d5d9e0"/>`+(e.ins>0&&P.y0-yI>24?mT(x+bw/2,(yI+P.y0)/2+6,'insumo','small','middle','#5b6475').replace(' halo',''):'');
+      h+=`<rect x="${x}" y="${yW}" width="${bw}" height="${Math.max(0,yI-yW)}" fill="${C.blue}" opacity="${.35+.55*S.sI}"/><rect x="${x}" y="${yV}" width="${bw}" height="${Math.max(0,yW-yV)}" fill="${C.green}" opacity="${.35+.55*S.sI}"/>`;
+      h+=`<rect x="${x}" y="${yV}" width="${bw}" height="${yI-yV}" fill="transparent" stroke="${C.orange}" stroke-width="${3*S.sVA}"/>`;
+      h+=mT(x+bw/2,yV-10,'$'+fmt(e.v),'lab','middle')+mT(x+bw/2,P.y0+26,e.n,'lab','middle')+(S.sVA>.01?mT(x+bw/2,P.y0+50,'VA = '+fmt(e.v-e.ins),'small','middle',C.orange):'');
+      s+=mG('st'+k,h);});
+    // los tres métodos
+    const X0=N?110:580,Y0=N?660:110,W=N?440:290,rows=[['Suma de todas las ventas',ventas,C.red,S.sSum,'sum'],['Gasto: solo el bien final',S.pP,C.ink,S.sG,'mG'],['Valor agregado: suma de VA',VA,C.orange,S.sVA,'mVA'],['Ingreso: salarios + ganancias',sal+gan,C.green,S.sI,'mI']];
+    const mx=Math.max(...rows.map(r=>r[1]),1);s+=mT(X0,Y0-30,'Medir el PBI','ttl','start','#5b6475');
+    rows.forEach((r,k)=>{const y=Y0+k*(N?84:105),len=r[1]/mx*W;
+      s+=mG(r[4],mT(X0,y,r[0],'small','start',r[2])+`<rect x="${X0}" y="${y+10}" width="${len}" height="30" rx="5" fill="${r[2]}" opacity="${k===0?.35:.85}"/>`+mT(X0+len+8,y+33,'$'+fmt(r[1]),'lab','start',r[2])+(k===0?`<line x1="${X0}" y1="${y+25}" x2="${X0+len}" y2="${y+25}" stroke="${C.red}" stroke-width="3"/>`:''),r[3]);});
+    return s;},
+  read(S){const VA=S.pP;const sal=S.wT+S.wH+S.wP;return mStats([{l:'PBI (gasto)',v:'$'+fmt(S.pP),hl:1},{l:'Suma de VA',v:'$'+fmt(S.pT+(S.pH-S.pT)+(S.pP-S.pH))},{l:'Salarios',v:'$'+fmt(sal)},{l:'Ganancias',v:'$'+fmt(VA-sal)}]);},
+  table(){const f=(k,l)=>`<label class="cf"><span>${l}</span><input type="number" step="any" data-k="${k}" data-d="1"></label>`;
+    return `<div class="cgrid"><div class="cg"><b>Ventas de cada etapa</b>${f('pT','Trigo')}${f('pH','Harina')}${f('pP','Pan')}</div><div class="cg"><b>Salarios pagados</b>${f('wT','Trigo')}${f('wH','Harina')}${f('wP','Pan')}</div></div>`;},
+  btns:[{l:'↺ Volver al ejemplo',set:{...VA_BASE}}],
+  playT:'Jugá vos · cambiá las ventas y los salarios de cada etapa',
+  steps:[
+   {t:'Una cadena de producción',set:{},txt:['Un productor vende trigo a un molino; el molino vende harina a una panadería; la panadería vende pan a las familias.',
+     {c:'¿Cuánto se produjo? La respuesta no es sumar todo lo que se vendió.',a:'Ventas: trigo $100, harina $180, pan $300 (números del ejemplo).'}]},
+   {t:'Si sumamos todas las ventas, contamos dos veces',set:{sSum:1},txt:['El trigo está dentro de la harina, y la harina dentro del pan. Sumar todas las ventas cuenta el trigo <b>tres veces</b>.',
+     {c:'Por eso el PBI solo cuenta bienes <b>finales</b>, o lo que <b>agrega</b> cada etapa.',a:'100 + 180 + 300 = 580 ≠ PBI. Hay doble conteo de los <b>bienes intermedios</b>.'}]},
+   {t:'Valor agregado',set:{sVA:1},txt:['Cada etapa agrega valor: lo que vende menos los insumos que compró (borde naranja).',
+     {c:'Sumando lo que agrega cada etapa se llega al valor del pan.',a:'VA = ventas − consumo intermedio: 100 − 0 = 100 · 180 − 100 = 80 · 300 − 180 = 120 ⇒ Σ VA = <b>300</b>.'}]},
+   {t:'Método del gasto',set:{sG:1},txt:['Se suma el gasto en bienes y servicios <b>finales</b>: consumo, inversión, gasto público y exportaciones netas.',
+     {c:'Acá el único bien final es el pan.',a:'PBI = C + I + G + (X − M) = 300 (el pan que compran las familias).'}]},
+   {t:'Método del ingreso',set:{sI:1},txt:['Lo que agrega cada etapa se reparte entre los que participaron: <b class="b">salarios</b> (azul) y <b class="g">ganancias</b> (verde).',
+     {c:'Sumando todos los ingresos se llega al mismo número.',a:'Salarios 60 + 50 + 90 = 200 · Ganancias 40 + 30 + 30 = 100 ⇒ 200 + 100 = <b>300</b>.'}]},
+   {t:'Los tres métodos dan lo mismo',set:{},txt:['<b>Gasto = valor agregado = ingreso</b>: es el mismo flujo circular medido en tres lugares.',
+     '<span class="tip">En las cuentas reales también entran impuestos indirectos, subsidios y depreciación, pero la idea es esta.</span>']}],
+  x:{st0:XH('Productor de trigo',['No compra insumos (en el ejemplo): todo lo que vende es valor agregado.']),st1:XH('Molino',['Compra el trigo y vende harina. Su valor agregado es la diferencia.']),st2:XH('Panadería',['Compra harina y vende pan, el bien final.']),
+    sum:XH('Suma de todas las ventas',['Cuenta varias veces los insumos: no es el PBI.'],C.red),mG:XH('Método del gasto',['Solo bienes finales: C + I + G + (X − M).']),mVA:XH('Método del valor agregado',['Suma lo que agrega cada etapa: ventas − insumos.'],C.orange),mI:XH('Método del ingreso',['Suma salarios, ganancias (y en las cuentas reales, impuestos indirectos netos).'],C.green)}};
+
+/* ---------- 3) Tasas del mercado de trabajo ---------- */
+const TR_BASE={ocu:420,des:40};
+const TRAB={unit:'med',name:'Tasas del mercado de trabajo',vb:N=>N?'0 0 700 820':'0 0 1000 560',
+  init:{...TR_BASE,sA:0,sE:0,sD:0},
+  draw(S){const N=MN(),pob=1000,ina=Math.max(0,pob-S.ocu-S.des),pea=S.ocu+S.des,X0=60,W=N?580:880,y=110,sc=W/pob;
+    let s=mT(X0,y-40,'Población (1000 personas, en el ejemplo)','ttl','start','#5b6475');
+    const seg=(key,x,w,col,l,v)=>mG(key,`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="70" fill="${col}" opacity=".85"/>`+(w>70?mT(x+w/2,y+32,l,'small','middle','#fff').replace(' halo','')+mT(x+w/2,y+56,fmt(v),'lab','middle','#fff').replace(' halo',''):''));
+    s+=seg('ocu',X0,S.ocu*sc,C.green,'ocupados',S.ocu)+seg('des',X0+S.ocu*sc,S.des*sc,C.red,'desocup.',S.des)+seg('ina',X0+pea*sc,ina*sc,'#9aa3b0','inactivos',ina);
+    s+=mG('pea',`<path d="M ${X0} ${y+84} v 10 h ${pea*sc} v -10" fill="none" stroke="#1b1b1b" stroke-width="2"/>`+mT(X0+pea*sc/2,y+118,'PEA = ocupados + desocupados = '+fmt(pea),'small','middle'));
+    const G=[['tA','Tasa de actividad','PEA / población',pea/pob,S.sA,C.blue],['tE','Tasa de empleo','ocupados / población',S.ocu/pob,S.sE,C.green],['tD','Tasa de desocupación','desocupados / PEA',pea?S.des/pea:0,S.sD,C.red]];
+    G.forEach((g,k)=>{const yy=(N?300:290)+k*(N?160:85),w=N?580:560,x=X0;
+      s+=mG(g[0],mT(x,yy,g[1],'lab','start',g[5])+mT(x+w,yy,fmt(g[3]*100,1)+' %','lab','end',g[5])+mT(x,yy+22,g[2],'small','start','#6f7684')
+        +`<rect x="${x}" y="${yy+32}" width="${w}" height="14" rx="7" fill="#eef1f5"/><rect x="${x}" y="${yy+32}" width="${w*Math.min(1,g[3])}" height="14" rx="7" fill="${g[5]}"/>`,.25+.75*g[4]);});
+    return s;},
+  read(S){const pea=S.ocu+S.des;return mStats([{l:'Actividad',v:fmt(pea/10,1)+' %'},{l:'Empleo',v:fmt(S.ocu/10,1)+' %'},{l:'Desocupación',v:fmt(pea?S.des/pea*100:0,1)+' %',hl:1}]);},
+  ctrls:[{k:'ocu',l:'Ocupados',min:0,max:800,st:5},{k:'des',l:'Desocupados (buscan trabajo)',min:0,max:300,st:5}],
+  onInput:(k,S)=>{if(S.ocu+S.des>1000)S[k==='ocu'?'des':'ocu']=1000-S[k];},
+  btns:[{l:'20 desocupados dejan de buscar',set:S=>({des:Math.max(0,S.des-20)})},{l:'20 desocupados consiguen empleo',set:S=>({des:Math.max(0,S.des-20),ocu:S.ocu+Math.min(20,S.des)})},{l:'30 inactivos empiezan a buscar',set:S=>({des:S.des+30})},{l:'↺ Volver al ejemplo',set:{...TR_BASE}}],
+  playT:'Jugá vos · probá los botones y mirá qué tasa se mueve',
+  steps:[
+   {t:'Quién es quién',set:{},txt:['<b class="g">Ocupados</b>: trabajaron en la semana de referencia. <b class="red">Desocupados</b>: no trabajan pero <b>buscan</b> activamente. <b>Inactivos</b>: ni trabajan ni buscan (estudiantes, jubilados, desalentados…).',
+     '<b>PEA</b> (población económicamente activa) = ocupados + desocupados.']},
+   {t:'Tasa de actividad',set:{sA:1},txt:[{c:'Qué parte de la población participa del mercado de trabajo (trabaja o busca).',a:'Actividad = PEA / población = 460 / 1000 = <b>46 %</b> (en el ejemplo).'}]},
+   {t:'Tasa de empleo',set:{sE:1},txt:[{c:'Qué parte de la población trabaja.',a:'Empleo = ocupados / población = 420 / 1000 = <b>42 %</b>.'}]},
+   {t:'Tasa de desocupación',set:{sD:1},txt:[{c:'Qué parte de los que <b>buscan</b> trabajo no lo consigue. Se mide sobre la PEA, no sobre toda la población.',a:'Desocupación = desocupados / PEA = 40 / 460 ≈ <b>8,7 %</b>.'}]},
+   {t:'Trampa: el desaliento',set:{des:20},txt:['Si 20 desocupados se cansan y <b>dejan de buscar</b>, pasan a ser inactivos.',
+     {c:'La desocupación <b>baja</b>, aunque nadie consiguió trabajo. Por eso conviene mirar también la tasa de empleo, que no cambió.',a:'Desocupación = 20 / 440 ≈ 4,5 % (baja) · Empleo = 420 / 1000 = 42 % (igual) · Actividad = 44 % (baja).'}]},
+   {t:'Y al revés',set:{des:70},txt:['Si la economía mejora, gente que estaba inactiva empieza a buscar trabajo.',
+     {c:'Al principio la desocupación puede <b>subir</b>, aunque haya más oportunidades.',a:'Con 70 desocupados: desocupación = 70 / 490 ≈ 14,3 %.'}]}],
+  x:{ocu:XH('Ocupados',['Trabajaron al menos una hora en la semana de referencia (en las encuestas de empleo).'],C.green),des:XH('Desocupados',['No trabajan y buscaron activamente trabajo.'],C.red),
+    ina:XH('Inactivos',['No trabajan ni buscan: estudiantes, jubilados, quienes cuidan el hogar, desalentados.']),pea:XH('PEA',['Población económicamente activa = ocupados + desocupados.']),
+    tA:XH('Tasa de actividad',['PEA / población total.'],C.blue),tE:XH('Tasa de empleo',['Ocupados / población total.'],C.green),tD:XH('Tasa de desocupación',['Desocupados / PEA.'],C.red)}};
+
+/* ---------- 4) Dinero y bancos: multiplicador bancario ---------- */
+// el público guarda efectivo e por cada peso depositado; los bancos guardan encajes r y prestan el resto
+const bkM=S=>(S.e+1)/(S.e+S.r);
+const BK_BASE={BM:100,e:.25,r:.2};
+const BANK={unit:'din',name:'Dinero y bancos',vb:N=>N?'0 0 700 1080':'0 0 1000 620',
+  init:{...BK_BASE,stair:0,sMul:0,BM0:100},
+  draw(S){const N=MN(),mb=bkM(S),n=7,X0=N?70:60,W=N?580:520;let s=mT(X0,50,'Ronda por ronda','ttl','start','#5b6475');
+    let D=S.BM/(1+S.e);const sc=W/Math.max(S.BM,1)*.9;
+    for(let k=0;k<n;k++){const y=80+k*(N?56:62),vis=Math.max(0,Math.min(1,S.stair*n-k+ (k===0?1:0)));if(vis<=0.01&&k>0)break;
+      const R=S.r*D,Lo=D-R;
+      s+=mG('rd'+k,mT(X0,y+18,(k===0?'Depósito inicial':'Ronda '+k),'small','start','#5b6475')+`<rect x="${X0+130}" y="${y}" width="${D*sc}" height="26" rx="4" fill="${C.blue}" opacity=".85"/><rect x="${X0+130}" y="${y}" width="${R*sc}" height="26" rx="4" fill="#9aa3b0"/>`
+        +mT(X0+138+D*sc,y+19,'dep. '+fmt(D,1)+' · presta '+fmt(Lo,1),'small','start',C.blue),k===0?1:vis);
+      D=Lo/(1+S.e);}
+    const Dt=S.BM/(S.e+S.r),Ct=S.e*Dt,Rt=S.r*Dt,X1=N?70:640,Y1=N?560:110,H=N?380:420,Mx=Math.max(S.BM*mb,S.BM0*bkM({...S,BM:S.BM0}))*1.1;
+    const bar=(key,x,parts,lab,op)=>{let y=Y1+H,h='';parts.forEach(p=>{const hh=p[0]/Mx*H;y-=hh;h+=`<rect x="${x}" y="${y}" width="110" height="${hh}" fill="${p[1]}" opacity=".88"/>`+(hh>22?mT(x+55,y+hh/2+6,p[2],'small','middle','#fff').replace(' halo',''):'');});
+      return mG(key,h+mT(x+55,y-10,'$'+fmt(parts.reduce((a,p)=>a+p[0],0),1),'lab','middle')+mT(x+55,Y1+H+26,lab,'small','middle'),op);};
+    s+=mT(X1,Y1-36,'Base y dinero','ttl','start','#5b6475');
+    s+=bar('bm',X1,[[Ct,'#c98a1b','efectivo'],[Rt,'#9aa3b0','encajes']],'Base (BM)',1);
+    s+=bar('m',X1+170,[[Ct,'#c98a1b','efectivo'],[Dt,C.blue,'depósitos']],'Dinero (M)',.25+.75*S.sMul);
+    return s;},
+  read(S){const mb=bkM(S);return mStats([{l:'Multiplicador',v:fmt(mb,2),s:'(e + 1)/(e + r)'},{l:'Base',v:'$'+fmt(S.BM,1)},{l:'Dinero M',v:'$'+fmt(mb*S.BM,1),s:'M = mb · BM',hl:1}]);},
+  ctrls:[{k:'BM',l:'BM (base monetaria)',min:20,max:200,st:1},{k:'e',l:'e (efectivo / depósitos)',min:0,max:1,st:.05,d:2},{k:'r',l:'r (encajes / depósitos)',min:.05,max:1,st:.05,d:2}],
+  btns:[{l:'▶ Ver las rondas de préstamos',dur:3,set:S=>{S.stair=0;return {stair:1};}},{l:'El BC compra bonos (+20 de base)',set:S=>({BM:S.BM+20})},{l:'El BC vende bonos (−20)',set:S=>({BM:Math.max(20,S.BM-20)})},{l:'↺ Volver al ejemplo',set:{...BK_BASE,stair:0}}],
+  playT:'Jugá vos · probá subir r o e y mirá cómo cae el multiplicador',
+  steps:[
+   {t:'La base monetaria',set:{},txt:['El Banco Central emite la <b>base monetaria</b> (BM): los billetes y monedas que tiene el público (<b>efectivo</b>) más las <b>reservas</b> (encajes) que los bancos guardan.',
+     {c:'Pero la cantidad de dinero de la economía es mayor que la base: los bancos la multiplican prestando.',a:'BM = efectivo + encajes · M = efectivo + depósitos.'}]},
+   {t:'Los bancos prestan parte de los depósitos',set:{stair:.15},txt:['De cada depósito, el banco guarda una parte como <b>encaje</b> (r) y presta el resto.',
+     {c:'Quien recibe el préstamo lo gasta; el que cobra deposita una parte en otro banco… y el ciclo sigue.',a:'De un depósito D se prestan (1 − r)·D. De ese dinero, el público guarda una parte en efectivo (e por cada peso depositado) y deposita el resto.'}]},
+   {t:'Ronda por ronda',set:{stair:1},dur:3.5,txt:['Cada ronda es más chica porque en cada una se escapa algo: los encajes y el efectivo que la gente guarda.',
+     {c:'La suma de todos los depósitos es bastante más grande que la base.',a:'Depósitos totales D = BM/(e + r) · efectivo = e·D.'}]},
+   {t:'El multiplicador bancario',set:{sMul:1},txt:[{c:'La cantidad de dinero es varias veces la base. Cuanto <b>más presten</b> los bancos y <b>menos efectivo</b> guarde la gente, mayor el multiplicador.',a:'<b>M = mb · BM</b>, con <b>mb = (e + 1)/(e + r)</b>. En el ejemplo: (0,25 + 1)/(0,25 + 0,2) ≈ 2,78 ⇒ M ≈ 277,8.'},
+     '<span class="tip">Si r ↑ (encajes más altos) o e ↑ (la gente quiere más efectivo), el multiplicador cae.</span>']},
+   {t:'Los agregados monetarios',set:{},txt:['Hay distintas definiciones de «dinero», de más a menos líquida:',
+     '<b>M1</b> = efectivo en poder del público + depósitos en cuenta corriente · <b>M2</b> = M1 + cajas de ahorro · <b>M3</b> = M2 + plazos fijos y otros depósitos.',
+     '<span class="note">Las definiciones exactas pueden variar según el banco central; esta es la idea general.</span>']},
+   {t:'Operaciones de mercado abierto',set:{BM:120},txt:['Cuando el Banco Central <b>compra bonos</b>, los paga con dinero nuevo: sube la base. Cuando <b>vende</b> bonos, retira dinero: baja la base.',
+     {c:'Como el dinero es un múltiplo de la base, M sube más que lo que subió la base.',a:'ΔM = mb · ΔBM = 2,78 × 20 ≈ 55,6.'},
+     'Así el Banco Central mueve la oferta monetaria (la M/P de la LM).']}],
+  x:{bm:XH('Base monetaria',['Efectivo en poder del público + reservas de los bancos. La emite el Banco Central.']),m:XH('Oferta monetaria (M)',['Efectivo + depósitos. Es un múltiplo de la base.'],C.blue),
+    ...Object.fromEntries([0,1,2,3,4,5,6].map(k=>['rd'+k,XH(k?'Ronda '+k:'Depósito inicial',['Azul: depósito. Gris: la parte que el banco guarda como encaje. El resto se presta y vuelve en parte como nuevo depósito.'],C.blue)]))}};
+
+/* ---------- 5) Teoría cuantitativa ---------- */
+const TCD={unit:'din',name:'Teoría cuantitativa del dinero',vb:N=>N?'0 0 700 620':'0 0 1000 560',
+  init:{M:100,V:5,Y:500,M0:100},
+  draw(S){const N=MN(),P=S.M*S.V/S.Y,MV=S.M*S.V,X0=N?80:120,W=N?240:320,Y0=100,H=360,mx=Math.max(MV,600)*1.1;let s=mT(X0,60,'M · V = P · Y','ttl','start','#5b6475');
+    const col=(key,x,v,l1,l2,c)=>{const h=v/mx*H;return mG(key,`<rect x="${x}" y="${Y0+H-h}" width="${W}" height="${h}" rx="6" fill="${c}" opacity=".85"/>`+mT(x+W/2,Y0+H-h-12,fmt(v,0),'lab','middle',c)+mT(x+W/2,Y0+H+28,l1,'lab','middle',c)+mT(x+W/2,Y0+H+52,l2,'small','middle','#6f7684'));};
+    s+=col('mv',X0,MV,'M · V',`${fmt(S.M,0)} × ${fmt(S.V,1)}`,C.blue)+col('py',X0+W+(N?40:80),P*S.Y,'P · Y',`${fmt(P,2)} × ${fmt(S.Y,0)}`,C.orange);
+    if(!N)s+=mG('pp',mT(860,200,'Nivel de precios','small','middle','#6f7684')+mT(860,250,'P = '+fmt(P,2),'lab','middle',C.orange)+mT(860,290,(P>=1?'+':'')+fmt((P-1)*100,0)+' % vs. P = 1','small','middle',C.orange));
+    return s;},
+  read(S){const P=S.M*S.V/S.Y;return mStats([{l:'P',v:fmt(P,2),s:'= M·V / Y',hl:1},{l:'M',v:fmt(S.M,0)},{l:'V',v:fmt(S.V,1)},{l:'Y',v:fmt(S.Y,0)}]);},
+  ctrls:[{k:'M',l:'M (cantidad de dinero)',min:50,max:300,st:1},{k:'V',l:'V (velocidad)',min:2,max:10,st:.1,d:1},{k:'Y',l:'Y (producto real)',min:300,max:800,st:5}],
+  btns:[{l:'↺ Volver al ejemplo',set:{M:100,V:5,Y:500}}],
+  steps:[
+   {t:'Una identidad',set:{},txt:['<b>M · V = P · Y</b>: el dinero (M) multiplicado por las veces que cambia de mano en el año (V, la <b>velocidad</b>) es igual al valor de todo lo que se compra (P · Y).',
+     {c:'Hasta acá es una cuenta que siempre se cumple.',a:'En el ejemplo: 100 × 5 = 1 × 500.'}]},
+   {t:'La teoría: V e Y fijos',set:{M:120},txt:['La <b>teoría cuantitativa</b> supone que V es estable y que Y está en su nivel de pleno empleo.',
+     {c:'Entonces, si M sube, solo puede subir P, en la <b>misma proporción</b>: es la <b>neutralidad del dinero</b>.',a:'M +20 % con V e Y fijos ⇒ P = 120 × 5 / 500 = 1,2: P +20 %.'}]},
+   {t:'En tasas de crecimiento',set:{M:120,Y:550},txt:[{c:'Si la economía crece, parte del dinero nuevo se usa para comprar más bienes y la inflación es menor.',a:'π ≈ ΔM/M + ΔV/V − ΔY/Y. Con M +20 % e Y +10 %: π ≈ 20 % − 10 % = 10 % (P = 120 × 5 / 550 ≈ 1,09).'},
+     '<span class="tip">Es la misma idea que la OA clásica (vertical): en el largo plazo, más dinero solo sube los precios.</span>']}],
+  x:{mv:XH('M · V',['El dinero por la cantidad de veces que circula en el período.'],C.blue),py:XH('P · Y',['El valor de lo que se produce y se compra: PBI nominal.'],C.orange),pp:XH('Nivel de precios',['P = M·V/Y.'],C.orange)}};
+
+/* ---------- 6) Teorías del consumo y valor presente ---------- */
+const CS_BASE={th:'k',y:100,R:65,bon:0,rai:0,ir:0};
+function csPaths(S){const ages=[];for(let a=20;a<80;a++)ages.push(a);
+  const Yb=a=>a<S.R?S.y:0,Ya=a=>(a<S.R?S.y+(a>=40?S.rai:0):0)+(a===40?S.bon:0);
+  const tot=ages.reduce((s,a)=>s+Yb(a),0),Cb=tot/60,extra=(S.bon+S.rai*Math.max(0,S.R-40))/40;
+  const Cy=a=>S.th==='k'?10+.8*Ya(a):Cb+(a>=40?extra:0);
+  return {ages,Ya,Cy,Cb};}
+const CONS={unit:'cons',name:'Teorías del consumo',vb:N=>N?'0 0 700 600':'0 0 1000 600',
+  init:{...CS_BASE},
+  draw(S){const N=MN(),{ages,Ya,Cy}=csPaths(S),M=Math.max(160,...ages.map(a=>Math.max(Ya(a),Cy(a))))*1.1;
+    const P={x0:90,x1:N?640:920,y0:520,y1:70,X:[20,80],Y:[0,M]};let s=mAxes(P,'edad','$/año');
+    for(let a=20;a<=70;a+=10)s+=`<line x1="${sx(P,a)}" y1="${P.y0}" x2="${sx(P,a)}" y2="${P.y0+6}" stroke="#1b1b1b"/>`+mT(sx(P,a),P.y0+26,a,'small','middle','#7a8291');
+    if(S.th!=='k'){let up='',dn='';ages.forEach(a=>{const x1=sx(P,a),x2=sx(P,a+1),yy=sy(P,Ya(a)),yc=sy(P,Cy(a));const top=Math.min(yy,yc),h=Math.abs(yy-yc);
+      if(Ya(a)>Cy(a))up+=`<rect x="${x1}" y="${top}" width="${x2-x1+.5}" height="${h}" fill="#dff1e5"/>`;else dn+=`<rect x="${x1}" y="${top}" width="${x2-x1+.5}" height="${h}" fill="#fbe3e3"/>`;});
+      s+=mG('ah',up+mT(sx(P,30),sy(P,(S.y+Cy(30))/2)+6,'ahorro','small','middle',C.green))+mG('dah',dn+mT(sx(P,72),sy(P,Cy(72)/2)+6,'desahorro','small','middle',C.red));}
+    const line=pts=>pts.map((p,k)=>(k?'L':'M')+sx(P,p[0]).toFixed(1)+' '+sy(P,p[1]).toFixed(1)).join(' ');
+    const yPts=[];ages.forEach(a=>{yPts.push([a,Ya(a)],[a+1,Ya(a)]);});const cPts=[];ages.forEach(a=>{cPts.push([a,Cy(a)],[a+1,Cy(a)]);});
+    s+=mG('yl',`<path d="${line(yPts)}" class="mcv" stroke="${C.blue}" stroke-width="3"/><path d="${line(yPts)}" class="mhit"/>`+mT(sx(P,50),sy(P,Ya(50))-12,'ingreso','small','middle',C.blue));
+    s+=mG('cl',`<path d="${line(cPts)}" class="mcv" stroke="${C.orange}" stroke-width="3.4"/><path d="${line(cPts)}" class="mhit"/>`+mT(sx(P,75),sy(P,Cy(75))-12,'consumo','small','middle',C.orange));
+    s+=mT(P.x1,P.y1-30,{k:'Keynes: C = C₀ + c·Y',cv:'Ciclo de vida (Modigliani)',ip:'Ingreso permanente (Friedman)'}[S.th],'lab','end','#5b6475');
+    return s;},
+  read(S){const {ages,Ya,Cy}=csPaths(S),vp=ages.reduce((s,a)=>s+Ya(a)/Math.pow(1+S.ir/100,a-20),0),sav=ages.filter(a=>a<S.R).reduce((s,a)=>s+Ya(a)-Cy(a),0);
+    return mStats([{l:'Consumo a los 30',v:fmt(Cy(30),1)},{l:'Consumo a los 70',v:fmt(Cy(70),1),hl:1},{l:'Ahorro acumulado al jubilarse',v:fmt(sav,0)},{l:'Valor presente del ingreso',v:fmt(vp,0),s:'a tasa i = '+fmt(S.ir,1)+' %'}]);},
+  table(){const b=(k,v,l)=>`<button data-set='${JSON.stringify({[k]:v})}'>${l}</button>`;return `<div class="mopt"><div class="row"><span>Teoría</span><div class="seg2">${b('th','k','Keynes')}${b('th','cv','Ciclo de vida')}${b('th','ip','Ingreso permanente')}</div></div></div>`;},
+  ctrls:[{k:'y',l:'Ingreso laboral (por año)',min:40,max:160,st:5},{k:'R',l:'Edad de jubilación',min:55,max:75,st:1},{k:'bon',l:'Bono por única vez a los 40',min:0,max:300,st:10},{k:'rai',l:'Aumento permanente desde los 40',min:0,max:60,st:5},{k:'ir',l:'i (tasa para el valor presente)',min:0,max:10,st:.5,d:1,u:' %'}],
+  btns:[{l:'↺ Volver al ejemplo',set:{...CS_BASE}}],
+  playT:'Jugá vos · compará cómo responde el consumo en cada teoría',
+  steps:[
+   {t:'Keynes: el consumo depende del ingreso de hoy',set:{th:'k'},txt:[{c:'Para Keynes, cada año la gente consume una parte del ingreso de ese año: si el ingreso sube, el consumo sube.',a:'<b>C = C₀ + c·Y</b>, con 0 < c < 1 (en el ejemplo C₀ = 10, c = 0,8).'},
+     'Es el consumo que usamos en el modelo keynesiano simple.']},
+   {t:'El problema: la jubilación',set:{th:'k'},txt:['Si el consumo siguiera al ingreso de cada año, al jubilarse se derrumbaría. En los datos no pasa eso: la gente ahorra para la vejez.']},
+   {t:'Ciclo de vida (Modigliani)',set:{th:'cv'},txt:[{c:'La gente planea el consumo para <b>toda la vida</b>: ahorra mientras trabaja (verde) y desahorra en la jubilación (rojo). Así el consumo queda parejo.',a:'C = (riqueza + ingresos de toda la vida) / años de vida. En el ejemplo: 100 × 45 / 60 = <b>75</b> por año.'},
+     '<span class="note">Para simplificar suponemos tasa de interés 0 y que la persona sabe cuántos años vive.</span>']},
+   {t:'Ingreso permanente (Friedman)',set:{th:'ip',bon:200},txt:['Llega un <b>bono por única vez</b> de 200 a los 40 años.',
+     {c:'Para Friedman la gente consume según su ingreso <b>permanente</b>: un ingreso transitorio se reparte en el resto de la vida y el consumo casi no cambia. Con Keynes, el consumo saltaría ese año.',a:'ΔC por año = 200 / 40 años restantes = 5. Con Keynes: ΔC = c·200 = 160 ese año.'}]},
+   {t:'Un aumento permanente',set:{bon:0,rai:20},txt:['Ahora el sueldo sube 20 por año <b>para siempre</b> desde los 40.',
+     {c:'Un cambio permanente sí mueve mucho el consumo: la gente ajusta su plan de vida.',a:'ΔC por año = 20 × 25 años de trabajo / 40 años restantes = 12,5.'},
+     '<span class="tip">Por eso una política que da plata por única vez mueve poco el consumo, según estas teorías.</span>']},
+   {t:'Valor presente',set:{rai:0,ir:5},txt:[{c:'Un peso de dentro de 10 años vale menos que un peso hoy: hoy se podría invertir y cobrar intereses.',a:'<b>VP = Σ Yₜ / (1 + i)ᵗ</b>. Un peso dentro de t años vale 1/(1 + i)ᵗ hoy: con i = 5 %, uno dentro de 10 años vale 0,61.'},
+     'El valor presente del ingreso de toda la vida es la «riqueza humana» que usa la teoría del ciclo de vida. Mirá cómo cambia con la tasa en los controles.']}],
+  x:{yl:XH('Ingreso',['Lo que la persona cobra cada año: sueldo mientras trabaja, cero al jubilarse (en el ejemplo).'],C.blue),cl:S=>XH('Consumo',[S.th==='k'?'Keynes: sigue al ingreso de cada año.':'Ciclo de vida / ingreso permanente: parejo a lo largo de la vida.'],C.orange),
+    ah:XH('Ahorro',['Años en que el ingreso supera al consumo.'],C.green),dah:XH('Desahorro',['Años en que se consume más que el ingreso, usando lo ahorrado.'],C.red)}};
+
+Object.assign(MODS,{INTRO,VAG,TRAB,BANK,TCD,CONS});
+['INTRO','VAG','TRAB','BANK','TCD','CONS'].forEach(id=>MODS[id].id=id);
+
+/* ---------- vista analítica en los módulos que ya existían ---------- */
+const anSet=(id,arr)=>arr.forEach((L,k)=>{if(L&&MODS[id].steps[k])MODS[id].steps[k].an=L;});
+anSet('MKS',[null,['DA = C₀ − c·T₀ + I + G + c·Y = 20 − 0,5·20 + 40 + 30 + 0,5·Y = 80 + 0,5·Y'],['Y = DA ⇒ Y = 80 + 0,5·Y ⇒ Y* = 80/(1 − 0,5) = 160'],['ΔA = ΔG = 20 ⇒ DA = 100 + 0,5·Y'],
+  ['ΔY = 20 + 10 + 5 + 2,5 + … = 20/(1 − 0,5) = 40 ⇒ Y₁ = 200'],['ΔY/ΔT₀ = −c·α = −0,5 × 2 = −1','Presupuesto equilibrado: ΔY = α·ΔG − c·α·ΔT₀ = 2·20 − 1·20 = 20 = ΔG','Con t = 0,25: α = 1/(1 − 0,5·0,75) = 1,6']]);
+anSet('DIS',[['Y₀ = α·(A₀ − b·i₀) = 2 × (100 − 4 × 10) = 120'],['ΔI = −b·Δi = −4 × (−5) = +20 ⇒ ΔY = α·ΔI = 40 ⇒ Y₁ = 160'],['IS: i = A₀/b − Y/(α·b) = 25 − Y/8'],['Con i = 13: Y = 2 × (100 − 52) = 96'],['ΔG = 20 ⇒ A₀ = 120 ⇒ IS: i = 30 − Y/8 (a la misma tasa, Y sube α·ΔG = 40)'],['Pendiente de la IS: −1/(α·b). Con b = 8: −1/16 (más plana que −1/8)']]);
+anSet('DLM',[['M/P = k·Y − h·i ⇒ 10 = 0,5 × 120 − 5·i₀ ⇒ i₀ = 10'],['Y₁ = 150 ⇒ i₁ = (k·Y₁ − M/P)/h = (75 − 10)/5 = 13'],['LM: i = (k/h)·Y − (M/P)/h = 0,1·Y − 2'],['Δ(M/P) = +20 ⇒ M/P = 30 ⇒ LM: i = 0,1·Y − 6 (para cada Y, la tasa baja 20/h = 4)'],['Pendiente de la LM: k/h. Con h = 15: 0,5/15 ≈ 0,033 (más plana que 0,1)']]);
 
 setMode(modeGet(PART_OF(curUnit())));
 // altura real del encabezado (puede ocupar uno o dos renglones) para que los gráficos entren en pantalla
