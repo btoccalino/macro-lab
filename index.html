@@ -330,6 +330,8 @@ table.mtab input:focus{background:#fff;border-color:var(--ink);outline:none}
 .vffil{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:16px 0 14px}
 .vffil>span{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-left:6px}
 .vffil>button{font-size:13.5px;padding:6px 11px;background:#f2f4f7;border-color:transparent}
+#vfTemas{display:flex;flex-wrap:wrap;gap:5px;border:0;border-radius:0;overflow:visible;background:transparent;max-width:100%}
+#vfTemas button,#vfTemas button+button{border:1px solid #d5d9e0;border-radius:8px}
 .vfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:12px}
 .vf{border:1px solid #e4e7ec;border-radius:14px;padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:9px;font-size:15.5px;line-height:1.45}
 .vf.ok{border-color:#9fd3b0;background:#f6fbf7}.vf.bad{border-color:#efb3b6;background:#fdf6f6}
@@ -587,7 +589,7 @@ a.hcard.hl{text-decoration:none;color:inherit}a.hcard.hl:hover{border-color:var(
   <div class="hgrid">
     <a class="hcard hl" href="#/form"><h3>Formulario</h3><p>Todas las fórmulas, con buscador y qué significa cada letra.</p></a>
     <a class="hcard hl" href="#/est/CALC"><h3>Calculadora IS-LM</h3><p>Cargá los datos de un ejercicio y obtené el equilibrio y los multiplicadores.</p></a>
-    <a class="hcard hl" href="#/vf"><h3>Preguntas y simulacro</h3><p>Verdadero / Falso, preguntas para razonar y un simulacro de parcial.</p></a>
+    <a class="hcard hl" href="#/vf"><h3>Preguntas y simulacro</h3><p>Verdadero / Falso, preguntas para razonar, ejercicios con números y un simulacro de parcial.</p></a>
   </div>
 </section>
 
@@ -604,7 +606,7 @@ a.hcard.hl{text-decoration:none;color:inherit}a.hcard.hl:hover{border-color:var(
   <div class="vfhead">
     <div>
       <h1>Preguntas</h1>
-      <p class="intro">Afirmaciones Verdadero / Falso, preguntas para razonar y un simulacro de parcial, agrupados por tema. Antes de elegir, pensá la justificación: lo importante es poder explicar <b>por qué</b>. Respondé todas y al final apretá <b>Enviar respuestas</b>: ahí aparece la corrección con la explicación de cada una.</p>
+      <p class="intro">Afirmaciones Verdadero / Falso, preguntas para razonar, ejercicios con números y un simulacro de parcial, agrupados por tema. Antes de elegir, pensá la justificación: lo importante es poder explicar <b>por qué</b>. Respondé todas y al final apretá <b>Enviar respuestas</b>: ahí aparece la corrección con la explicación de cada una.</p>
     </div>
     <div class="vfscore" id="vfScore"></div>
   </div>
@@ -2459,7 +2461,125 @@ VF.push(...[
   j:'Verdadero. Para que el peso no se deprecie, el BC vende dólares; los pesos que recibe salen de circulación, así que M baja y la LM se corre a la izquierda.'},
  {t:'sim',o:'R',ok:true,q:'<b>Punto 5 · V/F.</b> Una suba de la inflación esperada desplaza hacia arriba la curva de Phillips de corto plazo, pero no mueve la de largo plazo.',
   j:'Verdadero. La de corto plazo depende de πᵉ: con más inflación esperada, hay más inflación para cada desempleo. La de largo plazo es vertical en u* y no depende de las expectativas.'});
-const VFT={all:'Todas',raz:'Para razonar',sim:'Simulacro de parcial',comb:'Combinadas',ext:'Casos extremos',mec:'Mecanismo y curvas',oada:'OA-DA y Phillips',mf:'Mundell-Fleming',crec:'Crecimiento'};
+/* ---------- medición, renta-gasto, dinero y bancos ---------- */
+VF.push(
+ // ---------- Medición: PBI, empleo, pobreza ----------
+ {t:'med',o:'T',ok:false,
+  q:'Para medir la indigencia se usa la Canasta Básica Total (CBT).',
+  j:'Se usa la <b>Canasta Básica Alimentaria</b> (CBA): un hogar es indigente si sus ingresos no alcanzan para cubrir los alimentos mínimos. La CBT (la CBA más vestimenta, transporte, salud, educación y otros bienes y servicios básicos) es la que se usa para medir la <b>pobreza</b>.'},
+ {t:'med',o:'S',ok:true,
+  q:'Un hogar cuyos ingresos superan el valor de la Canasta Básica Alimentaria, pero no el de la Canasta Básica Total, es pobre pero no indigente.',
+  j:'Le alcanza para los alimentos mínimos (no es indigente), pero no para el resto de los bienes y servicios básicos que incluye la CBT (es pobre).'},
+ {t:'med',o:'S',ok:true,
+  q:'Todos los hogares indigentes son también pobres.',
+  j:'La CBT incluye a la CBA: si un hogar no llega a cubrir la CBA, tampoco cubre la CBT. Los indigentes son una parte de los pobres.'},
+ {t:'med',o:'T',ok:false,
+  q:'Si el PBI nominal subió 20 % y el deflactor del PBI subió 25 %, la economía creció en términos reales.',
+  j:'PBI real = PBI nominal / deflactor: 1,20 / 1,25 = 0,96. El PBI real <b>cayó</b> cerca de 4 %: los precios subieron más que el valor nominal. Aproximado: crecimiento real ≈ 20 % − 25 % = −5 %.'},
+ {t:'med',o:'S',ok:false,
+  q:'Un aumento del PBI nominal implica que el país produjo más bienes y servicios.',
+  j:'El nominal puede subir solo porque subieron los precios, sin que se produzca nada más. Para saber si se produjo más hay que mirar el <b>PBI real</b> (a precios de un año base).'},
+ {t:'med',o:'T',ok:false,
+  q:'Una persona de 30 años que trabaja 15 horas por semana de manera informal se cuenta como desocupada.',
+  j:'Es <b>ocupada</b>: alcanza con haber trabajado al menos una hora en la semana de referencia, con o sin registro. Si trabaja menos de 35 horas y quiere trabajar más, es <b>subocupada</b>, pero sigue contando como ocupada.'},
+ {t:'med',o:'S',ok:false,
+  q:'Una persona que no trabaja ni busca trabajo forma parte de los desocupados.',
+  j:'Es <b>inactiva</b>: para ser desocupado hay que buscar trabajo activamente. No forma parte de la PEA.'},
+ {t:'med',o:'S',ok:true,
+  q:'Si un grupo de desocupados se desalienta y deja de buscar trabajo, la tasa de desempleo baja aunque nadie haya conseguido empleo.',
+  j:'Pasan de desocupados a inactivos: bajan los desocupados y también la PEA, así que desocupados / PEA baja. No es una mejora: por eso conviene mirar también la tasa de empleo, que no cambia.'},
+ {t:'med',o:'S',ok:false,
+  q:'La compra de un auto usado suma al PBI del año en que se compra.',
+  j:'El PBI mide lo que se <b>produce</b> en el período. El auto se contó el año en que se fabricó; revenderlo no agrega producción nueva. (Sí suma la comisión de la concesionaria, que es un servicio nuevo.)'},
+ {t:'med',o:'S',ok:false,
+  q:'Para calcular el PBI se suma el valor de todas las ventas de la economía.',
+  j:'Habría <b>doble conteo</b>: el trigo se contaría solo y otra vez dentro de la harina y del pan. Se suman los <b>bienes y servicios finales</b> o, lo que da lo mismo, el <b>valor agregado</b> de cada etapa.'},
+ {t:'med',o:'S',ok:true,
+  q:'El IPC puede subir por un aumento del precio de los bienes importados, aunque el deflactor del PBI no cambie.',
+  j:'El IPC mide la canasta que consumen los hogares, que incluye importados. El deflactor mide lo que se produce en el país, sin importados.'},
+ // ---------- Renta-gasto e IS ----------
+ {t:'rg',o:'T',ok:false,
+  q:'En el modelo renta-gasto, si la demanda agregada supera a la producción, las empresas acumulan inventarios que no deseaban.',
+  j:'Es al revés: si DA > Y se vende más de lo que se produce y los inventarios <b>bajan</b>. Para reponerlos, las empresas aumentan la producción y Y sube hasta que Y = DA.'},
+ {t:'rg',o:'T',ok:false,
+  q:'Con c = 0,8 y t = 0,25, si la producción es 10.000 y la demanda agregada es 11.200, la producción va a subir exactamente hasta 11.200 para alcanzar el equilibrio.',
+  j:'Cuando sube Y sube el ingreso disponible y con él el consumo: la DA también se mueve. α = 1/(1 − 0,8·0,75) = 2,5 y la brecha de 1.200 se multiplica: Y* = 10.000 + 2,5·1.200 = <b>13.000</b>.'},
+ {t:'rg',o:'S',ok:true,
+  q:'El equilibrio del modelo renta-gasto es estable porque la pendiente de la DA, c(1 − t), es menor que 1.',
+  j:'Si Y está por debajo del equilibrio, cada peso más de producción sube la DA en menos de un peso: la brecha se achica en cada ronda y la economía converge. Si la pendiente fuera mayor que 1, la brecha crecería.'},
+ {t:'rg',o:'T',ok:false,
+  q:'Reducir el gasto público y aumentar las transferencias en la misma magnitud no modifica el producto de equilibrio.',
+  j:'G entra entero a la DA, pero las transferencias solo en la parte que se consume: ΔA₀ = ΔG + c·ΔTR₀. Con ΔG = −100 y ΔTR₀ = +100: ΔA₀ = −(1 − c)·100 < 0, así que <b>Y cae</b> α·(1 − c)·100.'},
+ {t:'rg',o:'S',ok:false,
+  q:'Un aumento de G financiado con un aumento igual de impuestos fijos (T₀) no cambia el producto, porque el gasto se compensa con los impuestos.',
+  j:'ΔY = α·ΔG − c·α·ΔT₀ = α(1 − c)·ΔG > 0: el gasto entra entero a la DA, pero cada peso de impuestos baja el consumo solo en c. Con t = 0 es el multiplicador de presupuesto equilibrado: Y sube exactamente lo mismo que G.'},
+ {t:'rg',o:'S',ok:true,
+  q:'Un aumento de la alícuota t reduce el multiplicador del gasto.',
+  j:'α = 1/(1 − c(1 − t)). Con t más alta, de cada peso de ingreso queda menos disponible para consumir y cada ronda del multiplicador es más chica.'},
+ {t:'rg',o:'S',ok:false,
+  q:'Si las familias deciden ahorrar más (baja C₀), el producto de equilibrio sube, porque hay más fondos para invertir.',
+  j:'En renta-gasto la inversión no depende del ahorro: C₀ ↓ baja la DA y Y cae α·ΔC₀. Es la <b>paradoja del ahorro</b>: el intento de ahorrar más reduce el ingreso.'},
+ {t:'rg',o:'T',ok:false,
+  q:'Si el gobierno baja G en 400 para reducir el déficit fiscal, con c = 0,8 y t = 0,25, el déficit cae exactamente 400.',
+  j:'Al bajar G cae Y y con él la recaudación. α = 2,5 ⇒ ΔY = 2,5·(−400) = −1.000. La recaudación cae t·ΔY = 250, así que el déficit baja solo <b>400 − 250 = 150</b>.'},
+ {t:'rg',o:'T',ok:false,
+  q:'Una baja de la tasa de interés no aumenta el producto de equilibrio, salvo en algún caso extremo de la IS o de la LM.',
+  j:'Es al revés: en el caso normal i ↓ ⇒ I ↑ ⇒ DA ↑ ⇒ Y ↑ por el multiplicador (es un movimiento a lo largo de la IS). El caso extremo en el que Y <b>no</b> sube es b = 0: la inversión no responde a la tasa (IS vertical).'},
+ {t:'rg',o:'S',ok:true,
+  q:'La IS tiene pendiente negativa porque una tasa de interés más alta reduce la inversión y, por el multiplicador, el producto.',
+  j:'i ↑ ⇒ I ↓ en b·Δi ⇒ DA ↓ ⇒ Y ↓ en α·b·Δi. Los puntos de equilibrio del mercado de bienes en el plano (Y, i) forman una recta con pendiente −1/(α·b).'},
+ {t:'rg',o:'T',ok:false,
+  q:'Un aumento de G de 250 desplaza la IS 250 hacia la derecha.',
+  j:'La desplaza <b>α·ΔG</b>: a cada tasa, el aumento de G pasa por el multiplicador. Con α = 2,5, la IS se corre 625 a la derecha.'},
+ // ---------- Dinero, bancos y LM ----------
+ {t:'din',o:'T',ok:false,
+  q:'Si la gente decide guardar más efectivo en relación con sus depósitos, el multiplicador bancario aumenta.',
+  j:'mb = (e + 1)/(e + r): como r < 1, al subir e el multiplicador <b>baja</b>. El efectivo que la gente guarda no vuelve a los bancos y no se presta. Por ejemplo, con r = 0,1: si e = 0,2, mb = 4; si e = 0,5, mb = 2,5.'},
+ {t:'din',o:'S',ok:true,
+  q:'Si los bancos aumentan sus encajes (sube r), la cantidad de dinero baja aunque la base monetaria no cambie.',
+  j:'mb = (e + 1)/(e + r) baja y M = mb · BM también: los bancos prestan menos de cada depósito.'},
+ {t:'din',o:'S',ok:false,
+  q:'La cantidad de dinero de la economía es igual a la base monetaria que emite el Banco Central.',
+  j:'M = mb · BM con mb > 1: los bancos prestan parte de los depósitos y esos préstamos vuelven como nuevos depósitos. M = efectivo + depósitos es mayor que BM = efectivo + encajes.'},
+ {t:'din',o:'T',ok:false,
+  q:'Según la teoría cuantitativa del dinero, si V es constante y M aumenta 10 %, el producto real Y aumenta 10 %.',
+  j:'M·V = P·Y: con V constante, lo que sube 10 % es <b>P·Y, el PBI nominal</b>. En la teoría cuantitativa el producto real depende de los factores de producción, no del dinero: lo que sube 10 % es el nivel de precios <b>P</b>.'},
+ {t:'din',o:'S',ok:true,
+  q:'Según la teoría cuantitativa, si V e Y no cambian, la inflación es igual a la tasa de crecimiento de la cantidad de dinero.',
+  j:'En tasas, M·V = P·Y queda: crecimiento de M + crecimiento de V ≈ inflación + crecimiento de Y. Con V e Y constantes, inflación ≈ crecimiento de M.'},
+ {t:'din',o:'S',ok:true,
+  q:'Si la velocidad de circulación del dinero cae y M e Y no cambian, el nivel de precios baja.',
+  j:'P = M·V/Y: si el dinero circula menos veces por período, la misma cantidad alcanza para menos compras y los precios bajan.'},
+ {t:'din',o:'T',ok:true,
+  q:'La LM tiene pendiente positiva: con más ingreso sube la demanda de dinero y, con M/P fija, la tasa tiene que subir para equilibrar el mercado de dinero.',
+  j:'Y ↑ ⇒ k·Y ↑ (más transacciones). Para que la gente se conforme con la misma M/P, la tasa sube y la demanda de dinero baja por h·i. De M/P = k·Y − h·i: i = (k·Y − M/P)/h, con pendiente k/h.'},
+ {t:'din',o:'S',ok:true,
+  q:'Si M/P baja en 200 y h = 20, para cada nivel de producto la tasa de interés de equilibrio sube 10 puntos.',
+  j:'De la LM, i = (k·Y − M/P)/h. Con Y fijo, Δi = −Δ(M/P)/h = 200/20 = 10. La LM se corre hacia arriba (a la izquierda).'},
+ {t:'din',o:'T',ok:false,
+  q:'Cuando el Banco Central vende bonos en el mercado abierto, aumenta la oferta monetaria y baja la tasa de interés.',
+  j:'Al vender bonos, el BC recibe pesos y los saca de circulación: <b>M ↓</b>. Al haber más bonos en oferta baja su precio y <b>sube</b> la tasa. Es una política monetaria contractiva.'},
+ {t:'din',o:'S',ok:true,
+  q:'Una reducción de la oferta monetaria real genera, a la tasa inicial, un exceso de demanda de dinero, que a la vez es un exceso de oferta de bonos.',
+  j:'Con menos M/P la gente tiene menos dinero del que quiere y vende bonos para conseguirlo. Sobran bonos: baja su precio y sube la tasa, hasta que la demanda de dinero baja a la nueva M/P.'});
+/* ---------- ejercicios con números (respuesta abierta; la resolución aparece al enviar) ---------- */
+VF.push(...[
+ {q:'<b>Ejercicio 1 · Renta-gasto.</b> Una economía produce Y = 10.000 y, a ese nivel, la demanda agregada es 11.200. La propensión marginal a consumir es c = 0,8 y la alícuota, t = 0,25.<br>i. ¿Hay exceso de oferta o de demanda? ¿Cómo ajustan las empresas? ¿La economía converge a un equilibrio?',
+  a:'DA > Y: <b>exceso de demanda</b> de 1.200. Se vende más de lo que se produce y los inventarios bajan sin que las empresas lo quieran; para reponerlos, <b>aumentan la producción</b>. Converge, porque la pendiente de la DA es c(1 − t) = 0,6 < 1: cada peso más de producción sube la DA solo 60 centavos, así que la brecha se achica. En el gráfico, en Y = 10.000 la DA está por encima de la recta de 45°; el cruce está más a la derecha.'},
+ {q:'<b>Ejercicio 1 · Renta-gasto.</b> ii. Con los mismos datos, ¿es cierto que «la producción va a subir exactamente hasta 11.200»? Justificá con números.',
+  a:'<b>No.</b> α = 1/(1 − 0,8·0,75) = 1/0,4 = <b>2,5</b>. Cuando sube Y también sube el consumo, así que la DA se sigue moviendo: la brecha de 1.200 se multiplica. ΔY = α·(DA − Y) = 2,5·1.200 = 3.000 ⇒ <b>Y* = 13.000</b>. Para verificar: A₀ = DA − c(1 − t)·Y = 11.200 − 0,6·10.000 = 5.200 y Y* = α·A₀ = 2,5·5.200 = 13.000.'},
+ {q:'<b>Ejercicio 1 · Renta-gasto.</b> iii. Ahora la economía está en equilibrio y el gobierno quiere reducir el déficit fiscal. Proponé una política, explicá cómo funciona, mostrá su efecto en renta-gasto y en la IS, y calculá el impacto si baja G en 400.',
+  a:'Por ejemplo, <b>bajar G</b> (también sirven subir t o bajar TR₀). La DA se corre 400 hacia abajo y, por el multiplicador, ΔY = α·ΔG = 2,5·(−400) = <b>−1.000</b>. En el plano (Y, i), la IS se corre 1.000 a la izquierda para cada tasa. Ojo con el déficit: al caer Y cae la recaudación en t·ΔY = 0,25·1.000 = 250, así que el déficit baja <b>150</b>, no 400.'},
+ {q:'<b>Ejercicio 2 · Mercado de bienes e IS.</b><br>C = 300 + 0,75·Yd<br>I = 500 − 25·i<br>G = 400<br>T = 0,2·Y<br>i. Derivá la IS y explicá la intuición de su pendiente.',
+  a:'c(1 − t) = 0,75·0,8 = 0,6 ⇒ α = 1/0,4 = 2,5. A₀ = 300 + 500 + 400 = 1.200. Y = 1.200 − 25·i + 0,6·Y ⇒ <b>Y = 3.000 − 62,5·i</b> (o i = 48 − 0,016·Y). Pendiente negativa: si la tasa sube un punto, la inversión cae 25 y el multiplicador lo lleva a 62,5 de producto. Es más plana cuanto más grandes son b y α.'},
+ {q:'<b>Ejercicio 2 · Mercado de bienes e IS.</b> ii. El gobierno aumenta G en 200. ¿Cómo se mueven la DA y la IS? Para i = 8, ¿cuál es el Y de equilibrio del mercado de bienes?',
+  a:'La DA sube 200 y la IS se corre a la derecha en α·ΔG = 2,5·200 = 500: <b>Y = 3.500 − 62,5·i</b>. Con i = 8: Y = 3.500 − 500 = <b>3.000</b> (antes, 2.500). Como la tasa está fija en 8, es el efecto completo del multiplicador.'},
+ {q:'<b>Ejercicio 3 · Mercado de dinero y LM.</b><br>Demanda de dinero: 0,5·Y − 20·i<br>Oferta monetaria real: M/P = 1.200<br>i. Derivá la LM y explicá la intuición de su pendiente.',
+  a:'1.200 = 0,5·Y − 20·i ⇒ <b>i = 0,025·Y − 60</b>. Pendiente positiva (k/h = 0,5/20): con más Y sube la demanda de dinero para transacciones; como M/P está fija, la tasa tiene que subir para que la gente quiera tener menos dinero (y más bonos). Es más plana cuanto mayor es h.'},
+ {q:'<b>Ejercicio 3 · Mercado de dinero y LM.</b> ii. El Banco Central reduce la oferta monetaria real en Δ(M/P) = −100. ¿Qué pasa en el mercado de dinero, en la LM y en el mercado de bonos? Para Y = 3.000, ¿cuál es la tasa de equilibrio?',
+  a:'Para retirar dinero, el BC <b>vende bonos</b>: hay más bonos en oferta, baja su precio y sube su rendimiento. En el mercado de dinero la oferta se corre a la izquierda y la tasa sube. La LM se corre hacia arriba en 100/20 = 5 puntos: <b>i = 0,025·Y − 55</b>. Con Y = 3.000: i = 75 − 55 = <b>20</b> (antes, 15).'}
+].map(o=>({t:'ej',o:'R',open:true,...o})));
+const VFT={all:'Todas',raz:'Para razonar',sim:'Simulacro de parcial',ej:'Ejercicios con números',med:'Medición',rg:'Renta-gasto e IS',din:'Dinero, bancos y LM',comb:'Combinadas',ext:'Casos extremos',mec:'Mecanismo y curvas',oada:'OA-DA y Phillips',mf:'Mundell-Fleming',crec:'Crecimiento'};
 const VA={};let vfTema='all',vfOrig='all',vfOrder=VF.map((_,k)=>k);
 let vfSent=false;
 const vfVis=()=>vfOrder.filter(k=>vfTema==='all'||VF[k].t===vfTema);
